@@ -330,3 +330,9 @@ html[lang="ar"] *{letter-spacing:normal!important}
 .pd .note{margin:0 0 16px}
 .pd .row{margin:0 0 16px}
 .pd .age{line-height:1.5;margin:0 0 16px}
+
+/* ---- v23 ---- */
+.ci .ph{align-self:flex-start}
+.ci .ph img{object-fit:contain}
+.lang i{pointer-events:none}
+html[lang="ar"] .psteps li::before{content:counter(ps,arabic-indic)}

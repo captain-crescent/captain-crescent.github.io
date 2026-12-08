@@ -8,6 +8,7 @@ let cart={};try{cart=JSON.parse(localStorage.getItem("cart")||"{}")}catch(e){}
 const pickLang=()=>{let s="";try{s=localStorage.getItem("lang")||""}catch(e){}
  return s==="en"?"en":"ar"};
 let LANG=pickLang();
+const dig=s=>LANG==="ar"?String(s).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]):String(s);
 const T={
  ar:{
   langSwitch:"English", langAria:"تغيير اللغة", edAria:"لغة النسخة",
@@ -105,7 +106,7 @@ const T={
   <p><b>File not arrived?</b> Message us on WhatsApp at the same number you transferred to, with the order number, and we send it again.</p>
   <p><b>Wrong or incomplete file?</b> We send the correct one straight away, at no extra cost.</p>
   <p><b>Refunds:</b> decided case by case on WhatsApp, because the file is digital and arrives the same day.</p>
-  <p><b>Talk to us:</b> WhatsApp <bdi dir="ltr">+${S.whatsapp}</bdi></p>`
+  <p><b>Talk to us:</b> WhatsApp <bdi dir="ltr">${dig("+"+S.whatsapp)}</bdi></p>`
  }};
 const t=k=>{const v=T[LANG][k];return v!==undefined?v:(T.ar[k]!==undefined?T.ar[k]:k)};
 const N=n=>Number(n).toLocaleString(LANG==="ar"?"ar-EG":"en-US");
@@ -123,6 +124,7 @@ const switchOK=p=>edOK(p)&&!p.langSwap;             // shows the per-card switch
    switch overrides that one book, and holds through refresh and back. Changing the site language puts
    every book back on the new language and says so. The pill always shows the card's edition. */
 const ED=(()=>{try{return JSON.parse(localStorage.getItem("ed")||"{}")||{}}catch(e){return {}}})();
+let CARDV={};   // in-view preview only: the grid always opens in the store language
 const saveED=()=>{try{localStorage.setItem("ed",JSON.stringify(ED))}catch(e){}};
 const edOf=p=>switchOK(p)&&ED[p.id]?ED[p.id]:LANG;
 const pnE=(p,e)=>p["name_"+e]||pn(p);
@@ -204,7 +206,7 @@ function add(key,q,btn){const {p}=parseKey(key);if(!p||!ok(p))return;cart[key]=(
 let stagger=true;
 const addLabel=p=>p.inStock===false?t("notAvailable"):p.price==null?t("priceSoon"):t("add");
 const edPill=(p,e,tag)=>`<${tag} dir="ltr" class="csw"${tag==="button"?` type="button" data-ed="${esc(p.id)}"`:` href="#/p/${esc(p.id)}/${e==="ar"?"en":"ar"}"`} aria-label="${t("edAria")}"><span class="${e==="ar"?"on":""}">عربي</span><i>/</i><span class="${e==="en"?"on":""}">EN</span></${tag}>`;
-function card(p,i,st,eo){const e=eo||edOf(p),h=`#/p/${esc(p.id)}${switchOK(p)?"/"+e:""}`;
+function card(p,i,st,eo){const e=eo||((switchOK(p)&&CARDV[p.id])||LANG),h=`#/p/${esc(p.id)}${switchOK(p)?"/"+e:""}`;
  return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb" dir="${LANG==="ar"?"rtl":"ltr"}">${switchOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb"${dirX(labelE(p,e))}>${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d"${dirX(noteE(p,e))}>${esc(noteE(p,e))}</div>${price(p)}<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button></div></div>`}
 function empty(svg,txt,btn){return `<div class="empty"><div class="ic">${svg}</div><p>${txt}</p>${btn||""}</div>`}
 const IC=d=>`<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#b9b09a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -238,7 +240,7 @@ function product(id,pe){const p=P(id);if(!p){setMeta({title:t("missing"),desc:t(
  const th=many?`<div class="thumbs">${list.map((x,i)=>`<img class="${i===0?"cur":""}" src="images/${esc(x)}" data-i="${i}" alt="">`).join("")}</div>`:"";
  const lab=addLabel(p);
  app.innerHTML=`<div class="crumb"><a href="#/">${t("home")}</a> › <a href="#/c/${encodeURIComponent(p.category)}">${esc(catName(p.category))}</a></div>
- <div class="pd"><div class="pdw">${img(p,true,ed).replace('class="ph"','class="ph pdph"')}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}<div class="note">${t("digitalNote")}</div><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div>${price(p)}
+ <div class="pd"><div class="pdw">${img(p,true,ed).replace('class="ph"','class="ph pdph"')}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1 dir="${ed==="ar"?"rtl":"ltr"}" lang="${ed}">${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}<div class="note">${t("digitalNote")}</div><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div>${price(p)}
  <div class="row"><div class="qty"><button data-q="-1" aria-label="${t("less")}">−</button><span id="qv">${N(1)}</span><button data-q="1" aria-label="${t("more")}">+</button></div></div>
  <button class="btn y" id="addp" ${ok(p)?"":"disabled"}>${lab}</button>
  </div></div>`;
@@ -270,8 +272,9 @@ document.addEventListener("click",e=>{
  const c=e.target.closest("[data-c]");if(c){const id=c.dataset.c;cart[id]=Math.max(1,Math.min(20,cart[id]+ +c.dataset.d));save();drawerRefresh();if(location.hash==="#/cart")cartPage();return}
  const r=e.target.closest("[data-r]");if(r){delete cart[r.dataset.r];save();drawerRefresh();if(location.hash==="#/cart")cartPage();return}
  const b=e.target.closest("[data-add]");if(b)add(b.dataset.add,1,b);
- const sw=e.target.closest("[data-ed]");if(sw){e.preventDefault();const pid=sw.dataset.ed,p=P(pid);if(p&&edOK(p)){ED[pid]=(ED[pid]||LANG)==="ar"?"en":"ar";saveED();const node=document.getElementById("c-"+pid);if(node)node.outerHTML=card(p,+(node.style.getPropertyValue("--i")||0),false)}return}
- const lg=e.target.closest("[data-l]");if(lg){e.preventDefault();setLang(lg.dataset.l)}});
+ const sw=e.target.closest("[data-ed]");if(sw){e.preventDefault();const pid=sw.dataset.ed,p=P(pid);if(p&&edOK(p)){const nx=(CARDV[pid]||LANG)==="ar"?"en":"ar";CARDV[pid]=nx;ED[pid]=nx;saveED();const node=document.getElementById("c-"+pid);if(node)node.outerHTML=card(p,+(node.style.getPropertyValue("--i")||0),false)}return}
+ const lg=e.target.closest("[data-l]");if(lg){e.preventDefault();setLang(lg.dataset.l);return}
+ const lgb=e.target.closest("#lang");if(lgb){e.preventDefault();setLang(LANG==="ar"?"en":"ar")}});
 function checkout(){const L=lines();setMeta({title:t("checkout"),desc:t("checkoutNote"),href:"#/checkout"});
  if(!L.length){location.hash="#/cart";return}
  app.innerHTML=`<h1 class="sec">${t("checkout")}</h1><div class="lay"><form class="box" id="cf" novalidate>
@@ -288,6 +291,7 @@ function checkout(){const L=lines();setMeta({title:t("checkout"),desc:t("checkou
   if(Object.keys(er).length)return;
   const o={id:newId(),ts:Date.now(),sub:sub(),lang:LANG,items:L.map(({p,ed,q})=>({id:p.id,ed:edOK(p)?ed:null,title:pnE(p,ed),q:q,price:p.price})),customer:{name:v("n"),phone:ph}};
   try{localStorage.setItem("order",JSON.stringify(o));const all=JSON.parse(localStorage.getItem("orders")||"[]");all.unshift(o);localStorage.setItem("orders",JSON.stringify(all.slice(0,20)))}catch(e){}
+  cart={};save();drawerRefresh();
   location.hash="#/pay"}}
 const newId=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let x="";for(let i=0;i<5;i++)x+=A[Math.floor(Math.random()*A.length)];const d=new Date(),p=n=>String(n).padStart(2,"0");return "HL-"+p(d.getMonth()+1)+p(d.getDate())+"-"+x};
 const getOrder=()=>{try{return JSON.parse(localStorage.getItem("order")||"null")}catch(e){return null}};
@@ -307,17 +311,17 @@ function payPage(){const o=getOrder();
  const ins=String(PAY.instapay||"").trim(),w=PAY.wallet||{},wnum=String(w.number||"").trim(),wprovRaw=String(w.provider||"").trim(),wprov=wprovRaw?((PROV[oLang(o)]||{})[wprovRaw]||wprovRaw):"",amt=moneyIn(o.sub);
  const insCard=`<div class="pcard"><div class="pch"><span class="pct">${D.instapay}</span><span class="pcb">${D.instant}</span></div>
   <p class="pcs">${D.instapaySub}</p>
-  ${ins?`<div class="pval"><bdi dir="ltr">${esc(ins)}</bdi><button type="button" class="pcopy" data-copy="${esc(ins)}">${D.copy}</button></div>`:`<div class="pval pending">${D.pending}</div>`}
+  ${ins?`<div class="pval"><bdi dir="ltr">${esc(dig(ins))}</bdi><button type="button" class="pcopy" data-copy="${esc(ins)}">${D.copy}</button></div>`:`<div class="pval pending">${D.pending}</div>`}
   <ol class="psteps"><li>${D.stepOpenIns}</li>
-  ${ins?`<li>${D.stepInsAddr(esc(ins))}</li>`:`<li>${D.stepGet}</li>`}
+  ${ins?`<li>${D.stepInsAddr(esc(dig(ins)))}</li>`:`<li>${D.stepGet}</li>`}
   <li>${D.stepSend(amt)}</li>
   <li>${D.stepPdf}</li></ol>
   <a class="btn w" data-sent target="_blank" rel="noopener" href="${waHref(o,D.pmInsta,true)}">${D.sendProof}</a></div>`;
  const walCard=`<div class="pcard"><div class="pch"><span class="pct">${wprov?esc(wprov):D.wallet}</span></div>
   <p class="pcs">${wprov?D.walletSub(esc(wprov)):D.walletSubPlain}</p>
-  ${wnum?`<div class="pval"><bdi dir="ltr">${esc(wnum)}</bdi><button type="button" class="pcopy" data-copy="${esc(wnum)}">${D.copy}</button></div>`:`<div class="pval pending">${D.pending}</div>`}
+  ${wnum?`<div class="pval"><bdi dir="ltr">${esc(dig(wnum))}</bdi><button type="button" class="pcopy" data-copy="${esc(wnum)}">${D.copy}</button></div>`:`<div class="pval pending">${D.pending}</div>`}
   <ol class="psteps"><li>${D.stepOpenWal}</li>
-  ${wnum?`<li>${D.stepNum(esc(wnum))}</li>`:`<li>${D.stepGet}</li>`}
+  ${wnum?`<li>${D.stepNum(esc(dig(wnum)))}</li>`:`<li>${D.stepGet}</li>`}
   <li>${D.stepSend(amt)}</li>
   <li>${D.stepPdf}</li></ol>
   ${wprov||!wnum?"":`<div class="paynote">${D.walletWarn}</div>`}
@@ -331,9 +335,8 @@ function payPage(){const o=getOrder();
   ${insCard}${walCard}${cardCard}
   <div class="paynote">${D.payFoot}</div>
  </div><div class="box"><b>${D.orderSummary}</b>${o.items.map(it=>`<div class="itrow"><span class="itt"${dirX(it.title)}>${esc(it.title)}${edTag(it)}</span><div class="itm"><span>× ${numIn(it.q)}</span><b>${moneyIn(it.price*it.q)}</b></div></div>`).join("")}<div class="sum"><div class="tot"><span>${D.total}</span><span>${amt}</span></div></div>
-  <div class="cust"><div><span>${D.name}</span><b>${esc(o.customer.name)}</b></div><div><span>${D.waNumber}</span><b dir="ltr">${esc(o.customer.phone)}</b></div></div>
+  <div class="cust"><div><span>${D.name}</span><b>${esc(o.customer.name)}</b></div><div><span>${D.waNumber}</span><b dir="ltr">${esc(dig(o.customer.phone))}</b></div></div>
   <a class="rm" href="#/cart">${D.backCart}</a></div></div>`;
- app.querySelectorAll("a[data-sent]").forEach(a=>a.addEventListener("click",()=>{setTimeout(()=>{cart={};save();drawerRefresh()},700)}));
  app.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const v=b.dataset.copy;let done=false;
   try{await navigator.clipboard.writeText(v);done=true}catch(e){}
   if(!done){const ta=document.createElement("textarea");ta.value=v;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="-1000px";document.body.appendChild(ta);ta.select();try{done=document.execCommand("copy")}catch(e){}ta.remove()}
@@ -342,7 +345,7 @@ function notFound(){setMeta({title:t("nfTitle"),desc:t("nfLine")});
  app.innerHTML=`<h1 class="sec">${t("nfTitle")}</h1><div class="box"><p class="nfline">${esc(t("nfLine"))}</p><a class="btn" href="#/">${esc(t("backStore"))}</a></div>`}
 function termsPage(){setMeta({title:t("termsTitle"),desc:t("termsLead"),href:"#/terms"});
  app.innerHTML=`<h1 class="sec">${t("termsTitle")}</h1><div class="box terms">${t("termsBody")}<a class="btn" href="#/" style="margin-top:14px">${esc(t("backStore"))}</a></div>`}
-function route(){const h=location.hash.slice(2),[a,b,c]=h.split("/");window.scrollTo(0,0);closeDrawer();
+function route(){const h=location.hash.slice(2),[a,b,c]=h.split("/");window.scrollTo(0,0);closeDrawer();CARDV={};
  stickyBtn=null;stickyCheck();
  document.querySelectorAll(".cats a").forEach(x=>x.classList.toggle("on",x.dataset.k===(a==="c"?decodeURIComponent(b):"")));
  if(a==="p")product(b,c);else if(a==="cart")cartPage();else if(a==="checkout")checkout();else if(a==="pay")payPage();else if(a==="s")home(null,decodeURIComponent(b||""));else if(a==="c")home(decodeURIComponent(b));else if(a==="terms")termsPage();else if(h==="")home();else notFound()}

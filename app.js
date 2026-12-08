@@ -13,9 +13,8 @@ let prev=-1;
 const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 const save=()=>{localStorage.setItem("cart",JSON.stringify(cart));const c=count();$("#cnt").textContent=N(c);$("#cnt").hidden=!c;if(prev>=0&&c>prev)pop($("#cnt"),1.35);prev=c};
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;$("#toasts").replaceChildren(t);setTimeout(()=>{t.classList.add("off");setTimeout(()=>t.remove(),200)},1500)}
-document.addEventListener("load",e=>{if(e.target.tagName==="IMG")e.target.classList.add("ld")},true);
-const settle=r=>(r||document).querySelectorAll("img.fi").forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add("ld")});
-const imgs=(p,all)=>{const L=p.images||[];if(!L.length)return `<span>${esc(p.title)}</span>`;return (all?L:[L[0]]).map((x,i)=>`<img class="fi${i===0?" cur":""}" src="images/${esc(x)}" alt="${esc(p.title)}" decoding="async" onload="this.classList.add('ld')" ${all?"":'loading="lazy"'}>`).join("")};
+const SZ=all=>all?"(min-width:760px) 480px, 92vw":"(min-width:760px) 240px, 45vw";
+const imgs=(p,all)=>{const L=p.images||[];if(!L.length)return `<span>${esc(p.title)}</span>`;return (all?L:[L[0]]).map((x,i)=>{const b=esc(String(x).replace(/\.jpe?g$/i,"")),c=i===0?" cur":"";return `<picture><source type="image/webp" srcset="images/${b}-480.webp 480w, images/${b}-800.webp 800w" sizes="${SZ(all)}"><img class="pi${c}" src="images/${esc(x)}" alt="${esc(p.title)}" width="900" height="1163" decoding="async"${all?"":' loading="lazy"' }></picture>`}).join("")};
 const img=(p,all)=>`<div class="ph">${imgs(p,all)}</div>`;
 const price=p=>p.price==null?`<div class="pr na">السعر يُحدد قريباً</div>`:`<div class="pr">${p.oldPrice&&p.oldPrice>p.price?`<s>${money(p.oldPrice)}</s>`:""}${money(p.price)}</div>`;
 function add(id,q,btn){const p=P(id);if(!p||!ok(p))return;cart[id]=(cart[id]||0)+(q||1);save();toast("اتضاف للسلة");
@@ -32,7 +31,7 @@ function home(cat,q){
  const h=q?`نتائج البحث عن «${esc(q)}»`:cat?esc(cat):"كل المنتجات";
  const st=stagger&&!reduce&&L.length>0;if(L.length)stagger=false;
  const hero=(!q&&!cat&&S.hero)?`<div class="hero"><h1>${esc(S.hero.title)}</h1><p>${esc(S.hero.sub)}</p></div>`:"";
- app.innerHTML=hero+`<h2>${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h2>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st)).join("")}</div>`:empty(I_SEARCH,"مفيش منتجات مطابقة.",`<a class="btn" href="#/">شوف كل المنتجات</a>`));settle(app)}
+ app.innerHTML=hero+`<h2>${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h2>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st)).join("")}</div>`:empty(I_SEARCH,"مفيش منتجات مطابقة.",`<a class="btn" href="#/">شوف كل المنتجات</a>`));}
 let stickyBtn=null;const stickyCheck=()=>{const sb=$("#sbar");if(!stickyBtn){sb.classList.remove("show");return}const s=stickyBtn.getBoundingClientRect().top<0;if(sb.classList.contains("show")!==s){sb.classList.toggle("show",s);sb.setAttribute("aria-hidden",s?"false":"true")}};
 function product(id){const p=P(id);if(!p){app.innerHTML=empty(I_BOX,"المنتج ده مش موجود.",`<a class="btn" href="#/">رجوع للمتجر</a>`);return}
  const many=(p.images||[]).length>1;
@@ -43,10 +42,10 @@ function product(id){const p=P(id);if(!p){app.innerHTML=empty(I_BOX,"المنت�
  <div class="row"><div class="qty"><button data-q="-1" aria-label="أقل">−</button><span id="qv">١</span><button data-q="1" aria-label="أكثر">+</button></div></div>
  <button class="btn y" id="addp" ${ok(p)?"":"disabled"}>${lab}</button>
  <div class="note">نسخة رقمية (PDF). الملف بيتبعتلك على واتساب بعد تأكيد التحويل.</div><div class="desc">${esc(p.desc)}</div></div></div>`;
- settle(app);
+ ;
  let q=1;app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const n=Math.max(1,Math.min(20,q+ +b.dataset.q));if(n===q)return;const up=n>q;q=n;const v=$("#qv");v.textContent=N(q);if(!reduce&&v.animate)v.animate([{opacity:.3,transform:`translateY(${up?6:-6}px)`},{opacity:1,transform:"none"}],{duration:180,easing:"cubic-bezier(.22,1,.36,1)"})});
  $("#addp").onclick=e=>add(id,q,e.currentTarget);
- app.querySelectorAll(".thumbs img").forEach(t=>t.onclick=()=>{app.querySelectorAll(".pd .ph img.fi,.thumbs img").forEach(x=>x.classList.remove("cur"));const i=+t.dataset.i;app.querySelectorAll(".pd .ph img.fi")[i].classList.add("cur");t.classList.add("cur")});
+ app.querySelectorAll(".thumbs img").forEach(t=>t.onclick=()=>{app.querySelectorAll(".pd .ph img.pi,.thumbs img").forEach(x=>x.classList.remove("cur"));const i=+t.dataset.i;app.querySelectorAll(".pd .ph img.pi")[i].classList.add("cur");t.classList.add("cur")});
  const sb=$("#sbar");sb.innerHTML=`<div class="sb"><div><div class="t" dir="ltr">${esc(p.title)}</div>${price(p)}</div><button class="btn y" id="sadd" ${ok(p)?"":"disabled"}>${lab}</button></div>`;
  $("#sadd").onclick=e=>add(id,q,e.currentTarget);
  stickyBtn=$("#addp");stickyCheck()}
@@ -56,10 +55,10 @@ const totals=()=>`<div class="sum"><div class="tot"><span>الإجمالي</span
 const items=L=>L.map(({p,q})=>`<div class="ci">${img(p)}<div class="in"><a class="t" href="#/p/${esc(p.id)}">${esc(p.title)}</a>${price(p)}<div class="row" style="margin:6px 0"><div class="qty"><button data-c="${esc(p.id)}" data-d="-1" aria-label="أقل">−</button><span>${N(q)}</span><button data-c="${esc(p.id)}" data-d="1" aria-label="أكثر">+</button></div><button class="rm" data-r="${esc(p.id)}">حذف</button></div></div></div>`).join("");
 function cartPage(){const L=lines();
  if(!L.length){app.innerHTML=`<h2>السلة</h2>`+empty(I_CART,"السلة فاضية.",`<a class="btn" href="#/">ابدأ التسوق</a>`);return}
- app.innerHTML=`<h2>السلة</h2><div class="lay"><div class="box">${items(L)}</div><div class="box">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">إتمام الطلب</a><div class="note">هتختار طريقة الدفع في الخطوة الجاية، والملف بيوصلك على واتساب بعد تأكيد التحويل.</div></div></div>`;settle(app)}
+ app.innerHTML=`<h2>السلة</h2><div class="lay"><div class="box">${items(L)}</div><div class="box">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">إتمام الطلب</a><div class="note">هتختار طريقة الدفع في الخطوة الجاية، والملف بيوصلك على واتساب بعد تأكيد التحويل.</div></div></div>`;}
 const dr=$("#drawer"),ov=$("#ov");
 function drawerRefresh(){const L=lines();
- dr.innerHTML=`<div class="dh"><b>السلة</b><button id="dx" aria-label="إغلاق">×</button></div>`+(L.length?`<div class="db">${items(L)}</div><div class="df">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">إتمام الطلب</a></div>`:`<div class="db">${empty(I_CART,"السلة فاضية.",`<button class="btn" id="dgo">ابدأ التسوق</button>`)}</div>`);settle(dr)}
+ dr.innerHTML=`<div class="dh"><b>السلة</b><button id="dx" aria-label="إغلاق">×</button></div>`+(L.length?`<div class="db">${items(L)}</div><div class="df">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">إتمام الطلب</a></div>`:`<div class="db">${empty(I_CART,"السلة فاضية.",`<button class="btn" id="dgo">ابدأ التسوق</button>`)}</div>`);}
 function openDrawer(){$("#toasts").replaceChildren();drawerRefresh();ov.classList.add("on");dr.classList.add("open");dr.setAttribute("aria-hidden","false")}
 function closeDrawer(){ov.classList.remove("on");dr.classList.remove("open");dr.setAttribute("aria-hidden","true")}
 window.__drawer={open:openDrawer,close:closeDrawer};
@@ -126,7 +125,7 @@ function payPage(){const o=getOrder();
  </div><div class="box"><b>ملخص الطلب</b>${o.items.map(it=>`<div class="itrow"><bdi dir="ltr" class="itt">${esc(it.title)}</bdi><div class="itm"><span>× ${N(it.q)}</span><b>${money(it.price*it.q)}</b></div></div>`).join("")}<div class="sum"><div class="tot"><span>الإجمالي</span><span>${amt}</span></div></div>
   <div class="cust"><div><span>الاسم</span><b>${esc(o.customer.name)}</b></div><div><span>واتساب</span><b dir="ltr">${esc(o.customer.phone)}</b></div></div>
   <a class="rm" href="#/cart">رجوع للسلة</a></div></div>`;
- settle(app);
+ ;
  app.querySelectorAll("a[data-sent]").forEach(a=>a.addEventListener("click",()=>{setTimeout(()=>{cart={};save();drawerRefresh()},700)}));
  app.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const v=b.dataset.copy;let done=false;
   try{await navigator.clipboard.writeText(v);done=true}catch(e){}

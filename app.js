@@ -13,6 +13,7 @@ let LANG=pickLang();
 const T={
  ar:{
   langSwitch:"English", langAria:"تغيير اللغة", edAria:"لغة النسخة",
+  edReset:"كل الكروت رجعت للنسخة العربية", edShortA:"عربي", edShortE:"إنجليزي", edLongA:"نسخة عربية", edLongE:"نسخة إنجليزية",
   all:"الكل", searchPh:"ابحث عن منتج", searchAria:"بحث", cartAria:"السلة",
   allProducts:"كل المنتجات", searchFor:q=>`نتائج البحث عن «${q}»`,
   noMatch:"مفيش منتجات مطابقة.", browseAll:"شوف كل المنتجات",
@@ -53,6 +54,7 @@ const T={
  },
  en:{
   langSwitch:"العربية", langAria:"Change language", edAria:"Edition language",
+  edReset:"All cards are back to English", edShortA:"Arabic", edShortE:"English", edLongA:"Arabic edition", edLongE:"English edition",
   all:"All", searchPh:"Search products", searchAria:"Search", cartAria:"Cart",
   allProducts:"All products", searchFor:q=>`Search results for “${q}”`,
   noMatch:"No matching products.", browseAll:"Browse all products",
@@ -101,17 +103,25 @@ const pdesc=p=>p["desc_"+LANG]||p.desc_ar||"";
 const plabel=p=>p["label_"+LANG]||p.label_ar||"";
 /* editions: a book that has an Arabic cover (images_ar) shows a small AR|EN switch on its card.
    The edition controls the cover, title, note, label and description; the site language controls the UI. */
-const edOK=p=>!!(p.images_ar&&p.images_ar.length);
-const ED={};                                    // per-card edition; reset when the site language changes
-const edOf=p=>edOK(p)?(ED[p.id]||LANG):LANG;
+const edOK=p=>!!(p.images_ar&&p.images_ar.length);   // two editions: image, copy and cart key
+const switchOK=p=>edOK(p)&&!p.langSwap;             // shows the per-card switch (the set does not)
+/* One rule, both directions: the site language is the default edition of every book. A card's own
+   switch overrides that one book, and holds through refresh and back. Changing the site language puts
+   every book back on the new language and says so. The pill always shows the card's edition. */
+const ED=(()=>{try{return JSON.parse(localStorage.getItem("ed")||"{}")||{}}catch(e){return {}}})();
+const saveED=()=>{try{localStorage.setItem("ed",JSON.stringify(ED))}catch(e){}};
+const edOf=p=>switchOK(p)&&ED[p.id]?ED[p.id]:LANG;
 const pnE=(p,e)=>p["name_"+e]||pn(p);
 const noteE=(p,e)=>p["note_"+e]||pnote(p);
 const labelE=(p,e)=>p["label_"+e]||plabel(p);
 const descE=(p,e)=>p["desc_"+e]||pdesc(p);
-const imgsE=(p,e)=>(e==="ar"&&edOK(p))?p.images_ar:(p.images||[]);
+const imgsE=(p,e)=>(e==="ar"&&p.images_ar&&p.images_ar.length)?p.images_ar:(p.images||[]);
 const ck=(p,e)=>edOK(p)?p.id+"@"+e:p.id;
 const parseKey=k=>{const i=k.indexOf("@"),id=i<0?k:k.slice(0,i),e=i<0?null:k.slice(i+1),p=P(id);return {p,k,ed:p?(e&&edOK(p)?e:LANG):null}};
 const catName=c=>LANG==="ar"?c:((S.categories_en||[])[(S.categories||[]).indexOf(c)]||c);
+const edShort=e=>e==="ar"?t("edShortA"):t("edShortE");
+const edLong=e=>e==="ar"?t("edLongA"):t("edLongE");
+const setTitle=s=>{document.title=s?s+" | "+storeName():storeName()};
 const storeName=()=>LANG==="ar"?S.name_ar:S.name_en;
 const tagline=()=>LANG==="ar"?S.tagline_ar:S.tagline_en;
 function applyLang(){
@@ -129,7 +139,7 @@ function applyLang(){
  const drw=$("#drawer");if(drw)drw.setAttribute("aria-label",t("cart"));
  buildCats();
 }
-function setLang(l){if(l!==LANG&&(l==="ar"||l==="en")){LANG=l;try{localStorage.setItem("lang",l)}catch(e){}for(const k in ED)delete ED[k]}applyLang();route();drawerRefresh()}
+function setLang(l){if(l!==LANG&&(l==="ar"||l==="en")){const had=Object.keys(ED).length;LANG=l;try{localStorage.setItem("lang",l)}catch(e){}for(const k in ED)delete ED[k];saveED();applyLang();route();drawerRefresh();if(had)toast(t("edReset"))}}
 
 /* ---------- helpers ---------- */
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -152,27 +162,33 @@ function add(key,q,btn){const {p}=parseKey(key);if(!p||!ok(p))return;cart[key]=(
  drawerRefresh()}
 let stagger=true;
 const addLabel=p=>p.inStock===false?t("notAvailable"):p.price==null?t("priceSoon"):t("add");
-const edPill=(p,e,tag)=>`<${tag} dir="ltr" class="csw"${tag==="button"?` type="button" data-ed="${esc(p.id)}"`:` href="#/p/${esc(p.id)}/${e==="ar"?"en":"ar"}`} aria-label="${t("edAria")}"><span class="${e==="ar"?"on":""}">عربي</span><i>/</i><span class="${e==="en"?"on":""}">EN</span></${tag}>`;
-function card(p,i,st){const e=edOf(p),h=`#/p/${esc(p.id)}${edOK(p)?"/"+e:""}`;
- return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb">${edOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb">${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d">${esc(noteE(p,e))}</div>${price(p)}<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button></div></div>`}
+const edPill=(p,e,tag)=>`<${tag} dir="ltr" class="csw"${tag==="button"?` type="button" data-ed="${esc(p.id)}"`:` href="#/p/${esc(p.id)}/${e==="ar"?"en":"ar"}"`} aria-label="${t("edAria")}"><span class="${e==="ar"?"on":""}">عربي</span><i>/</i><span class="${e==="en"?"on":""}">EN</span></${tag}>`;
+function card(p,i,st,eo){const e=eo||edOf(p),h=`#/p/${esc(p.id)}${switchOK(p)?"/"+e:""}`;
+ return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb">${switchOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb">${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d">${esc(noteE(p,e))}</div>${price(p)}<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button></div></div>`}
 function empty(svg,txt,btn){return `<div class="empty"><div class="ic">${svg}</div><p>${txt}</p>${btn||""}</div>`}
 const IC=d=>`<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#b9b09a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I_CART=IC('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/>'),I_SEARCH=IC('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),I_BOX=IC('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');
+/* search matches both editions; a hit in only one edition shows that edition */
+const hay=(p,e)=>[p["name_"+e],p["note_"+e],p["label_"+e],p["desc_"+e],e==="ar"?p.category:(S.categories_en||[])[(S.categories||[]).indexOf(p.category)]].filter(Boolean).join(" ").toLowerCase();
 function home(cat,q){
- let L=S.products;if(cat)L=L.filter(p=>p.category===cat);
- if(q){const k=q.trim().toLowerCase();L=L.filter(p=>[pn(p),pnote(p),pdesc(p),catName(p.category),p.name_ar,p.name_en].join(" ").toLowerCase().includes(k))}
+ let L=S.products,ov={};
+ if(cat)L=L.filter(p=>p.category===cat);
+ if(q){const k=q.trim().toLowerCase();L=L.filter(p=>{const a=hay(p,"ar").includes(k),b=hay(p,"en").includes(k);if(a&&!b&&edOK(p))ov[p.id]="ar";else if(b&&!a&&edOK(p))ov[p.id]="en";return a||b})}
  const h=q?t("searchFor")(esc(q)):cat?esc(catName(cat)):t("allProducts");
  const st=stagger&&!reduce&&L.length>0;if(L.length)stagger=false;
  const hero=(!q&&!cat&&S.hero)?`<div class="hero"><h1>${esc(LANG==="ar"?S.hero.title_ar:S.hero.title_en)}</h1><p>${esc(LANG==="ar"?S.hero.sub_ar:S.hero.sub_en)}</p></div>`:"";
- app.innerHTML=hero+`<h2>${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h2>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st)).join("")}</div>`:empty(I_SEARCH,t("noMatch"),`<a class="btn" href="#/">${t("browseAll")}</a>`));}
+ setTitle(q?t("searchFor")(q):cat?catName(cat):"");
+ app.innerHTML=hero+`<h2>${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h2>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st,ov[p.id])).join("")}</div>`:empty(I_SEARCH,t("noMatch"),`<a class="btn" href="#/">${t("browseAll")}</a>`));}
 let stickyBtn=null;const stickyCheck=()=>{const sb=$("#sbar");if(!stickyBtn){sb.classList.remove("show");return}const s=stickyBtn.getBoundingClientRect().top<0;if(sb.classList.contains("show")!==s){sb.classList.toggle("show",s);sb.setAttribute("aria-hidden",s?"false":"true")}};
-function product(id,pe){const p=P(id);if(!p){app.innerHTML=empty(I_BOX,t("missing"),`<a class="btn" href="#/">${t("backStore")}</a>`);return}
- const ed=edOK(p)?((pe==="ar"||pe==="en")?pe:(ED[p.id]||LANG)):LANG;
+function product(id,pe){const p=P(id);if(!p){setTitle(t("missing"));app.innerHTML=empty(I_BOX,t("missing"),`<a class="btn" href="#/">${t("backStore")}</a>`);return}
+ const ed=switchOK(p)?((pe==="ar"||pe==="en")?pe:(ED[p.id]||LANG)):LANG;
+ if(switchOK(p)&&(pe==="ar"||pe==="en")&&ED[p.id]!==pe){ED[p.id]=pe;saveED()}
+ setTitle(pnE(p,ed));
  const list=imgsE(p,ed),many=list.length>1;
  const th=many?`<div class="thumbs">${list.map((x,i)=>`<img class="${i===0?"cur":""}" src="images/${esc(x)}" data-i="${i}" alt="">`).join("")}</div>`:"";
  const lab=addLabel(p);
  app.innerHTML=`<div class="crumb"><a href="#/">${t("home")}</a> › <a href="#/c/${encodeURIComponent(p.category)}">${esc(catName(p.category))}</a></div>
- <div class="pd"><div>${img(p,true,ed)}${th}</div><div class="box">${edOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb">${esc(labelE(p,ed))}</span>`:""}<h1${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</h1>${p["age_"+LANG]?`<div class="age">${esc(p["age_"+LANG])}</div>`:""}${price(p)}
+ <div class="pd"><div>${img(p,true,ed)}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb">${esc(labelE(p,ed))}</span>`:""}<h1${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age">${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}${price(p)}
  <div class="row"><div class="qty"><button data-q="-1" aria-label="${t("less")}">−</button><span id="qv">${N(1)}</span><button data-q="1" aria-label="${t("more")}">+</button></div></div>
  <button class="btn y" id="addp" ${ok(p)?"":"disabled"}>${lab}</button>
  <div class="note">${t("digitalNote")}</div><div class="desc">${descHTML(descE(p,ed))}</div></div></div>`;
@@ -185,9 +201,9 @@ function product(id,pe){const p=P(id);if(!p){app.innerHTML=empty(I_BOX,t("missin
 const lines=()=>Object.keys(cart).map(k=>{const {p,ed}=parseKey(k);return {k,p,ed,q:cart[k]}}).filter(x=>x.p&&ok(x.p));
 const sub=()=>lines().reduce((a,x)=>a+x.p.price*x.q,0);
 const totals=()=>`<div class="sum"><div class="tot"><span>${t("total")}</span><span>${money(sub())}</span></div></div>`;
-const edTag=it=>it.ed?` (${it.ed==="ar"?"عربي":"EN"})`:"";
-const items=L=>L.map(({k,p,ed,q})=>`<div class="ci">${img(p,false,ed)}<div class="in"><a class="t" href="#/p/${esc(p.id)}${edOK(p)?"/"+ed:""}"${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</a>${edOK(p)?`<span class="edtag">${ed==="ar"?"عربي":"EN"}</span>`:""}${price(p)}<div class="row" style="margin:6px 0"><div class="qty"><button data-c="${esc(k)}" data-d="-1" aria-label="${t("less")}">−</button><span>${N(q)}</span><button data-c="${esc(k)}" data-d="1" aria-label="${t("more")}">+</button></div><button class="rm" data-r="${esc(k)}">${t("remove")}</button></div></div></div>`).join("");
-function cartPage(){const L=lines();
+const edTag=it=>it.ed?" ("+edLong(it.ed)+")":"";
+const items=L=>L.map(({k,p,ed,q})=>`<div class="ci">${img(p,false,ed)}<div class="in"><a class="t" href="#/p/${esc(p.id)}${edOK(p)?"/"+ed:""}"${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</a>${edOK(p)?`<span class="edtag">${edShort(ed)}</span>`:""}${price(p)}<div class="row" style="margin:6px 0"><div class="qty"><button data-c="${esc(k)}" data-d="-1" aria-label="${t("less")}">−</button><span>${N(q)}</span><button data-c="${esc(k)}" data-d="1" aria-label="${t("more")}">+</button></div><button class="rm" data-r="${esc(k)}">${t("remove")}</button></div></div></div>`).join("");
+function cartPage(){const L=lines();setTitle(t("cart"));
  if(!L.length){app.innerHTML=`<h2>${t("cart")}</h2>`+empty(I_CART,t("emptyCart"),`<a class="btn" href="#/">${t("startShopping")}</a>`);return}
  app.innerHTML=`<h2>${t("cart")}</h2><div class="lay"><div class="box">${items(L)}</div><div class="box">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a><div class="note">${t("cartNote")}</div></div></div>`;}
 const dr=$("#drawer"),ov=$("#ov");
@@ -203,9 +219,9 @@ document.addEventListener("click",e=>{
  const c=e.target.closest("[data-c]");if(c){const id=c.dataset.c;cart[id]=Math.max(1,Math.min(20,cart[id]+ +c.dataset.d));save();drawerRefresh();if(location.hash==="#/cart")cartPage();return}
  const r=e.target.closest("[data-r]");if(r){delete cart[r.dataset.r];save();drawerRefresh();if(location.hash==="#/cart")cartPage();return}
  const b=e.target.closest("[data-add]");if(b)add(b.dataset.add,1,b);
- const sw=e.target.closest("[data-ed]");if(sw){e.preventDefault();const pid=sw.dataset.ed,p=P(pid);if(p&&edOK(p)){ED[pid]=(ED[pid]||LANG)==="ar"?"en":"ar";const node=document.getElementById("c-"+pid);if(node)node.outerHTML=card(p,+(node.style.getPropertyValue("--i")||0),false)}return}
+ const sw=e.target.closest("[data-ed]");if(sw){e.preventDefault();const pid=sw.dataset.ed,p=P(pid);if(p&&edOK(p)){ED[pid]=(ED[pid]||LANG)==="ar"?"en":"ar";saveED();const node=document.getElementById("c-"+pid);if(node)node.outerHTML=card(p,+(node.style.getPropertyValue("--i")||0),false)}return}
  const lg=e.target.closest("[data-l]");if(lg){e.preventDefault();setLang(lg.dataset.l)}});
-function checkout(){const L=lines();
+function checkout(){const L=lines();setTitle(t("checkout"));
  if(!L.length){location.hash="#/cart";return}
  app.innerHTML=`<h2>${t("checkout")}</h2><div class="lay"><form class="box" id="cf" novalidate>
  <label>${t("name")}</label><input class="f" name="n" autocomplete="name"><div class="err" data-e="n"></div>
@@ -234,6 +250,8 @@ function waText(o,method,paid){
 const waHref=(o,m,paid)=>`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(waText(o,m,paid))}`;
 function payPage(){const o=getOrder();
  if(!o||!o.items||!o.items.length){location.hash="#/cart";return}
+ if(o.lang!==LANG){o.lang=LANG;try{localStorage.setItem("order",JSON.stringify(o))}catch(e){}}
+ setTitle(T[LANG].payTitle);
  const D=T[oLang(o)],numIn=n=>Number(n).toLocaleString(oLang(o)==="ar"?"ar-EG":"en-US"),moneyIn=n=>numIn(n)+" "+(oLang(o)==="ar"?S.currency_ar:S.currency_en);
  const ins=String(PAY.instapay||"").trim(),w=PAY.wallet||{},wnum=String(w.number||"").trim(),wprovRaw=String(w.provider||"").trim(),wprov=wprovRaw?((PROV[oLang(o)]||{})[wprovRaw]||wprovRaw):"",amt=moneyIn(o.sub);
  const insCard=`<div class="pcard"><div class="pch"><span class="pct">${D.instapay}</span><span class="pcb">${D.instant}</span></div>
@@ -280,5 +298,7 @@ $("#sf").onsubmit=e=>{e.preventDefault();const q=$("#q").value.trim();location.h
 if(document.querySelector('script[src*="/.netlify/"]'))document.documentElement.classList.add("nfhost");
 let tick=false;addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{$(".top").classList.toggle("sh",scrollY>4);stickyCheck();tick=false})},{passive:true});
 window.addEventListener("hashchange",route);
+function migrateCart(){let ch=false;for(const k of Object.keys(cart)){const p=P(k);if(p&&edOK(p)){const nk=p.id+"@"+edOf(p);if(nk!==k){cart[nk]=(cart[nk]||0)+cart[k];delete cart[k];ch=true}}}if(ch)save()}
+migrateCart();
 applyLang();save();drawerRefresh();route();
 })();

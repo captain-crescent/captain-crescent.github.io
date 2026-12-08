@@ -33,7 +33,7 @@ window.STORE = {
   products: [
     { id: "captain-crescent-set", category: "قصص كوميكس",
       label_ar: "السلسلة كاملة", label_en: "Complete set",
-      name_ar: "كابتن هلال — السلسلة الكاملة، ٥ كتب",
+      name_ar: "كابتن هلال — السلسلة الكاملة، ٥\u00a0كتب",
       name_en: "Captain Crescent — Complete Set (5 Books)",
       note_ar: "الأربع قصص + كتاب الأنشطة، ملفات PDF للتحميل",
       note_en: "Four stories + activity book, PDF files",

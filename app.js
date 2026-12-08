@@ -15,7 +15,7 @@ const save=()=>{localStorage.setItem("cart",JSON.stringify(cart));const c=count(
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;$("#toasts").replaceChildren(t);setTimeout(()=>{t.classList.add("off");setTimeout(()=>t.remove(),200)},1500)}
 document.addEventListener("load",e=>{if(e.target.tagName==="IMG")e.target.classList.add("ld")},true);
 const settle=r=>(r||document).querySelectorAll("img.fi").forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add("ld")});
-const imgs=(p,all)=>{const L=p.images||[];if(!L.length)return `<span>${esc(p.title)}</span>`;return (all?L:[L[0]]).map((x,i)=>`<img class="fi${i===0?" cur":""}" src="images/${esc(x)}" alt="${esc(p.title)}" decoding="async" ${all?"":'loading="lazy"'}>`).join("")};
+const imgs=(p,all)=>{const L=p.images||[];if(!L.length)return `<span>${esc(p.title)}</span>`;return (all?L:[L[0]]).map((x,i)=>`<img class="fi${i===0?" cur":""}" src="images/${esc(x)}" alt="${esc(p.title)}" decoding="async" onload="this.classList.add('ld')" ${all?"":'loading="lazy"'}>`).join("")};
 const img=(p,all)=>`<div class="ph">${imgs(p,all)}</div>`;
 const price=p=>p.price==null?`<div class="pr na">السعر يُحدد قريباً</div>`:`<div class="pr">${p.oldPrice&&p.oldPrice>p.price?`<s>${money(p.oldPrice)}</s>`:""}${money(p.price)}</div>`;
 function add(id,q,btn){const p=P(id);if(!p||!ok(p))return;cart[id]=(cart[id]||0)+(q||1);save();toast("اتضاف للسلة");

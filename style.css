@@ -272,3 +272,11 @@ html[dir=ltr] .cartlink b{left:auto;right:0}
 .csw:hover{border-color:var(--g);color:var(--g)}
 .csw:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 .edtag{display:inline-block;font-size:10px;font-weight:700;color:#7a5200;background:#fbefd2;padding:1px 6px;border-radius:8px;margin-inline-start:6px;vertical-align:middle}
+
+/* book detail: paragraphs, bullets, age line */
+.age{display:inline-block;font-size:12px;font-weight:600;color:#6b6656;background:#f1efe7;border-radius:999px;padding:4px 10px;margin:2px 0 6px}
+.desc p{margin:0 0 12px}
+.desc p:first-child{color:#1c1c1e;font-weight:600;font-size:16px;line-height:1.6}
+.desc ul{margin:2px 0 14px;padding-inline-start:18px}
+.desc li{margin:0 0 7px;line-height:1.7}
+.desc li::marker{color:var(--g)}

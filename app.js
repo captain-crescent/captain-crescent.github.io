@@ -133,6 +133,9 @@ function setLang(l){if(l!==LANG&&(l==="ar"||l==="en")){LANG=l;try{localStorage.s
 
 /* ---------- helpers ---------- */
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isAR=s=>/[\u0600-\u06FF]/.test(String(s||""));
+const dirA=s=>isAR(s)?' dir="rtl" style="text-align:start"':'';
+const descHTML=txt=>esc(txt||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>l.startsWith("•")?`<li>${l.replace(/^•\s*/,"")}</li>`:`<p>${l}</p>`).join("").replace(/(?:<li>[\s\S]*?<\/li>)+/g,m=>`<ul>${m}</ul>`);
 const P=id=>S.products.find(p=>p.id===id);
 const ok=p=>p.price!=null&&p.inStock!==false;
 const pop=(el,peak)=>{if(!reduce&&el.animate)el.animate([{transform:"scale(1)"},{transform:"scale("+peak+")"},{transform:"scale(1)"}],{duration:220,easing:"cubic-bezier(.22,1,.36,1)"})};
@@ -151,7 +154,7 @@ let stagger=true;
 const addLabel=p=>p.inStock===false?t("notAvailable"):p.price==null?t("priceSoon"):t("add");
 const edPill=(p,e,tag)=>`<${tag} dir="ltr" class="csw"${tag==="button"?` type="button" data-ed="${esc(p.id)}"`:` href="#/p/${esc(p.id)}/${e==="ar"?"en":"ar"}`} aria-label="${t("edAria")}"><span class="${e==="ar"?"on":""}">عربي</span><i>/</i><span class="${e==="en"?"on":""}">EN</span></${tag}>`;
 function card(p,i,st){const e=edOf(p),h=`#/p/${esc(p.id)}${edOK(p)?"/"+e:""}`;
- return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb">${edOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb">${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}">${esc(pnE(p,e))}</a><div class="d">${esc(noteE(p,e))}</div>${price(p)}<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button></div></div>`}
+ return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb">${edOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb">${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d">${esc(noteE(p,e))}</div>${price(p)}<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button></div></div>`}
 function empty(svg,txt,btn){return `<div class="empty"><div class="ic">${svg}</div><p>${txt}</p>${btn||""}</div>`}
 const IC=d=>`<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#b9b09a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I_CART=IC('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/>'),I_SEARCH=IC('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),I_BOX=IC('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');
@@ -169,10 +172,10 @@ function product(id,pe){const p=P(id);if(!p){app.innerHTML=empty(I_BOX,t("missin
  const th=many?`<div class="thumbs">${list.map((x,i)=>`<img class="${i===0?"cur":""}" src="images/${esc(x)}" data-i="${i}" alt="">`).join("")}</div>`:"";
  const lab=addLabel(p);
  app.innerHTML=`<div class="crumb"><a href="#/">${t("home")}</a> › <a href="#/c/${encodeURIComponent(p.category)}">${esc(catName(p.category))}</a></div>
- <div class="pd"><div>${img(p,true,ed)}${th}</div><div class="box">${edOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb">${esc(labelE(p,ed))}</span>`:""}<h1>${esc(pnE(p,ed))}</h1>${price(p)}
+ <div class="pd"><div>${img(p,true,ed)}${th}</div><div class="box">${edOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb">${esc(labelE(p,ed))}</span>`:""}<h1${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</h1>${p["age_"+LANG]?`<div class="age">${esc(p["age_"+LANG])}</div>`:""}${price(p)}
  <div class="row"><div class="qty"><button data-q="-1" aria-label="${t("less")}">−</button><span id="qv">${N(1)}</span><button data-q="1" aria-label="${t("more")}">+</button></div></div>
  <button class="btn y" id="addp" ${ok(p)?"":"disabled"}>${lab}</button>
- <div class="note">${t("digitalNote")}</div><div class="desc">${esc(descE(p,ed))}</div></div></div>`;
+ <div class="note">${t("digitalNote")}</div><div class="desc">${descHTML(descE(p,ed))}</div></div></div>`;
  let q=1;app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const n=Math.max(1,Math.min(20,q+ +b.dataset.q));if(n===q)return;const up=n>q;q=n;const v=$("#qv");v.textContent=N(q);if(!reduce&&v.animate)v.animate([{opacity:.3,transform:`translateY(${up?6:-6}px)`},{opacity:1,transform:"none"}],{duration:180,easing:"cubic-bezier(.22,1,.36,1)"})});
  $("#addp").onclick=ev=>add(ck(p,ed),q,ev.currentTarget);
  app.querySelectorAll(".thumbs img").forEach(x=>x.onclick=()=>{app.querySelectorAll(".pd .ph img.pi,.thumbs img").forEach(y=>y.classList.remove("cur"));const i=+x.dataset.i;app.querySelectorAll(".pd .ph img.pi")[i].classList.add("cur");x.classList.add("cur")});
@@ -183,7 +186,7 @@ const lines=()=>Object.keys(cart).map(k=>{const {p,ed}=parseKey(k);return {k,p,e
 const sub=()=>lines().reduce((a,x)=>a+x.p.price*x.q,0);
 const totals=()=>`<div class="sum"><div class="tot"><span>${t("total")}</span><span>${money(sub())}</span></div></div>`;
 const edTag=it=>it.ed?` (${it.ed==="ar"?"عربي":"EN"})`:"";
-const items=L=>L.map(({k,p,ed,q})=>`<div class="ci">${img(p,false,ed)}<div class="in"><a class="t" href="#/p/${esc(p.id)}${edOK(p)?"/"+ed:""}">${esc(pnE(p,ed))}</a>${edOK(p)?`<span class="edtag">${ed==="ar"?"عربي":"EN"}</span>`:""}${price(p)}<div class="row" style="margin:6px 0"><div class="qty"><button data-c="${esc(k)}" data-d="-1" aria-label="${t("less")}">−</button><span>${N(q)}</span><button data-c="${esc(k)}" data-d="1" aria-label="${t("more")}">+</button></div><button class="rm" data-r="${esc(k)}">${t("remove")}</button></div></div></div>`).join("");
+const items=L=>L.map(({k,p,ed,q})=>`<div class="ci">${img(p,false,ed)}<div class="in"><a class="t" href="#/p/${esc(p.id)}${edOK(p)?"/"+ed:""}"${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</a>${edOK(p)?`<span class="edtag">${ed==="ar"?"عربي":"EN"}</span>`:""}${price(p)}<div class="row" style="margin:6px 0"><div class="qty"><button data-c="${esc(k)}" data-d="-1" aria-label="${t("less")}">−</button><span>${N(q)}</span><button data-c="${esc(k)}" data-d="1" aria-label="${t("more")}">+</button></div><button class="rm" data-r="${esc(k)}">${t("remove")}</button></div></div></div>`).join("");
 function cartPage(){const L=lines();
  if(!L.length){app.innerHTML=`<h2>${t("cart")}</h2>`+empty(I_CART,t("emptyCart"),`<a class="btn" href="#/">${t("startShopping")}</a>`);return}
  app.innerHTML=`<h2>${t("cart")}</h2><div class="lay"><div class="box">${items(L)}</div><div class="box">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a><div class="note">${t("cartNote")}</div></div></div>`;}

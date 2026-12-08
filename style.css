@@ -71,7 +71,7 @@ footer{text-align:center;color:var(--m);font-size:12px;padding:24px 12px 30px}fo
 .card:active{transform:scale(.98);transition-duration:.12s}
 .st{animation:rise .26s var(--e) backwards;animation-delay:calc(var(--i)*40ms)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
-img.fi{opacity:0;transition:opacity .25s var(--e)}img.fi.ld.cur{opacity:1}
+img.fi{transition:opacity .25s var(--e)}
 .btn{transition:transform .15s var(--e),background-color .15s var(--e),filter .15s var(--e)}
 .btn:active:not([disabled]){transform:scale(.97);filter:brightness(.94)}
 .btn.ok{background:#2e7d4f;color:#fff}
@@ -89,7 +89,7 @@ img.fi{opacity:0;transition:opacity .25s var(--e)}img.fi.ld.cur{opacity:1}
 .sb .t{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sb .pr{font-size:15px}.sb .btn{width:auto;padding:11px 22px;flex:none}
 #toasts{position:fixed;left:0;right:0;bottom:22px;display:flex;justify-content:center;pointer-events:none;z-index:30}
 .toast{position:static;right:auto;bottom:auto;background:#111;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;animation:tin .2s var(--e)}.toast.off{animation:tout .18s var(--e) forwards}@keyframes tin{from{opacity:0;transform:translateY(10px)}}@keyframes tout{to{opacity:0;transform:translateY(8px)}}
-.pd .ph{position:relative}.ph img.fi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pd .ph{position:relative}.ph img.fi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pd .ph img.fi{opacity:0}.pd .ph img.fi.cur{opacity:1}
 .thumbs img{transition:border-color .2s var(--e)}.thumbs img.cur{border-color:var(--g)}
 .w:active{filter:brightness(.92)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

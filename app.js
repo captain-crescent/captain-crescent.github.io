@@ -32,7 +32,7 @@ const T={
   pending:"بيانات الاستلام هتتأكد معاك على واتساب قبل التحويل",
   copy:"نسخ", copied:"تم النسخ", copyFail:"مش قادر أنسخ تلقائيًا، انسخ الرقم من فوق",
   stepOpenIns:"افتح تطبيق إنستابي واختار «تحويل».",
-  stepInsAddr:n=>`اختار <bdi dir="ltr">Payment Address</bdi> واكتب الرقم <bdi dir="ltr">${n}</bdi>.`,
+  stepInsAddr:n=>`اختار <bdi dir="ltr">Payment Address</bdi> (عنوان الدفع) واكتب الرقم <bdi dir="ltr">${n}</bdi>.`,
   stepGet:"هيوصلك رقم الاستلام على واتساب.",
   stepSend:amt=>`حوّل ${amt}، وصوّر شاشة التحويل وابعتها على واتساب مع رقم الطلب.`,
   stepPdf:"بعد تأكيد التحويل بيتبعتلك ملف الـPDF على واتساب.",

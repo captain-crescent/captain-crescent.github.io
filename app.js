@@ -32,7 +32,7 @@ const T={
   pending:"بيانات الاستلام هتتأكد معاك على واتساب قبل التحويل",
   copy:"نسخ", copied:"تم النسخ", copyFail:"مش قادر أنسخ تلقائيًا، انسخ الرقم من فوق",
   stepOpenIns:"افتح تطبيق إنستابي واختار «تحويل».",
-  stepInsAddr:n=>`اختار <bdi dir="ltr">Payment Address</bdi> واكتب الرقم <bdi dir="ltr">${n}</bdi>.`,
+  stepInsAddr:n=>`اختار <bdi dir="ltr">Payment Address</bdi> (عنوان الدفع) واكتب الرقم <bdi dir="ltr">${n}</bdi>.`,
   stepGet:"هيوصلك رقم الاستلام على واتساب.",
   stepSend:amt=>`حوّل ${amt}، وصوّر شاشة التحويل وابعتها على واتساب مع رقم الطلب.`,
   stepPdf:"بعد تأكيد التحويل بيتبعتلك ملف الـPDF على واتساب.",
@@ -110,9 +110,11 @@ function applyLang(){
  if(st)st.textContent=tagline();
  if(ls){ls.innerHTML=`<span class="${LANG==="ar"?"on":""}" data-l="ar">العربية</span><i>/</i><span class="${LANG==="en"?"on":""}" data-l="en">English</span>`;
   ls.setAttribute("aria-label",t("langAria"));ls.title=t("langAria")}
- const q=$("#q");if(q)q.placeholder=t("searchPh");
+ const q=$("#q");if(q){q.placeholder=t("searchPh");q.setAttribute("aria-label",t("searchAria"))}
  const sb=$("#sf button");if(sb)sb.setAttribute("aria-label",t("searchAria"));
  const cb=$("#cartbtn");if(cb)cb.setAttribute("aria-label",t("cartAria"));
+ const ftn=$("#ftnote");if(ftn)ftn.textContent=t("footer");
+ const drw=$("#drawer");if(drw)drw.setAttribute("aria-label",t("cart"));
  buildCats();
 }
 function setLang(l){if(l!==LANG&&(l==="ar"||l==="en")){LANG=l;try{localStorage.setItem("lang",l)}catch(e){}}applyLang();route();drawerRefresh()}

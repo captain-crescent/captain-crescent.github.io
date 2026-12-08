@@ -31,7 +31,7 @@ const T={
   payNote:"حوّل المبلغ على الرقم اللي تحت، وابعت صورة التحويل على واتساب مع رقم الطلب. بعد تأكيد التحويل بيتبعتلك الملف على واتساب على نفس الرقم اللي كتبته.",
   instapay:"إنستابي", instant:"تحويل فوري", instapaySub:"تحويل من تطبيق بنكك أو محفظتك على الرقم ده.",
   pending:"بيانات الاستلام هتتأكد معاك على واتساب قبل التحويل",
-  copy:"نسخ", copied:"تم النسخ", copyFail:"مش قادر أنسخ تلقائيًا، انسخ الرقم من فوق",
+  copy:"نسخ", copied:"تم النسخ", copyFail:"مش قادر أنسخ أوتوماتيك، انسخ الرقم من فوق",
   stepOpenIns:"افتح تطبيق إنستابي واختار «تحويل».",
   stepInsAddr:n=>`اختار <bdi dir="ltr">Payment Address</bdi> (عنوان الدفع) واكتب الرقم <bdi dir="ltr">${n}</bdi>.`,
   stepGet:"هيوصلك رقم الاستلام على واتساب.",
@@ -50,7 +50,15 @@ const T={
   pmInsta:"إنستابي (حوّلت)", pmWallet:"محفظة إلكترونية (حوّلت)",
   waTitle:"طلب جديد من", waOrderNo:"رقم الطلب: ", waTotal:"الإجمالي: ", waName:"الاسم: ",
   waPhone:"واتساب: ", waMethod:"طريقة الدفع: ", waPaid:"حوّلت المبلغ، وصورة التحويل هبعتها هنا.",
-  waClose:"الملف يبعت على واتساب بعد تأكيد التحويل."
+  waClose:"الملف يبعت على واتساب بعد تأكيد التحويل.",
+  nfTitle:"الصفحة مش موجودة", nfLine:"اللينك اللي فتحته مش موجود في المتجر. ارجع للرئيسية واختار من الكروت.",
+  termsTitle:"الشروط والتوصيل", ftTerms:"الشروط والتوصيل",
+  termsLead:"كل كتاب نسخة رقمية PDF بتوصلك على واتساب بعد تأكيد التحويل.",
+  termsBody:`<p><b>إيه اللي بتشتريه:</b> نسخة رقمية PDF من الكتاب. مفيش نسخة ورقية ومفيش شحن، والملف بيتبعت على واتساب بعد تأكيد التحويل.</p>
+  <p><b>الملف موصلش؟</b> كلّمنا على واتساب على نفس الرقم اللي حوّلت عليه، وابعت رقم الطلب، ونبعته تاني.</p>
+  <p><b>الملف غلط أو ناقص؟</b> بنبعته صح على طول، من غير أي فلوس زيادة.</p>
+  <p><b>الاسترجاع:</b> بيتقرر حالة بحالة على واتساب، لأن الملف رقمي وبيوصل في نفس اليوم.</p>
+  <p><b>تكلم معانا:</b> واتساب <bdi dir="ltr">+${S.whatsapp}</bdi></p>`
  },
  en:{
   langSwitch:"العربية", langAria:"Change language", edAria:"Edition language",
@@ -91,7 +99,15 @@ const T={
   pmInsta:"InstaPay (transferred)", pmWallet:"E-wallet (transferred)",
   waTitle:"New order from", waOrderNo:"Order number: ", waTotal:"Total: ", waName:"Name: ",
   waPhone:"WhatsApp: ", waMethod:"Payment method: ", waPaid:"I have sent the transfer, and I will send the screenshot here.",
-  waClose:"The file is sent on WhatsApp once the transfer is confirmed."
+  waClose:"The file is sent on WhatsApp once the transfer is confirmed.",
+  nfTitle:"Page not found", nfLine:"This link is not in the store. Go back to the home page and pick a book.",
+  termsTitle:"Terms and delivery", ftTerms:"Terms and delivery",
+  termsLead:"Every book is a digital PDF sent on WhatsApp once the transfer is confirmed.",
+  termsBody:`<p><b>What you get:</b> a digital PDF of the book. There is no printed copy and no shipping, and the file is sent on WhatsApp once the transfer is confirmed.</p>
+  <p><b>File not arrived?</b> Message us on WhatsApp at the same number you transferred to, with the order number, and we send it again.</p>
+  <p><b>Wrong or incomplete file?</b> We send the correct one straight away, at no extra cost.</p>
+  <p><b>Refunds:</b> decided case by case on WhatsApp, because the file is digital and arrives the same day.</p>
+  <p><b>Talk to us:</b> WhatsApp <bdi dir="ltr">+${S.whatsapp}</bdi></p>`
  }};
 const t=k=>{const v=T[LANG][k];return v!==undefined?v:(T.ar[k]!==undefined?T.ar[k]:k)};
 const N=n=>Number(n).toLocaleString(LANG==="ar"?"ar-EG":"en-US");
@@ -121,7 +137,32 @@ const parseKey=k=>{const i=k.indexOf("@"),id=i<0?k:k.slice(0,i),e=i<0?null:k.sli
 const catName=c=>LANG==="ar"?c:((S.categories_en||[])[(S.categories||[]).indexOf(c)]||c);
 const edShort=e=>e==="ar"?t("edShortA"):t("edShortE");
 const edLong=e=>e==="ar"?t("edLongA"):t("edLongE");
-const setTitle=s=>{document.title=s?s+" | "+storeName():storeName()};
+const BASE="https://captain-crescent.github.io/";
+const DEFAULT_IMG="captain-crescent-set.jpg";
+function metaTag(attr,key){let el=document.head.querySelector(`meta[${attr}="${key}"]`);if(!el){el=document.createElement("meta");el.setAttribute(attr,key);document.head.appendChild(el)}return el}
+function setMeta(o){o=o||{};const name=storeName();const title=o.title?o.title+" | "+name:name;
+ document.title=title;
+ const desc=o.desc||tagline();
+ const href=o.href||"";
+ const url=BASE+href;
+ const img=BASE+"images/"+(o.img||DEFAULT_IMG);
+ metaTag("name","description").setAttribute("content",desc);
+ metaTag("property","og:type").setAttribute("content","website");
+ metaTag("property","og:site_name").setAttribute("content",name);
+ metaTag("property","og:title").setAttribute("content",title);
+ metaTag("property","og:description").setAttribute("content",desc);
+ metaTag("property","og:image").setAttribute("content",img);
+ metaTag("property","og:image:alt").setAttribute("content",title);
+ metaTag("property","og:url").setAttribute("content",url);
+ metaTag("property","og:locale").setAttribute("content",LANG==="ar"?"ar_EG":"en_US");
+ metaTag("name","twitter:card").setAttribute("content","summary_large_image");
+ metaTag("name","twitter:title").setAttribute("content",title);
+ metaTag("name","twitter:description").setAttribute("content",desc);
+ metaTag("name","twitter:image").setAttribute("content",img);
+ let c=document.head.querySelector('link[rel="canonical"]');
+ if(!c){c=document.createElement("link");c.rel="canonical";document.head.appendChild(c)}
+ c.href=url}
+const setTitle=s=>setMeta({title:s});
 const storeName=()=>LANG==="ar"?S.name_ar:S.name_en;
 const tagline=()=>LANG==="ar"?S.tagline_ar:S.tagline_en;
 function applyLang(){
@@ -136,6 +177,7 @@ function applyLang(){
  const sb=$("#sf button");if(sb)sb.setAttribute("aria-label",t("searchAria"));
  const cb=$("#cartbtn");if(cb)cb.setAttribute("aria-label",t("cartAria"));
  const ftn=$("#ftnote");if(ftn)ftn.textContent=t("footer");
+ const ftl=$("#ftterms");if(ftl)ftl.textContent=t("ftTerms");
  const drw=$("#drawer");if(drw)drw.setAttribute("aria-label",t("cart"));
  buildCats();
 }
@@ -145,7 +187,7 @@ function setLang(l){if(l!==LANG&&(l==="ar"||l==="en")){const had=Object.keys(ED)
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const isAR=s=>/[\u0600-\u06FF]/.test(String(s||""));
 const dirA=s=>isAR(s)?' dir="rtl" style="text-align:start"':'';
-const dirX=s=>' dir="'+(isAR(s)?"rtl":"ltr")+'"';
+const dirX=s=>{const a=isAR(s);return ' dir="'+(a?"rtl":"ltr")+'" lang="'+(a?"ar":"en")+'"'};
 const descHTML=txt=>esc(txt||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>l.startsWith("•")?`<li>${l.replace(/^•\s*/,"")}</li>`:`<p>${l}</p>`).join("").replace(/(?:<li>[\s\S]*?<\/li>)+/g,m=>`<ul>${m}</ul>`);
 const P=id=>S.products.find(p=>p.id===id);
 const ok=p=>p.price!=null&&p.inStock!==false;
@@ -178,18 +220,27 @@ function home(cat,q){
  const h=q?t("searchFor")(esc(q)):cat?esc(catName(cat)):t("allProducts");
  const st=stagger&&!reduce&&L.length>0;if(L.length)stagger=false;
  const hero=(!q&&!cat&&S.hero)?`<div class="hero"><h1>${esc(LANG==="ar"?S.hero.title_ar:S.hero.title_en)}</h1><p>${esc(LANG==="ar"?S.hero.sub_ar:S.hero.sub_en)}</p></div>`:"";
- setTitle(q?t("searchFor")(q):cat?catName(cat):"");
- app.innerHTML=hero+`<h2>${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h2>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st,ov[p.id])).join("")}</div>`:empty(I_SEARCH,t("noMatch"),`<a class="btn" href="#/">${t("browseAll")}</a>`));}
-let stickyBtn=null;const stickyCheck=()=>{const sb=$("#sbar");if(!stickyBtn){sb.classList.remove("show");return}const s=stickyBtn.getBoundingClientRect().top<0;if(sb.classList.contains("show")!==s){sb.classList.toggle("show",s);sb.setAttribute("aria-hidden",s?"false":"true")}};
-function product(id,pe){const p=P(id);if(!p){setTitle(t("missing"));app.innerHTML=empty(I_BOX,t("missing"),`<a class="btn" href="#/">${t("backStore")}</a>`);return}
+ setMeta({title:q?t("searchFor")(q):cat?catName(cat):"",
+  desc:q?t("searchFor")(q):(LANG==="ar"?S.hero.sub_ar:S.hero.sub_en),
+  img:(q||cat)?DEFAULT_IMG:(S.products[0]&&S.products[0].images?S.products[0].images[0]:DEFAULT_IMG),
+  href:q?"#/s/"+encodeURIComponent(q):cat?"#/c/"+encodeURIComponent(cat):""});
+ app.innerHTML=hero+`<h1 class="sec">${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h1>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st,ov[p.id])).join("")}</div>`:empty(I_SEARCH,t("noMatch"),`<a class="btn" href="#/">${t("browseAll")}</a>`));}
+let stickyBtn=null;
+const stickyCheck=()=>{const sb=$("#sbar");const root=document.documentElement;
+ if(!stickyBtn){sb.classList.remove("show");root.classList.remove("sbaron");return}
+ const top=$(".top");const hh=top?top.offsetHeight:0;
+ const s=stickyBtn.getBoundingClientRect().top<hh+4;
+ if(sb.classList.contains("show")!==s){sb.classList.toggle("show",s);sb.setAttribute("aria-hidden",s?"false":"true");root.classList.toggle("sbaron",s)}};
+function product(id,pe){const p=P(id);if(!p){setMeta({title:t("missing"),desc:t("nfLine")});app.innerHTML=empty(I_BOX,t("missing"),`<a class="btn" href="#/">${t("backStore")}</a>`);return}
+ if(pe&&!switchOK(p)){location.replace("#/p/"+encodeURIComponent(id));return}
  const ed=switchOK(p)?((pe==="ar"||pe==="en")?pe:(ED[p.id]||LANG)):LANG;
  if(switchOK(p)&&(pe==="ar"||pe==="en")&&ED[p.id]!==pe){ED[p.id]=pe;saveED()}
- setTitle(pnE(p,ed));
  const list=imgsE(p,ed),many=list.length>1;
+ setMeta({title:pnE(p,ed),desc:noteE(p,ed),img:list[0],href:"#/p/"+p.id+(switchOK(p)?"/"+ed:"")});
  const th=many?`<div class="thumbs">${list.map((x,i)=>`<img class="${i===0?"cur":""}" src="images/${esc(x)}" data-i="${i}" alt="">`).join("")}</div>`:"";
  const lab=addLabel(p);
  app.innerHTML=`<div class="crumb"><a href="#/">${t("home")}</a> › <a href="#/c/${encodeURIComponent(p.category)}">${esc(catName(p.category))}</a></div>
- <div class="pd"><div>${img(p,true,ed)}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age">${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}${price(p)}
+ <div class="pd"><div>${img(p,true,ed)}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}${price(p)}
  <div class="row"><div class="qty"><button data-q="-1" aria-label="${t("less")}">−</button><span id="qv">${N(1)}</span><button data-q="1" aria-label="${t("more")}">+</button></div></div>
  <button class="btn y" id="addp" ${ok(p)?"":"disabled"}>${lab}</button>
  <div class="note">${t("digitalNote")}</div><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div></div></div>`;
@@ -202,11 +253,12 @@ function product(id,pe){const p=P(id);if(!p){setTitle(t("missing"));app.innerHTM
 const lines=()=>Object.keys(cart).map(k=>{const {p,ed}=parseKey(k);return {k,p,ed,q:cart[k]}}).filter(x=>x.p&&ok(x.p));
 const sub=()=>lines().reduce((a,x)=>a+x.p.price*x.q,0);
 const totals=()=>`<div class="sum"><div class="tot"><span>${t("total")}</span><span>${money(sub())}</span></div></div>`;
-const edTag=it=>it.ed?" ("+edLong(it.ed)+")":"";
+const edTag=it=>it.ed?` <span class="edtag">${esc(edLong(it.ed))}</span>`:"";
+const edTagTxt=it=>it.ed?" ("+edLong(it.ed)+")":"";
 const items=L=>L.map(({k,p,ed,q})=>`<div class="ci">${img(p,false,ed)}<div class="in"><a class="t" href="#/p/${esc(p.id)}${edOK(p)?"/"+ed:""}"${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</a>${edOK(p)?`<span class="edtag">${edShort(ed)}</span>`:""}${price(p)}<div class="row" style="margin:6px 0"><div class="qty"><button data-c="${esc(k)}" data-d="-1" aria-label="${t("less")}">−</button><span>${N(q)}</span><button data-c="${esc(k)}" data-d="1" aria-label="${t("more")}">+</button></div><button class="rm" data-r="${esc(k)}">${t("remove")}</button></div></div></div>`).join("");
-function cartPage(){const L=lines();setTitle(t("cart"));
- if(!L.length){app.innerHTML=`<h2>${t("cart")}</h2>`+empty(I_CART,t("emptyCart"),`<a class="btn" href="#/">${t("startShopping")}</a>`);return}
- app.innerHTML=`<h2>${t("cart")}</h2><div class="lay"><div class="box">${items(L)}</div><div class="box">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a><div class="note">${t("cartNote")}</div></div></div>`;}
+function cartPage(){const L=lines();setMeta({title:t("cart"),desc:t("cartNote"),href:"#/cart"});
+ if(!L.length){app.innerHTML=`<h1 class="sec">${t("cart")}</h1>`+empty(I_CART,t("emptyCart"),`<a class="btn" href="#/">${t("startShopping")}</a>`);return}
+ app.innerHTML=`<h1 class="sec">${t("cart")}</h1><div class="lay"><div class="box">${items(L)}</div><div class="box">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a><div class="note">${t("cartNote")}</div></div></div>`;}
 const dr=$("#drawer"),ov=$("#ov");
 function drawerRefresh(){const L=lines();
  dr.innerHTML=`<div class="dh"><b>${t("cart")}</b><button id="dx" aria-label="${t("close")}">×</button></div>`+(L.length?`<div class="db">${items(L)}</div><div class="df">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a></div>`:`<div class="db">${empty(I_CART,t("emptyCart"),`<button class="btn" id="dgo">${t("startShopping")}</button>`)}</div>`);}
@@ -222,14 +274,14 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("[data-add]");if(b)add(b.dataset.add,1,b);
  const sw=e.target.closest("[data-ed]");if(sw){e.preventDefault();const pid=sw.dataset.ed,p=P(pid);if(p&&edOK(p)){ED[pid]=(ED[pid]||LANG)==="ar"?"en":"ar";saveED();const node=document.getElementById("c-"+pid);if(node)node.outerHTML=card(p,+(node.style.getPropertyValue("--i")||0),false)}return}
  const lg=e.target.closest("[data-l]");if(lg){e.preventDefault();setLang(lg.dataset.l)}});
-function checkout(){const L=lines();setTitle(t("checkout"));
+function checkout(){const L=lines();setMeta({title:t("checkout"),desc:t("checkoutNote"),href:"#/checkout"});
  if(!L.length){location.hash="#/cart";return}
- app.innerHTML=`<h2>${t("checkout")}</h2><div class="lay"><form class="box" id="cf" novalidate>
+ app.innerHTML=`<h1 class="sec">${t("checkout")}</h1><div class="lay"><form class="box" id="cf" novalidate>
  <label>${t("name")}</label><input class="f" name="n" autocomplete="name"><div class="err" data-e="n"></div>
  <label>${t("waNumber")}</label><input class="f" name="p" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" dir="ltr"><div class="err" data-e="p"></div>
  <button class="btn" style="margin-top:14px">${t("continuePay")}</button>
  <div class="note">${t("checkoutNote")}</div></form>
- <div class="box"><b>${t("orderSummary")}</b>${L.map(({p,ed,q})=>`<div class="itrow"><bdi dir="ltr" class="itt">${esc(pnE(p,ed)+edTag({ed:edOK(p)?ed:null}))}</bdi><div class="itm"><span>× ${N(q)}</span><b>${money(p.price*q)}</b></div></div>`).join("")}${totals()}</div></div>`;
+ <div class="box"><b>${t("orderSummary")}</b>${L.map(({p,ed,q})=>`<div class="itrow"><span class="itt"${dirX(pnE(p,ed))}>${esc(pnE(p,ed))}${edTag({ed:edOK(p)?ed:null})}</span><div class="itm"><span>× ${N(q)}</span><b>${money(p.price*q)}</b></div></div>`).join("")}${totals()}</div></div>`;
  $("#cf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),v=k=>(f.get(k)||"").trim(),er={};
   if(v("n").length<3)er.n=t("errName");
   const ph=v("p").replace(/[\s-]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
@@ -244,7 +296,7 @@ const getOrder=()=>{try{return JSON.parse(localStorage.getItem("order")||"null")
 const oLang=o=>(o&&o.lang==="en")?"en":"ar";
 function waText(o,method,paid){
  const D=T[oLang(o)],numIn=n=>Number(n).toLocaleString(oLang(o)==="ar"?"ar-EG":"en-US"),moneyIn=n=>numIn(n)+" "+(oLang(o)==="ar"?S.currency_ar:S.currency_en);
- const L=[D.waTitle+" "+(oLang(o)==="ar"?S.name_ar:S.name_en),D.waOrderNo+o.id,"",...o.items.map(it=>`• ${numIn(it.q)} × ${it.title}${edTag(it)} = ${moneyIn(it.price*it.q)}`),"",D.waTotal+moneyIn(o.sub),"",D.waName+o.customer.name,D.waPhone+o.customer.phone,"",D.waMethod+method];
+ const L=[D.waTitle+" "+(oLang(o)==="ar"?S.name_ar:S.name_en),D.waOrderNo+o.id,"",...o.items.map(it=>`• ${numIn(it.q)} × ${it.title}${edTagTxt(it)} = ${moneyIn(it.price*it.q)}`),"",D.waTotal+moneyIn(o.sub),"",D.waName+o.customer.name,D.waPhone+o.customer.phone,"",D.waMethod+method];
  if(paid)L.push(D.waPaid);
  L.push("",D.waClose);
  return L.join("\n")}
@@ -252,7 +304,7 @@ const waHref=(o,m,paid)=>`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(
 function payPage(){const o=getOrder();
  if(!o||!o.items||!o.items.length){location.hash="#/cart";return}
  if(o.lang!==LANG){o.lang=LANG;try{localStorage.setItem("order",JSON.stringify(o))}catch(e){}}
- setTitle(T[LANG].payTitle);
+ setMeta({title:T[LANG].payTitle,desc:T[LANG].payNote});
  const D=T[oLang(o)],numIn=n=>Number(n).toLocaleString(oLang(o)==="ar"?"ar-EG":"en-US"),moneyIn=n=>numIn(n)+" "+(oLang(o)==="ar"?S.currency_ar:S.currency_en);
  const ins=String(PAY.instapay||"").trim(),w=PAY.wallet||{},wnum=String(w.number||"").trim(),wprovRaw=String(w.provider||"").trim(),wprov=wprovRaw?((PROV[oLang(o)]||{})[wprovRaw]||wprovRaw):"",amt=moneyIn(o.sub);
  const insCard=`<div class="pcard"><div class="pch"><span class="pct">${D.instapay}</span><span class="pcb">${D.instant}</span></div>
@@ -274,13 +326,13 @@ function payPage(){const o=getOrder();
   <a class="btn w" data-sent target="_blank" rel="noopener" href="${waHref(o,D.pmWallet,true)}">${D.sendProof}</a></div>`;
  const cardCard=`<div class="pcard off"><div class="pch"><span class="pct">${D.cardTitle}</span><span class="pcb soon">${D.soon}</span></div>
   <p class="pcs">${D.cardSoon}</p><button class="btn" type="button" disabled>${D.soon}</button></div>`;
- app.innerHTML=`<h2>${D.payTitle}</h2><div class="lay"><div>
+ app.innerHTML=`<h1 class="sec">${D.payTitle}</h1><div class="lay"><div>
   <div class="box ordbox"><div class="ordhead"><div><div class="ordlbl">${D.orderNo}</div><div class="ordid" dir="ltr">${esc(o.id)}</div></div>
   <div class="ordamt"><div class="ordlbl">${D.toTransfer}</div><div class="ordval">${amt}</div></div></div>
   <div class="note">${D.payNote}</div></div>
   ${insCard}${walCard}${cardCard}
   <div class="paynote">${D.payFoot}</div>
- </div><div class="box"><b>${D.orderSummary}</b>${o.items.map(it=>`<div class="itrow"><bdi dir="ltr" class="itt">${esc(it.title+edTag(it))}</bdi><div class="itm"><span>× ${numIn(it.q)}</span><b>${moneyIn(it.price*it.q)}</b></div></div>`).join("")}<div class="sum"><div class="tot"><span>${D.total}</span><span>${amt}</span></div></div>
+ </div><div class="box"><b>${D.orderSummary}</b>${o.items.map(it=>`<div class="itrow"><span class="itt"${dirX(it.title)}>${esc(it.title)}${edTag(it)}</span><div class="itm"><span>× ${numIn(it.q)}</span><b>${moneyIn(it.price*it.q)}</b></div></div>`).join("")}<div class="sum"><div class="tot"><span>${D.total}</span><span>${amt}</span></div></div>
   <div class="cust"><div><span>${D.name}</span><b>${esc(o.customer.name)}</b></div><div><span>${D.waNumber}</span><b dir="ltr">${esc(o.customer.phone)}</b></div></div>
   <a class="rm" href="#/cart">${D.backCart}</a></div></div>`;
  app.querySelectorAll("a[data-sent]").forEach(a=>a.addEventListener("click",()=>{setTimeout(()=>{cart={};save();drawerRefresh()},700)}));
@@ -288,16 +340,20 @@ function payPage(){const o=getOrder();
   try{await navigator.clipboard.writeText(v);done=true}catch(e){}
   if(!done){const ta=document.createElement("textarea");ta.value=v;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="-1000px";document.body.appendChild(ta);ta.select();try{done=document.execCommand("copy")}catch(e){}ta.remove()}
   b.textContent=done?D.copied:D.copy;b.classList.toggle("ok",done);if(!done)toast(D.copyFail);clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=D.copy;b.classList.remove("ok")},1700)})}
+function notFound(){setMeta({title:t("nfTitle"),desc:t("nfLine")});
+ app.innerHTML=`<h1 class="sec">${t("nfTitle")}</h1><div class="box"><p class="nfline">${esc(t("nfLine"))}</p><a class="btn" href="#/">${esc(t("backStore"))}</a></div>`}
+function termsPage(){setMeta({title:t("termsTitle"),desc:t("termsLead"),href:"#/terms"});
+ app.innerHTML=`<h1 class="sec">${t("termsTitle")}</h1><div class="box terms">${t("termsBody")}<a class="btn" href="#/" style="margin-top:14px">${esc(t("backStore"))}</a></div>`}
 function route(){const h=location.hash.slice(2),[a,b,c]=h.split("/");window.scrollTo(0,0);closeDrawer();
  stickyBtn=null;stickyCheck();
  document.querySelectorAll(".cats a").forEach(x=>x.classList.toggle("on",x.dataset.k===(a==="c"?decodeURIComponent(b):"")));
- if(a==="p")product(b,c);else if(a==="cart")cartPage();else if(a==="checkout")checkout();else if(a==="pay")payPage();else if(a==="s")home(null,decodeURIComponent(b||""));else if(a==="c")home(decodeURIComponent(b));else home()}
+ if(a==="p")product(b,c);else if(a==="cart")cartPage();else if(a==="checkout")checkout();else if(a==="pay")payPage();else if(a==="s")home(null,decodeURIComponent(b||""));else if(a==="c")home(decodeURIComponent(b));else if(a==="terms")termsPage();else if(h==="")home();else notFound()}
 function buildCats(){const el=$("#cats");if(!el)return;
  el.innerHTML=`<a href="#/" data-k="" class="on">${t("all")}</a>`+(S.categories||[]).map(c=>`<a href="#/c/${encodeURIComponent(c)}" data-k="${esc(c)}">${esc(catName(c))}</a>`).join("");
  const a=location.hash.slice(2).split("/")[0];if(a==="c"){const c=decodeURIComponent(location.hash.slice(4));el.querySelectorAll("a").forEach(x=>x.classList.toggle("on",x.dataset.k===c))}}
 $("#sf").onsubmit=e=>{e.preventDefault();const q=$("#q").value.trim();location.hash=q?"#/s/"+encodeURIComponent(q):"#/"};
 if(document.querySelector('script[src*="/.netlify/"]'))document.documentElement.classList.add("nfhost");
-let tick=false;addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{$(".top").classList.toggle("sh",scrollY>4);stickyCheck();tick=false})},{passive:true});
+let tick=false;addEventListener("scroll",()=>{stickyCheck();if(tick)return;tick=true;requestAnimationFrame(()=>{$(".top").classList.toggle("sh",scrollY>4);tick=false})},{passive:true});
 window.addEventListener("hashchange",route);
 function migrateCart(){let ch=false;for(const k of Object.keys(cart)){const p=P(k);if(p&&edOK(p)){const nk=p.id+"@"+edOf(p);if(nk!==k){cart[nk]=(cart[nk]||0)+cart[k];delete cart[k];ch=true}}}if(ch)save()}
 migrateCart();

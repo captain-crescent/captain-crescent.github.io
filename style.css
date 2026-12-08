@@ -262,15 +262,16 @@ html[dir=ltr] .cartlink b{left:auto;right:0}
 /* header: logo and the language pill on the start side, cart on the far end, search on its own row at 390 */
 .navrow{display:flex;align-items:center;max-width:1100px;margin:auto;padding:0 16px 10px}
 .navrow .cats{flex:1;min-width:0;padding:0;margin:0;max-width:none}
-.bar .lang{margin:0;flex:none}
+.bar .logo{order:1}.bar .lang{margin:0;flex:none}
 @media(max-width:759px){
  .bar{flex-wrap:wrap;row-gap:8px}
- .bar .logo{order:1}.bar .lang{order:2}.bar .cartlink{order:3;margin-inline-start:auto}
+ .bar .lang{order:2;margin-inline-start:auto}
+ .bar .cartlink{order:3;margin-inline-start:0}
  .bar .search{order:4;flex:1 1 100%}
  .navrow .cats{gap:18px}
  .navrow .cats a{font-size:13px;padding:6px 0 8px}
 }
-@media(min-width:760px){.navrow{padding:0 24px;max-width:1160px}.bar{padding:12px 24px}.bar .search{order:3}.bar .cartlink{order:4}
+@media(min-width:760px){.navrow{padding:0 24px;max-width:1160px}.bar{padding:12px 24px}.bar .search{order:2}.bar .lang{order:3;margin-inline-start:0}.bar .cartlink{order:4;margin-inline-start:0}
  footer{padding-left:24px;padding-right:24px}.strip{padding-left:24px;padding-right:24px}.sb{padding-left:24px;padding-right:24px}}
 
 /* edition switch on a bilingual book's card */
@@ -286,6 +287,9 @@ html[dir=ltr] .cartlink b{left:auto;right:0}
 .age{display:inline-block;font-size:12px;font-weight:600;color:#6b6656;background:#f1efe7;border-radius:999px;padding:4px 10px;margin:2px 0 6px}
 .desc p{margin:0 0 12px}
 .desc p:first-child{color:#1c1c1e;font-weight:600;font-size:16px;line-height:1.6}
-.desc ul{margin:2px 0 14px;padding-inline-start:18px}
-.desc li{margin:0 0 7px;line-height:1.7}
-.desc li::marker{color:var(--g)}
+.desc ul{margin:2px 0 14px;padding:0;list-style:none}
+.desc li{position:relative;padding-inline-start:16px;margin:0 0 7px;line-height:1.7}
+.desc li::before{content:"\2022";position:absolute;right:0;top:0;line-height:1.7;color:var(--g);font-weight:700}
+.desc[dir=ltr] li{padding-inline-start:0;padding-left:16px}
+.desc[dir=ltr] li::before{right:auto;left:0}
+.desc[dir=ltr]{text-align:left}

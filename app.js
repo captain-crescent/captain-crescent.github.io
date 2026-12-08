@@ -29,10 +29,10 @@ const T={
   orderSummary:"ملخص الطلب", errName:"اكتب الاسم", errPhone:"رقم واتساب مصري صحيح (مثال 01012345678)",
   payTitle:"إتمام الدفع", orderNo:"رقم الطلب", toTransfer:"المطلوب تحويله",
   payNote:"حوّل المبلغ على الرقم اللي تحت، وابعت صورة التحويل على واتساب مع رقم الطلب. بعد تأكيد التحويل بيتبعتلك الملف على واتساب على نفس الرقم اللي كتبته.",
-  instapay:"إنستابي", instant:"تحويل فوري", instapaySub:"تحويل من تطبيق بنكك أو محفظتك على الرقم ده.",
+  instapay:"إنستاباي", instant:"تحويل فوري", instapaySub:"تحويل من تطبيق بنكك أو محفظتك على الرقم ده.",
   pending:"بيانات الاستلام هتتأكد معاك على واتساب قبل التحويل",
   copy:"نسخ", copied:"تم النسخ", copyFail:"مش قادر أنسخ أوتوماتيك، انسخ الرقم من فوق",
-  stepOpenIns:"افتح تطبيق إنستابي واختار «تحويل».",
+  stepOpenIns:"افتح تطبيق إنستاباي واختار «تحويل».",
   stepInsAddr:n=>`اختار <bdi dir="ltr">Payment Address</bdi> (عنوان الدفع) واكتب الرقم <bdi dir="ltr">${n}</bdi>.`,
   stepGet:"هيوصلك رقم الاستلام على واتساب.",
   stepSend:amt=>`حوّل ${amt}، وصوّر شاشة التحويل وابعتها على واتساب مع رقم الطلب.`,
@@ -47,7 +47,7 @@ const T={
   cardTitle:"فيزا / ماستركارد", cardSoon:"الدفع بالكارت لسه مش متاح على الموقع.",
   payFoot:"مفيش أي بيانات كارت بتتاخد على الموقع، ومفيش تأكيد أوتوماتيك: بنراجع التحويل قبل ما نبعت الملف.",
   backCart:"رجوع للسلة", footer:"الملف بيوصلك على واتساب بعد تأكيد التحويل",
-  pmInsta:"إنستابي (حوّلت)", pmWallet:"محفظة إلكترونية (حوّلت)",
+  pmInsta:"إنستاباي (حوّلت)", pmWallet:"محفظة إلكترونية (حوّلت)",
   waTitle:"طلب جديد من", waOrderNo:"رقم الطلب: ", waTotal:"الإجمالي: ", waName:"الاسم: ",
   waPhone:"واتساب: ", waMethod:"طريقة الدفع: ", waPaid:"حوّلت المبلغ، وصورة التحويل هبعتها هنا.",
   waClose:"الملف يبعت على واتساب بعد تأكيد التحويل.",
@@ -255,7 +255,7 @@ const sub=()=>lines().reduce((a,x)=>a+x.p.price*x.q,0);
 const totals=()=>`<div class="sum"><div class="tot"><span>${t("total")}</span><span>${money(sub())}</span></div></div>`;
 const edTag=it=>it.ed?` <span class="edtag">${esc(edLong(it.ed))}</span>`:"";
 const edTagTxt=it=>it.ed?" ("+edLong(it.ed)+")":"";
-const items=L=>L.map(({k,p,ed,q})=>`<div class="ci">${img(p,false,ed)}<div class="in"><a class="t" href="#/p/${esc(p.id)}${edOK(p)?"/"+ed:""}"${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</a>${edOK(p)?`<span class="edtag">${edShort(ed)}</span>`:""}${price(p)}<div class="row" style="margin:6px 0"><div class="qty"><button data-c="${esc(k)}" data-d="-1" aria-label="${t("less")}">−</button><span>${N(q)}</span><button data-c="${esc(k)}" data-d="1" aria-label="${t("more")}">+</button></div><button class="rm" data-r="${esc(k)}">${t("remove")}</button></div></div></div>`).join("");
+const items=L=>L.map(({k,p,ed,q})=>`<div class="ci">${img(p,false,ed)}<div class="in"><div class="tt">${edOK(p)?`<span class="edtag">${edShort(ed)}</span>`:""}<a class="t" href="#/p/${esc(p.id)}${edOK(p)?"/"+ed:""}"${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</a></div>${price(p)}<div class="row" style="margin:6px 0"><div class="qty"><button data-c="${esc(k)}" data-d="-1" aria-label="${t("less")}">−</button><span>${N(q)}</span><button data-c="${esc(k)}" data-d="1" aria-label="${t("more")}">+</button></div><button class="rm" data-r="${esc(k)}">${t("remove")}</button></div></div></div>`).join("");
 function cartPage(){const L=lines();setMeta({title:t("cart"),desc:t("cartNote"),href:"#/cart"});
  if(!L.length){app.innerHTML=`<h1 class="sec">${t("cart")}</h1>`+empty(I_CART,t("emptyCart"),`<a class="btn" href="#/">${t("startShopping")}</a>`);return}
  app.innerHTML=`<h1 class="sec">${t("cart")}</h1><div class="lay"><div class="box">${items(L)}</div><div class="box">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a><div class="note">${t("cartNote")}</div></div></div>`;}

@@ -47,6 +47,7 @@ h2{font-size:18px;margin:6px 0 12px}
 .ci{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--l)}.ci:last-child{border:0}
 .ci .ph{width:64px;aspect-ratio:900/1163;flex:none;border-radius:6px;font-size:0;padding:0}
 .ci .in{flex:1;min-width:0}.ci .t{font-size:13px}
+.ci .tt{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.ci .tt .edtag{margin-inline-start:0}
 .rm{background:none;border:0;color:#b3261e;font-size:12px;padding:4px 0}
 .sum div{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}.sum .tot{font-weight:800;font-size:17px;border-top:1px solid var(--l);margin-top:4px;padding-top:10px}
 .lay{display:grid;gap:12px}@media(min-width:760px){.lay{grid-template-columns:2fr 1fr;align-items:start}}

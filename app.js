@@ -109,7 +109,7 @@ const T={
  }};
 const t=k=>{const v=T[LANG][k];return v!==undefined?v:(T.ar[k]!==undefined?T.ar[k]:k)};
 const N=n=>Number(n).toLocaleString(LANG==="ar"?"ar-EG":"en-US");
-const money=n=>N(n)+" "+(LANG==="ar"?S.currency_ar:S.currency_en);
+const money=n=>LANG==="ar"?("\u200F"+N(n)+"\u00A0"+S.currency_ar+".\u200F"):(N(n)+" "+S.currency_en);
 const PROV={ar:{"فودافون كاش":"فودافون كاش","أورنج كاش":"أورنج كاش","اتصالات كاش":"اتصالات كاش","وي باي":"وي باي"},en:{"فودافون كاش":"Vodafone Cash","أورنج كاش":"Orange Cash","اتصالات كاش":"Etisalat Cash","وي باي":"WE Pay"}};
 const pn=p=>p["name_"+LANG]||p.name_ar||p.name_en;
 const pnote=p=>p["note_"+LANG]||p.note_ar||"";

@@ -312,3 +312,21 @@ footer #ftterms{display:inline-block;margin-top:6px;color:var(--g);font-weight:7
 .pdph img.cur{display:block}
 .pdw{min-width:0}
 .pdph picture{position:static!important;inset:auto!important;width:100%!important;height:auto!important;display:block!important}
+
+/* ---- v22 Arabic typography spec ---- */
+body{font-family:Plex,"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.65}
+html[lang="ar"] *{letter-spacing:normal!important}
+.sec{font-size:18px;line-height:1.45}
+@media(min-width:760px){.sec{font-size:22px;line-height:1.45}}
+.pd h1{font-size:26px;line-height:1.3;margin:8px 0 16px}
+@media(min-width:760px){.pd h1{font-size:32px;line-height:1.31;margin:12px 0 20px}}
+.pd .desc{font-size:18px;line-height:1.7;max-width:640px}
+.desc{font-size:16px;line-height:1.65}
+.d{font-size:13px;line-height:1.5}
+.t{font-size:15px;line-height:1.4}
+.pr{font-size:22px;line-height:1.35;font-weight:700;margin-top:8px}
+@media(min-width:760px){.pr{font-size:24px;line-height:1.33}}
+.pd .pr{margin:0 0 12px}
+.pd .note{margin:0 0 16px}
+.pd .row{margin:0 0 16px}
+.pd .age{line-height:1.5;margin:0 0 16px}

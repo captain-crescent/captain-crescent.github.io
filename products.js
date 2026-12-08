@@ -9,6 +9,9 @@
 //  price     price in EGP, or null if not decided (product cannot be ordered until set)
 //  oldPrice  only if there is a real previous price, otherwise null (the strike-through shows only then)
 //  images    list of file names inside the "images" folder; [] shows a clean placeholder
+//  images_ar the Arabic edition covers, same rules as "images". Add it only for a book that
+//            really has an Arabic edition: the card then shows a small AR|EN switch that flips
+//            cover + title + note + description. A book without images_ar shows no switch.
 //  digital   true for a PDF: the file is sent on WhatsApp after the order is confirmed
 //  inStock   false to show "غير متاح حالياً" / "Out of stock"
 window.STORE = {

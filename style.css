@@ -263,6 +263,8 @@ html[dir=ltr] .cartlink b{left:auto;right:0}
 .navrow .cats{flex:1;min-width:0;padding:0;margin:0;max-width:none}
 .navrow .lang{margin:0 0 2px}
 @media(min-width:760px){.navrow{padding:0 16px;gap:20px;max-width:1160px}}
+/* narrow screens: the language pill takes its own line so all category tabs stay visible */
+@media(max-width:759px){.navrow{flex-wrap:wrap;row-gap:2px}.navrow .cats{order:2;flex:1 1 100%;gap:18px}.navrow .cats a{font-size:13px;padding:6px 0 8px}.navrow .lang{order:1;margin-inline-start:auto;margin-bottom:0}}
 
 /* edition switch on a bilingual book's card */
 .csw{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;border:1px solid #dcd8cb;background:#fff;color:#8b867a;font-size:11px;font-weight:600;line-height:1;letter-spacing:.02em;padding:5px 9px;border-radius:999px;cursor:pointer;margin:0 0 3px;text-decoration:none;transition:border-color .18s,color .18s}

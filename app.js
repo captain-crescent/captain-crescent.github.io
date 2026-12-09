@@ -1,6 +1,8 @@
 (()=>{
 const S=window.STORE,$=s=>document.querySelector(s),app=$("#app");
 const PAY=window.PAY||{instapay:"",wallet:{}};
+/* preview-only build: ordering, cart, checkout and pay are off; nothing about transfers is shown */
+const PREVIEW=true;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cart={};try{cart=JSON.parse(localStorage.getItem("cart")||"{}")}catch(e){}
 
@@ -16,7 +18,7 @@ const T={
   all:"الكل", searchPh:"ابحث عن منتج", searchAria:"بحث", cartAria:"السلة",
   allProducts:"كل المنتجات", searchFor:q=>`نتائج البحث عن «${q}»`,
   noMatch:"مفيش منتجات مطابقة.", browseAll:"شوف كل المنتجات",
-  add:"أضف للسلة", added:"اتضاف للسلة", addedDone:"تمت الإضافة",
+  add:"أضف للسلة", added:"اتضاف للسلة", soonLine:"المتجر بيفتح للطلب قريب — الكتب هنا للتصفح بس دلوقتي",soonTitle:"الطلب لسه مقفول",soonBody:"المتجر بيفتح للطلب قريب. تقدر تتصفح كل الكتب والسلسلة دلوقتي، وأول ما نفتح الطلب هتلاقي زرار الشراء شغال هنا.",soonFoot:"الطلب لسه مقفول، وهيفتح قريب.", addedDone:"تمت الإضافة",
   notAvailable:"غير متاح حالياً", priceSoon:"السعر يُحدد قريباً", soon:"قريباً",
   missing:"المنتج ده مش موجود.", backStore:"رجوع للمتجر", home:"الرئيسية",
   less:"أقل", more:"أكثر", digitalNote:"نسخة رقمية (PDF). الملف بيتبعتلك على واتساب بعد تأكيد التحويل.",
@@ -65,7 +67,7 @@ const T={
   all:"All", searchPh:"Search products", searchAria:"Search", cartAria:"Cart",
   allProducts:"All products", searchFor:q=>`Search results for “${q}”`,
   noMatch:"No matching products.", browseAll:"Browse all products",
-  add:"Add to cart", added:"Added to cart", addedDone:"Added",
+  add:"Add to cart", added:"Added to cart", soonLine:"The store opens for orders soon — for now you can browse everything here",soonTitle:"Ordering is not open yet",soonBody:"The store opens for orders soon. You can browse every book and the full series now; the order buttons go live here as soon as we open.",soonFoot:"Ordering is closed for now; it opens soon.", addedDone:"Added",
   notAvailable:"Out of stock", priceSoon:"Price coming soon", soon:"Soon",
   missing:"This product does not exist.", backStore:"Back to the store", home:"Home",
   less:"Fewer", more:"More", digitalNote:"Digital PDF. The file is sent to you on WhatsApp once the transfer is confirmed.",
@@ -170,13 +172,13 @@ function applyLang(){
  document.title=storeName();
  const logo=$("#logo"),ft=$("#ftname"),st=$("#strip"),ls=$("#lang");
  if(logo)logo.textContent=storeName();if(ft)ft.textContent=storeName();
- if(st)st.textContent=tagline();
+ if(st)st.textContent=PREVIEW?t("soonLine"):tagline();
  if(ls){ls.innerHTML=`<span class="${LANG==="ar"?"on":""}" data-l="ar">العربية</span><i>/</i><span class="${LANG==="en"?"on":""}" data-l="en">English</span>`;
   ls.setAttribute("aria-label",t("langAria"));ls.title=t("langAria")}
  const q=$("#q");if(q){q.placeholder=t("searchPh");q.setAttribute("aria-label",t("searchAria"))}
  const sb=$("#sf button");if(sb)sb.setAttribute("aria-label",t("searchAria"));
- const cb=$("#cartbtn");if(cb)cb.setAttribute("aria-label",t("cartAria"));
- const ftn=$("#ftnote");if(ftn)ftn.textContent=t("footer");
+ const cb=$("#cartbtn");if(cb){cb.setAttribute("aria-label",t("cartAria"));if(PREVIEW)cb.style.display="none"}
+ const ftn=$("#ftnote");if(ftn)ftn.textContent=PREVIEW?t("soonFoot"):t("footer");
  const ftl=$("#ftterms");if(ftl)ftl.textContent=t("ftTerms");
  const drw=$("#drawer");if(drw)drw.setAttribute("aria-label",t("cart"));
  buildCats();
@@ -190,7 +192,7 @@ const dirA=s=>isAR(s)?' dir="rtl" style="text-align:start"':'';
 const dirX=s=>{const a=isAR(s);return ' dir="'+(a?"rtl":"ltr")+'" lang="'+(a?"ar":"en")+'"'};
 const descHTML=txt=>esc(txt||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>l.startsWith("•")?`<li>${l.replace(/^•\s*/,"")}</li>`:`<p>${l}</p>`).join("").replace(/(?:<li>[\s\S]*?<\/li>)+/g,m=>`<ul>${m}</ul>`);
 const P=id=>S.products.find(p=>p.id===id);
-const ok=p=>p.price!=null&&p.inStock!==false;
+const ok=p=>!PREVIEW&&p.price!=null&&p.inStock!==false;
 const pop=(el,peak)=>{if(!reduce&&el.animate)el.animate([{transform:"scale(1)"},{transform:"scale("+peak+")"},{transform:"scale(1)"}],{duration:220,easing:"cubic-bezier(.22,1,.36,1)"})};
 let prev=-1;
 const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
@@ -200,11 +202,11 @@ const SZ=all=>all?"(min-width:760px) 480px, 92vw":"(min-width:760px) 240px, 45vw
 const imgs=(p,all,e)=>{const ed=e||LANG,L=imgsE(p,ed);if(!L.length)return `<span>${esc(pnE(p,ed))}</span>`;return (all?L:[L[0]]).map((x,i)=>{const b=esc(String(x).replace(/\.jpe?g$/i,"")),c=i===0?" cur":"";return `<picture><source type="image/webp" srcset="images/${b}-480.webp 480w, images/${b}-800.webp 800w" sizes="${SZ(all)}"><img class="pi${c}" src="images/${esc(x)}" alt="${esc(pnE(p,ed))}" width="900" height="1163" decoding="async"${all?"":' loading="lazy"' }></picture>`}).join("")};
 const img=(p,all,e)=>`<div class="ph">${imgs(p,all,e)}</div>`;
 const price=p=>p.price==null?`<div class="pr na">${t("priceSoon")}</div>`:`<div class="pr">${p.oldPrice&&p.oldPrice>p.price?`<s>${money(p.oldPrice)}</s>`:""}${money(p.price)}</div>`;
-function add(key,q,btn){const {p}=parseKey(key);if(!p||!ok(p))return;cart[key]=(cart[key]||0)+(q||1);save();toast(t("added"));
+function add(key,q,btn){const {p}=parseKey(key);if(!p)return;if(PREVIEW){toast(t("soonLine"));return}if(!ok(p))return;cart[key]=(cart[key]||0)+(q||1);save();toast(t("added"));
  if(btn){if(!btn.dataset.l)btn.dataset.l=btn.textContent;btn.classList.add("ok");btn.textContent=t("addedDone");clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove("ok");btn.textContent=btn.dataset.l},1000)}
  drawerRefresh()}
 let stagger=true;
-const addLabel=p=>p.inStock===false?t("notAvailable"):p.price==null?t("priceSoon"):t("add");
+const addLabel=p=>PREVIEW?t("soon"):p.inStock===false?t("notAvailable"):p.price==null?t("priceSoon"):t("add");
 const edPill=(p,e,tag)=>`<${tag} dir="ltr" class="csw"${tag==="button"?` type="button" data-ed="${esc(p.id)}"`:` href="#/p/${esc(p.id)}/${e==="ar"?"en":"ar"}"`} aria-label="${t("edAria")}"><span class="${e==="ar"?"on":""}">عربي</span><i>/</i><span class="${e==="en"?"on":""}">EN</span></${tag}>`;
 function card(p,i,st,eo){const e=eo||((switchOK(p)&&CARDV[p.id])||LANG),h=`#/p/${esc(p.id)}${switchOK(p)?"/"+e:""}`;
  return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb" dir="${LANG==="ar"?"rtl":"ltr"}">${switchOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb"${dirX(labelE(p,e))}>${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d"${dirX(noteE(p,e))}>${esc(noteE(p,e))}</div>${price(p)}<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button></div></div>`}
@@ -265,7 +267,7 @@ function drawerRefresh(){const L=lines();
 function openDrawer(){$("#toasts").replaceChildren();drawerRefresh();ov.classList.add("on");dr.classList.add("open");dr.setAttribute("aria-hidden","false")}
 function closeDrawer(){ov.classList.remove("on");dr.classList.remove("open");dr.setAttribute("aria-hidden","true")}
 window.__drawer={open:openDrawer,close:closeDrawer};
-$("#cartbtn").onclick=openDrawer;ov.onclick=closeDrawer;
+$("#cartbtn").onclick=PREVIEW?()=>toast(t("soonLine")):openDrawer;ov.onclick=closeDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
 dr.addEventListener("click",e=>{const x=e.target;if(x.closest("#dx")||x.closest("#dgo")){closeDrawer();if(x.closest("#dgo"))location.hash="#/";return}if(x.closest('a[href^="#/"]'))closeDrawer()});
 document.addEventListener("click",e=>{
@@ -341,6 +343,8 @@ function payPage(){const o=getOrder();
   try{await navigator.clipboard.writeText(v);done=true}catch(e){}
   if(!done){const ta=document.createElement("textarea");ta.value=v;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="-1000px";document.body.appendChild(ta);ta.select();try{done=document.execCommand("copy")}catch(e){}ta.remove()}
   b.textContent=done?D.copied:D.copy;b.classList.toggle("ok",done);if(!done)toast(D.copyFail);clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=D.copy;b.classList.remove("ok")},1700)})}
+function soonPage(){setMeta({title:t("soonTitle"),desc:t("soonBody"),href:""});
+ app.innerHTML=`<h1 class="sec">${t("soonTitle")}</h1><div class="box"><p class="nfline">${esc(t("soonBody"))}</p><a class="btn" href="#/">${esc(t("backStore"))}</a></div>`}
 function notFound(){setMeta({title:t("nfTitle"),desc:t("nfLine")});
  app.innerHTML=`<h1 class="sec">${t("nfTitle")}</h1><div class="box"><p class="nfline">${esc(t("nfLine"))}</p><a class="btn" href="#/">${esc(t("backStore"))}</a></div>`}
 function termsPage(){setMeta({title:t("termsTitle"),desc:t("termsLead"),href:"#/terms"});
@@ -348,6 +352,7 @@ function termsPage(){setMeta({title:t("termsTitle"),desc:t("termsLead"),href:"#/
 function route(){const h=location.hash.slice(2),[a,b,c]=h.split("/");window.scrollTo(0,0);closeDrawer();CARDV={};
  stickyBtn=null;stickyCheck();
  document.querySelectorAll(".cats a").forEach(x=>x.classList.toggle("on",x.dataset.k===(a==="c"?decodeURIComponent(b):"")));
+ if(PREVIEW&&(a==="cart"||a==="checkout"||a==="pay")){soonPage();return}
  if(a==="p")product(b,c);else if(a==="cart")cartPage();else if(a==="checkout")checkout();else if(a==="pay")payPage();else if(a==="s")home(null,decodeURIComponent(b||""));else if(a==="c")home(decodeURIComponent(b));else if(a==="terms")termsPage();else if(h==="")home();else notFound()}
 function buildCats(){const el=$("#cats");if(!el)return;
  el.innerHTML=`<a href="#/" data-k="" class="on">${t("all")}</a>`+(S.categories||[]).map(c=>`<a href="#/c/${encodeURIComponent(c)}" data-k="${esc(c)}">${esc(catName(c))}</a>`).join("");

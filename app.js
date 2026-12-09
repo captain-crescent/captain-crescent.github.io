@@ -53,11 +53,11 @@ const T={
   nfTitle:"الصفحة مش موجودة", nfLine:"اللينك اللي فتحته مش موجود في المتجر. ارجع للرئيسية واختار من الكروت.",
   termsTitle:"الشروط والتوصيل", ftTerms:"الشروط والتوصيل",
   termsLead:"كل كتاب نسخة رقمية PDF بتوصلك على واتساب بعد تأكيد التحويل.",
-  termsBody:`<p><b>إيه اللي بتشتريه:</b> نسخة رقمية PDF من الكتاب. مفيش نسخة ورقية ومفيش شحن، والملف بيتبعت على واتساب بعد تأكيد التحويل.</p>
+  termsBody:()=>`<p><b>إيه اللي بتشتريه:</b> نسخة رقمية PDF من الكتاب. مفيش نسخة ورقية ومفيش شحن، والملف بيتبعت على واتساب بعد تأكيد التحويل.</p>
   <p><b>الملف موصلش؟</b> كلّمنا على واتساب على نفس الرقم اللي حوّلت عليه، وابعت رقم الطلب، ونبعته تاني.</p>
   <p><b>الملف غلط أو ناقص؟</b> بنبعته صح على طول، من غير أي فلوس زيادة.</p>
   <p><b>الاسترجاع:</b> بيتقرر حالة بحالة على واتساب، لأن الملف رقمي وبيوصل في نفس اليوم.</p>
-  <p><b>تكلم معانا:</b> واتساب <bdi dir="ltr">+${S.whatsapp}</bdi></p>`
+  <p><b>تكلم معانا:</b> واتساب <bdi dir="ltr">${dig("+"+S.whatsapp)}</bdi></p>`
  },
  en:{
   langSwitch:"العربية", langAria:"Change language", edAria:"Edition language",
@@ -102,7 +102,7 @@ const T={
   nfTitle:"Page not found", nfLine:"This link is not in the store. Go back to the home page and pick a book.",
   termsTitle:"Terms and delivery", ftTerms:"Terms and delivery",
   termsLead:"Every book is a digital PDF sent on WhatsApp once the transfer is confirmed.",
-  termsBody:`<p><b>What you get:</b> a digital PDF of the book. There is no printed copy and no shipping, and the file is sent on WhatsApp once the transfer is confirmed.</p>
+  termsBody:()=>`<p><b>What you get:</b> a digital PDF of the book. There is no printed copy and no shipping, and the file is sent on WhatsApp once the transfer is confirmed.</p>
   <p><b>File not arrived?</b> Message us on WhatsApp at the same number you transferred to, with the order number, and we send it again.</p>
   <p><b>Wrong or incomplete file?</b> We send the correct one straight away, at no extra cost.</p>
   <p><b>Refunds:</b> decided case by case on WhatsApp, because the file is digital and arrives the same day.</p>
@@ -344,7 +344,7 @@ function payPage(){const o=getOrder();
 function notFound(){setMeta({title:t("nfTitle"),desc:t("nfLine")});
  app.innerHTML=`<h1 class="sec">${t("nfTitle")}</h1><div class="box"><p class="nfline">${esc(t("nfLine"))}</p><a class="btn" href="#/">${esc(t("backStore"))}</a></div>`}
 function termsPage(){setMeta({title:t("termsTitle"),desc:t("termsLead"),href:"#/terms"});
- app.innerHTML=`<h1 class="sec">${t("termsTitle")}</h1><div class="box terms">${t("termsBody")}<a class="btn" href="#/" style="margin-top:14px">${esc(t("backStore"))}</a></div>`}
+ app.innerHTML=`<h1 class="sec">${t("termsTitle")}</h1><div class="box terms">${t("termsBody")()}<a class="btn" href="#/" style="margin-top:14px">${esc(t("backStore"))}</a></div>`}
 function route(){const h=location.hash.slice(2),[a,b,c]=h.split("/");window.scrollTo(0,0);closeDrawer();CARDV={};
  stickyBtn=null;stickyCheck();
  document.querySelectorAll(".cats a").forEach(x=>x.classList.toggle("on",x.dataset.k===(a==="c"?decodeURIComponent(b):"")));

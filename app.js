@@ -186,7 +186,7 @@ function setLang(l){if(l!==LANG&&(l==="ar"||l==="en")){const had=Object.keys(ED)
 /* ---------- helpers ---------- */
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const isAR=s=>/[\u0600-\u06FF]/.test(String(s||""));
-const dirA=s=>isAR(s)?' dir="rtl" style="text-align:start"':'';
+const dirA=s=>{const a=isAR(s);return ' dir="'+(a?"rtl":"ltr")+'" lang="'+(a?"ar":"en")+'"'};
 const dirX=s=>{const a=isAR(s);return ' dir="'+(a?"rtl":"ltr")+'" lang="'+(a?"ar":"en")+'"'};
 const descHTML=txt=>esc(txt||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>l.startsWith("•")?`<li>${l.replace(/^•\s*/,"")}</li>`:`<p>${l}</p>`).join("").replace(/(?:<li>[\s\S]*?<\/li>)+/g,m=>`<ul>${m}</ul>`);
 const P=id=>S.products.find(p=>p.id===id);

@@ -46,6 +46,14 @@ const T={
   cardTitle:"فيزا / ماستركارد", cardSoon:"الدفع بالكارت لسه مش متاح على الموقع.",
   payFoot:"مفيش أي بيانات كارت بتتاخد على الموقع، ومفيش تأكيد أوتوماتيك: بنراجع التحويل قبل ما نبعت الملف.",
   backCart:"رجوع للسلة", footer:"الملف بيوصلك على واتساب بعد تأكيد التحويل",
+  reqTitleBook:"مش لاقي كتاب؟",
+  reqBodyBook:"ابعتلنا اسم الكتاب اللي بتدور عليه. لو قدرنا نجيبه، بنرد عليك بالسعر على واتساب.",
+  reqTitleCustom:"صور وأنشطة لأولادك",
+  reqBodyCustom:"بنعمل صور وأنشطة على مقاس ولادك، بنفس ستايل كتاب الأنشطة. قوللنا عايز إيه، وبنرد عليك بالسعر على واتساب.",
+  reqName:"اسمك", reqPhone:"رقم واتساب", reqNeedBook:"الكتاب اللي بتدور عليه", reqNeedCustom:"عايز إيه",
+  reqSend:"ابعت الطلب على واتساب", reqErrMsg:"اكتب الطلب في سطرين",
+  reqWaTitle:"طلب من", reqWaBook:"مش لاقي كتاب", reqWaCustom:"صور وأنشطة",
+  reqWaName:"الاسم: ", reqWaPhone:"واتساب: ", reqWaNeedBook:"الكتاب: ", reqWaNeedCustom:"المطلوب: ",
   pmInsta:"إنستاباي (حوّلت)", pmWallet:"محفظة إلكترونية (حوّلت)",
   waTitle:"طلب جديد من", waOrderNo:"رقم الطلب: ", waTotal:"الإجمالي: ", waName:"الاسم: ",
   waPhone:"واتساب: ", waMethod:"طريقة الدفع: ", waPaid:"حوّلت المبلغ، وصورة التحويل هبعتها هنا.",
@@ -95,6 +103,14 @@ const T={
   cardTitle:"Visa / Mastercard", cardSoon:"Card payment is not available on the site yet.",
   payFoot:"No card details are taken on this site and nothing is confirmed automatically: we check the transfer before sending the file.",
   backCart:"Back to the cart", footer:"The file reaches you on WhatsApp once the transfer is confirmed",
+  reqTitleBook:"Can't find a book?",
+  reqBodyBook:"Send us the title you are looking for. If we can get it, we reply with the price on WhatsApp.",
+  reqTitleCustom:"Pictures and activity pages for your kids",
+  reqBodyCustom:"We make pictures and activity pages for your child, in the same style as the activity book. Tell us what you need and we reply with the price on WhatsApp.",
+  reqName:"Your name", reqPhone:"WhatsApp number", reqNeedBook:"Which book are you looking for?", reqNeedCustom:"What do you need?",
+  reqSend:"Send the request on WhatsApp", reqErrMsg:"Write the request in a line or two",
+  reqWaTitle:"Request from", reqWaBook:"Can't find a book", reqWaCustom:"Pictures and activity pages",
+  reqWaName:"Name: ", reqWaPhone:"WhatsApp: ", reqWaNeedBook:"Book: ", reqWaNeedCustom:"Needed: ",
   pmInsta:"InstaPay (transferred)", pmWallet:"E-wallet (transferred)",
   waTitle:"New order from", waOrderNo:"Order number: ", waTotal:"Total: ", waName:"Name: ",
   waPhone:"WhatsApp: ", waMethod:"Payment method: ", waPaid:"I have sent the transfer, and I will send the screenshot here.",
@@ -214,6 +230,26 @@ const IC=d=>`<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke=
 const I_CART=IC('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/>'),I_SEARCH=IC('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),I_BOX=IC('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');
 /* search matches both editions; a hit in only one edition shows that edition */
 const hay=(p,e)=>[p["name_"+e],p["note_"+e],p["label_"+e],p["desc_"+e],e==="ar"?p.category:(S.categories_en||[])[(S.categories||[]).indexOf(p.category)]].filter(Boolean).join(" ").toLowerCase();
+/* ---- special requests: two forms that send a ready message to the store's WhatsApp ---- */
+const reqText=(kind,n,p,m)=>{const D=T[LANG];
+ const L=[D.reqWaTitle+" "+(LANG==="ar"?S.name_ar:S.name_en)+" - "+(kind==="book"?D.reqWaBook:D.reqWaCustom),"",D.reqWaName+n,D.reqWaPhone+p,"",(kind==="book"?D.reqWaNeedBook:D.reqWaNeedCustom)+m];
+ return L.join("\n")};
+const reqHref=(kind,n,p,m)=>`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(reqText(kind,n,p,m))}`;
+const reqCard=kind=>`<section class="req" data-kind="${kind}">
+ <h2 class="reqh">${esc(t(kind==="book"?"reqTitleBook":"reqTitleCustom"))}</h2>
+ <p class="reqp">${esc(t(kind==="book"?"reqBodyBook":"reqBodyCustom"))}</p>
+ <div class="reqf">
+  <label for="rn-${kind}">${t("reqName")}</label><input id="rn-${kind}" class="f" data-rf="n" autocomplete="name">
+  <label for="rp-${kind}">${t("reqPhone")}</label><input id="rp-${kind}" class="f" data-rf="p" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" dir="ltr">
+  <label for="rm-${kind}">${t(kind==="book"?"reqNeedBook":"reqNeedCustom")}</label><textarea id="rm-${kind}" class="f" data-rf="m" rows="3"></textarea>
+  <div class="err" data-re="1"></div>
+  <a class="btn w reqsend" href="${reqHref(kind,"","","")}" target="_blank" rel="noopener">${t("reqSend")}</a>
+ </div></section>`;
+const reqVals=sec=>{const g=k=>{const el=sec.querySelector('[data-rf="'+k+'"]');return el?el.value.trim():""};return {n:g("n"),p:g("p"),m:g("m")}};
+const reqProblem=({n,p,m})=>{if(n.length<2)return t("errName");
+ const ph=p.replace(/[\s-]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+ if(!/^(\+?20|0)?1[0125]\d{8}$/.test(ph))return t("errPhone");
+ if(m.length<3)return t("reqErrMsg");return ""};
 function home(cat,q){
  let L=S.products,ov={};
  if(cat)L=L.filter(p=>p.category===cat);
@@ -225,7 +261,7 @@ function home(cat,q){
   desc:q?t("searchFor")(q):(LANG==="ar"?S.hero.sub_ar:S.hero.sub_en),
   img:(q||cat)?DEFAULT_IMG:(S.products[0]&&S.products[0].images?S.products[0].images[0]:DEFAULT_IMG),
   href:q?"#/s/"+encodeURIComponent(q):cat?"#/c/"+encodeURIComponent(cat):""});
- app.innerHTML=hero+`<h1 class="sec">${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h1>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st,ov[p.id])).join("")}</div>`:empty(I_SEARCH,t("noMatch"),`<a class="btn" href="#/">${t("browseAll")}</a>`));}
+ app.innerHTML=hero+`<h1 class="sec">${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h1>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st,ov[p.id])).join("")}</div>`:empty(I_SEARCH,t("noMatch"),`<a class="btn" href="#/">${t("browseAll")}</a>`))+((!q&&!cat)?`<div class="reqs">${reqCard("book")}${reqCard("custom")}</div>`:"");}
 let stickyBtn=null;
 const stickyCheck=()=>{const sb=$("#sbar");const root=document.documentElement;
  if(!stickyBtn){sb.classList.remove("show");root.classList.remove("sbaron");return}
@@ -276,6 +312,14 @@ document.addEventListener("click",e=>{
  const sw=e.target.closest("[data-ed]");if(sw){e.preventDefault();const pid=sw.dataset.ed,p=P(pid);if(p&&edOK(p)){const nx=(CARDV[pid]||LANG)==="ar"?"en":"ar";CARDV[pid]=nx;ED[pid]=nx;saveED();const node=document.getElementById("c-"+pid);if(node)node.outerHTML=card(p,+(node.style.getPropertyValue("--i")||0),false)}return}
  const lg=e.target.closest("[data-l]");if(lg){e.preventDefault();setLang(lg.dataset.l);return}
  const lgb=e.target.closest("#lang");if(lgb){e.preventDefault();setLang(LANG==="ar"?"en":"ar")}});
+document.addEventListener("input",e=>{const sec=e.target.closest(".req");if(!sec)return;
+ const v=reqVals(sec),a=sec.querySelector(".reqsend");if(a)a.href=reqHref(sec.dataset.kind,v.n,v.p,v.m);
+ const er=sec.querySelector(".err");if(er)er.classList.remove("show")});
+document.addEventListener("click",e=>{const a=e.target.closest(".reqsend");if(!a)return;const sec=a.closest(".req");if(!sec)return;
+ const v=reqVals(sec),bad=reqProblem(v),er=sec.querySelector(".err");
+ if(bad){e.preventDefault();if(er){er.textContent=bad;er.classList.add("show")}return}
+ if(er)er.classList.remove("show");
+ a.href=reqHref(sec.dataset.kind,v.n,v.p,v.m)});
 function checkout(){const L=lines();setMeta({title:t("checkout"),desc:t("checkoutNote"),href:"#/checkout"});
  if(!L.length){location.hash="#/cart";return}
  app.innerHTML=`<h1 class="sec">${t("checkout")}</h1><div class="lay"><form class="box" id="cf" novalidate>

@@ -335,3 +335,11 @@ html[lang="ar"] .psteps li::before{content:counter(ps,arabic-indic)}
 /* a cover whose shape differs from 900/1163: shown whole inside the same box, so rows stay aligned */
 .ph.fit{background:transparent}
 .ph.fit img{object-fit:contain}
+
+/* ---- v35: one cover box for every card, equal card heights, price + button on one line ---- */
+.card .ph{aspect-ratio:800/1034}
+.card .ph img.pi{object-fit:contain}
+.grid{align-items:stretch}
+.card .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:41px}
+.card .d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:59px}
+.card .pr{margin-top:auto}

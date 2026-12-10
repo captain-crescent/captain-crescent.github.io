@@ -343,3 +343,17 @@ html[lang="ar"] .psteps li::before{content:counter(ps,arabic-indic)}
 .card .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:41px}
 .card .d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:59px}
 .card .pr{margin-top:auto}
+
+/* ---- v36: special request forms (book not found / custom pictures) ---- */
+.reqs{display:grid;gap:14px;margin:30px 0 6px}
+.req{background:#fff;border:1px solid var(--l);border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.req .reqh{font-size:19px;font-weight:700;line-height:1.35;margin:0 0 8px;color:var(--t)}
+.req .reqp{color:var(--m);font-size:14px;line-height:1.75;margin:0 0 14px}
+.reqf{display:flex;flex-direction:column;margin-top:auto}
+.reqf label{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--t)}
+.reqf label:first-child{margin-top:0}
+.req .err{min-height:0;padding:0;transition:opacity .2s var(--e)}
+.req .err.show{min-height:22px;padding-top:6px}
+.req .reqsend{margin-top:14px;background:#168a4a;color:#fff}
+.req .reqsend:hover{background:#127a41}
+@media(min-width:760px){.reqs{grid-template-columns:1fr 1fr;gap:20px}}

@@ -357,3 +357,7 @@ html[lang="ar"] .psteps li::before{content:counter(ps,arabic-indic)}
 .req .reqsend{margin-top:14px;background:#168a4a;color:#fff}
 .req .reqsend:hover{background:#127a41}
 @media(min-width:760px){.reqs{grid-template-columns:1fr 1fr;gap:20px}}
+
+/* ---- v38: launch price line (current price now, the higher price from the date) ---- */
+.ofr{font-size:11px;line-height:1.4;color:var(--m);margin:0 0 6px}
+.pd .ofr{font-size:13px;margin:6px 0 0}

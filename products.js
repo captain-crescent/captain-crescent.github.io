@@ -25,8 +25,8 @@ window.STORE = {
   hero: {
     title_ar: "كابتن هلال",
     title_en: "Captain Crescent",
-    sub_ar: "سلسلة كوميكس مصوّرة للأطفال من ٦ لـ ١٠ سنوات، ٤ قصص وكتاب أنشطة، كلها نسخ رقمية بصيغة PDF للتحميل.",
-    sub_en: "An illustrated comic series for ages 6 to 10. Four stories and an activity book, all digital PDFs."
+    sub_ar: "كوميكس كابتن هلال ٦–١٠ (٤ قصص وأنشطة)، رواية «اختار مصيرك المالي»، و«عقل القروش»: PDF على واتساب.",
+    sub_en: "Comics for ages 6-10 (four stories and an activity book), the novel Choose Your Financial Destiny, and The Sharks' Playbook: PDFs on WhatsApp."
   },
   categories: ["قصص كوميكس", "كتب أنشطة", "كتب أخرى"],
   categories_en: ["Comic stories", "Activity books", "Other books"],

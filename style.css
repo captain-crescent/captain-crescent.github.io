@@ -359,5 +359,9 @@ html[lang="ar"] .psteps li::before{content:counter(ps,arabic-indic)}
 @media(min-width:760px){.reqs{grid-template-columns:1fr 1fr;gap:20px}}
 
 /* ---- v38: launch price line (current price now, the higher price from the date) ---- */
-.ofr{font-size:11px;line-height:1.4;color:var(--m);margin:0 0 6px}
-.pd .ofr{font-size:13px;margin:6px 0 0}
+.ofr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 7px}
+.ofd{font-size:11px;line-height:1.35;color:var(--m)}
+.ofp{font-size:13px;line-height:1.5;font-weight:700;color:#7a5200;background:#fbefd2;border-radius:999px;padding:0 8px}
+.pd .ofr{gap:6px 10px;margin:10px 0 0}
+.pd .ofd{font-size:13px}
+.pd .ofp{font-size:14px;padding:1px 10px}

@@ -54,7 +54,7 @@ const T={
   reqSend:"ابعت الطلب على واتساب", reqErrMsg:"اكتب الطلب في سطرين",
   reqWaTitle:"طلب من", reqWaBook:"مش لاقي كتاب", reqWaCustom:"صور وأنشطة",
   reqWaName:"الاسم: ", reqWaPhone:"واتساب: ", reqWaNeedBook:"الكتاب: ", reqWaNeedCustom:"المطلوب: ",
-  offerAfter:(d,p)=>`بعد ${d}: ${p}`,
+  offerAfter:d=>`بعد ${d}:`,
   pmInsta:"إنستاباي (حوّلت)", pmWallet:"محفظة إلكترونية (حوّلت)",
   waTitle:"طلب جديد من", waOrderNo:"رقم الطلب: ", waTotal:"الإجمالي: ", waName:"الاسم: ",
   waPhone:"واتساب: ", waMethod:"طريقة الدفع: ", waPaid:"حوّلت المبلغ، وصورة التحويل هبعتها هنا.",
@@ -112,7 +112,7 @@ const T={
   reqSend:"Send the request on WhatsApp", reqErrMsg:"Write the request in a line or two",
   reqWaTitle:"Request from", reqWaBook:"Can't find a book", reqWaCustom:"Pictures and activity pages",
   reqWaName:"Name: ", reqWaPhone:"WhatsApp: ", reqWaNeedBook:"Book: ", reqWaNeedCustom:"Needed: ",
-  offerAfter:(d,p)=>`After ${d}: ${p}`,
+  offerAfter:d=>`After ${d}:`,
   pmInsta:"InstaPay (transferred)", pmWallet:"E-wallet (transferred)",
   waTitle:"New order from", waOrderNo:"Order number: ", waTotal:"Total: ", waName:"Name: ",
   waPhone:"WhatsApp: ", waMethod:"Payment method: ", waPaid:"I have sent the transfer, and I will send the screenshot here.",
@@ -219,7 +219,7 @@ const imgs=(p,all,e)=>{const ed=e||LANG,L=imgsE(p,ed);if(!L.length)return `<span
 const dims=p=>p.ratio?String(p.ratio).split("/"):[900,1163];
 const img=(p,all,e)=>`<div class="ph${p.ratio?" fit":""}${all?" pdph":""}">${imgs(p,all,e)}</div>`;
 const price=p=>p.price==null?`<div class="pr na">${t("priceSoon")}</div>`:`<div class="pr">${p.oldPrice&&p.oldPrice>p.price?`<s>${money(p.oldPrice)}</s>`:""}${money(p.price)}</div>`;
-const offerLine=p=>{const after=p.afterPrice;if(!after||after<=p.price)return "";const d=LANG==="ar"?S.offer_ar:S.offer_en;return `<div class="ofr">${t("offerAfter")(esc(d),money(after))}</div>`};
+const offerLine=p=>{const after=p.afterPrice;if(!after||after<=p.price)return "";const d=LANG==="ar"?S.offer_ar:S.offer_en;return `<div class="ofr"><span class="ofd">${esc(t("offerAfter")(d))}</span><b class="ofp">${money(after)}</b></div>`};
 function add(key,q,btn){const {p}=parseKey(key);if(!p||!ok(p))return;cart[key]=(cart[key]||0)+(q||1);save();toast(t("added"));
  if(btn){if(!btn.dataset.l)btn.dataset.l=btn.textContent;btn.classList.add("ok");btn.textContent=t("addedDone");clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove("ok");btn.textContent=btn.dataset.l},1000)}
  drawerRefresh()}

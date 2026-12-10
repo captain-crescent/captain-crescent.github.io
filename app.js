@@ -239,17 +239,19 @@ const reqCard=kind=>`<section class="req" data-kind="${kind}">
  <h2 class="reqh">${esc(t(kind==="book"?"reqTitleBook":"reqTitleCustom"))}</h2>
  <p class="reqp">${esc(t(kind==="book"?"reqBodyBook":"reqBodyCustom"))}</p>
  <div class="reqf">
-  <label for="rn-${kind}">${t("reqName")}</label><input id="rn-${kind}" class="f" data-rf="n" autocomplete="name">
-  <label for="rp-${kind}">${t("reqPhone")}</label><input id="rp-${kind}" class="f" data-rf="p" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" dir="ltr">
-  <label for="rm-${kind}">${t(kind==="book"?"reqNeedBook":"reqNeedCustom")}</label><textarea id="rm-${kind}" class="f" data-rf="m" rows="3"></textarea>
-  <div class="err" data-re="1"></div>
+  <label for="rn-${kind}">${t("reqName")}</label><input id="rn-${kind}" class="f" data-rf="n" autocomplete="name"><div class="err" data-re="n"></div>
+  <label for="rp-${kind}">${t("reqPhone")}</label><input id="rp-${kind}" class="f" data-rf="p" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" dir="ltr"><div class="err" data-re="p"></div>
+  <label for="rm-${kind}">${t(kind==="book"?"reqNeedBook":"reqNeedCustom")}</label><textarea id="rm-${kind}" class="f" data-rf="m" rows="3"></textarea><div class="err" data-re="m"></div>
   <a class="btn w reqsend" href="${reqHref(kind,"","","")}" target="_blank" rel="noopener">${t("reqSend")}</a>
  </div></section>`;
 const reqVals=sec=>{const g=k=>{const el=sec.querySelector('[data-rf="'+k+'"]');return el?el.value.trim():""};return {n:g("n"),p:g("p"),m:g("m")}};
-const reqProblem=({n,p,m})=>{if(n.length<2)return t("errName");
+const reqProblem=({n,p,m})=>{const e={};
+ if(n.length<2)e.n=t("errName");
  const ph=p.replace(/[\s-]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
- if(!/^(\+?20|0)?1[0125]\d{8}$/.test(ph))return t("errPhone");
- if(m.length<3)return t("reqErrMsg");return ""};
+ if(!/^(\+?20|0)?1[0125]\d{8}$/.test(ph))e.p=t("errPhone");
+ if(m.length<3)e.m=t("reqErrMsg");
+ return e};
+const reqErr=(sec,bad)=>{let any=false;sec.querySelectorAll(".err[data-re]").forEach(d=>{const msg=bad[d.dataset.re]||"";d.textContent=msg;d.classList.toggle("show",!!msg);if(msg)any=true});return any};
 function home(cat,q){
  let L=S.products,ov={};
  if(cat)L=L.filter(p=>p.category===cat);
@@ -314,11 +316,10 @@ document.addEventListener("click",e=>{
  const lgb=e.target.closest("#lang");if(lgb){e.preventDefault();setLang(LANG==="ar"?"en":"ar")}});
 document.addEventListener("input",e=>{const sec=e.target.closest(".req");if(!sec)return;
  const v=reqVals(sec),a=sec.querySelector(".reqsend");if(a)a.href=reqHref(sec.dataset.kind,v.n,v.p,v.m);
- const er=sec.querySelector(".err");if(er)er.classList.remove("show")});
+ const k=e.target.dataset.rf,er=k?sec.querySelector('.err[data-re="'+k+'"]'):null;if(er){er.classList.remove("show");er.textContent=""}});
 document.addEventListener("click",e=>{const a=e.target.closest(".reqsend");if(!a)return;const sec=a.closest(".req");if(!sec)return;
- const v=reqVals(sec),bad=reqProblem(v),er=sec.querySelector(".err");
- if(bad){e.preventDefault();if(er){er.textContent=bad;er.classList.add("show")}return}
- if(er)er.classList.remove("show");
+ const v=reqVals(sec);
+ if(reqErr(sec,reqProblem(v))){e.preventDefault();return}
  a.href=reqHref(sec.dataset.kind,v.n,v.p,v.m)});
 function checkout(){const L=lines();setMeta({title:t("checkout"),desc:t("checkoutNote"),href:"#/checkout"});
  if(!L.length){location.hash="#/cart";return}

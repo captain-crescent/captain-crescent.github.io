@@ -25,8 +25,8 @@ window.STORE = {
   hero: {
     title_ar: "كتب هلال",
     title_en: "Hilal Books",
-    sub_ar: "كوميكس كابتن هلال (٤ قصص وكتاب أنشطة) للأعمار ٦–١٠، ورواية «اختار مصيرك المالي»، و«عقل القروش». كلها نسخ PDF.",
-    sub_en: "Captain Crescent comics for ages 6-10 (four stories and an activity book), the novel Choose Your Financial Destiny, and The Sharks' Playbook. All PDF.",
+    sub_ar: "كتب رقمية بصيغة PDF: قصص مصورة للأطفال، روايات، وكتب مالية.",
+    sub_en: "Digital books in PDF: children's comics, novels, and personal finance.",
   },
   categories: ["قصص كوميكس", "كتب أنشطة", "كتب أخرى"],
   categories_en: ["Comic stories", "Activity books", "Other books"],

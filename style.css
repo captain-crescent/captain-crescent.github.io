@@ -248,6 +248,7 @@ html.nfhost #sbar.show~#toasts{bottom:calc(var(--nfb) + 84px)}
 .shipnote{background:#fff8e6;border:1px solid #f2e2b8;border-radius:12px;padding:11px 14px;color:#7a5200}
 
 .ph picture{position:absolute;inset:0;display:block}
+.pd .ph picture{position:static;inset:auto;width:100%;height:auto;display:block}
 
 .lang{display:flex;align-items:center;gap:5px;background:var(--s);border:0;border-radius:999px;padding:5px 9px;font:inherit;font-size:11px;color:var(--m);cursor:pointer;flex:none}
 .lang span{opacity:.55;font-weight:600}
@@ -304,6 +305,8 @@ footer #ftterms{display:inline-block;margin-top:6px;color:var(--g);font-weight:7
 .pdph img.cur{display:block}
 .pdw{min-width:0}
 .pdph picture{position:static!important;inset:auto!important;width:100%!important;height:auto!important;display:block!important}
+.pdw .ph{aspect-ratio:auto!important;height:auto!important;overflow:visible!important;background:transparent!important}
+.pdw .ph picture{position:static!important;inset:auto!important;width:100%!important;height:auto!important;display:block!important}
 
 /* ---- v22 Arabic typography spec ---- */
 body{font-family:Plex,"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.65}

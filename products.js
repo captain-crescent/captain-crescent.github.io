@@ -9,6 +9,8 @@
 //  price     price in EGP, or null if not decided (product cannot be ordered until set)
 //  oldPrice  only if there is a real previous price, otherwise null (the strike-through shows only then)
 //  images    list of file names inside the "images" folder; [] shows a clean placeholder
+//  webp      optional: { "cover.jpg": ["cover-480.webp","cover-800.webp"] } when the webp names
+//            do not follow the default "name-480.webp" / "name-800.webp" pattern
 //  images_ar the Arabic edition covers, same rules as "images". Add it only for a book that
 //            really has an Arabic edition: the card then shows a small AR|EN switch that flips
 //            cover + title + note + description. A book without images_ar shows no switch.
@@ -102,6 +104,9 @@ window.STORE = {
       note_en: "28 terms, 5 formulas, 8 investors, from Shark Tank Egypt",
       desc_ar: "١٢ مليون جنيه ÷ ٢٥٪ = كام؟ لو عرفت تحلها، فإنت بدأت تفكر زي القروش.\nشارك تانك هو المكان اللي الحساب فيه بيحصل قدام الكاميرا: مؤسس بيطلب فلوس مقابل نسبة، وثمانية مستثمرين بيقولوا آه أو لأ. الكتاب ده بيفك اللي بيحصل بين السطرين، بلغة بسيطة، قبل ما تحط أول جنيه في أي حاجة.\n• ثمانية مسارات: مين القروش الثمانية، وكل واحد بدأ منين، وإيه الدرس اللي يخصك إنت من كل واحد فيهم\n• قاموس لغة البزنس: ٢٨ مصطلح بيتقالوا في الحلقات، كل واحد بشرح بسيط وجملة زي اللي بتتقال على الشاشة، من التقييم والحصة والتخفيف لحد الـCOGS والـrunway والـmoat\n• المعادلات الخمس: التقييم، والهامش، والـROI، والـrunway، ونقطة التعادل، وكل واحدة بمثال محلول بالأرقام\n• صفقات حقيقية تتقرأ بالأرقام: عرض اتغير في التفاوض، وأصغر مؤسس في الموسم الأول، وصفقة اختلف عليها المستثمرين، وافتتاحية الموسم التالت\n• سبع قواعد للمبتدئ، وقايمة مصادر في الآخر\n٢٤ صفحة، تصميم كامل بالألوان.\nالكتاب مادة تعليمية مستقلة، مش تابع للبرنامج ولا لمنتجيه، ومش نصيحة استثمارية.",
       desc_en: "12 million EGP ÷ 25% = what? Solve it and you have started to think like a Shark.\nShark Tank is where the arithmetic happens in front of the camera: a founder asks for money for a share, and eight investors say yes or no. This book opens what happens between the lines, in plain language, before your first pound is at risk.\n• Eight journeys: who the eight sharks are, where each one started, and the lesson that is yours to take from each\n• The language of the deal: 28 terms you hear in the episodes, each with a plain explanation and a line of how it is said on screen, from valuation, equity and dilution to COGS, runway and moat\n• The five formulas: valuation, margin, ROI, runway and break-even, each with a worked example\n• Real deals read by the numbers: an offer reshaped in negotiation, the youngest founder of Season 1, a deal the investors disagreed on, and the Season 3 opener\n• Seven rules for the beginner, and the sources at the back\n24 pages, full-colour design.\nAn independent educational work, not affiliated with the show or its producers, and not investment advice.",
-      price: 149, oldPrice: null, ratio: "1700/2560", images: ["sharks-playbook.jpg"], images_ar: ["sharks-playbook-ar.jpg"], inStock: true, digital: true }
+      price: 149, oldPrice: null, ratio: "800/1034", inStock: true, digital: true,
+      images: ["1-sharks-cover-en.jpg"], images_ar: ["4-sharks-cover-ar.jpg"],
+      webp: { "1-sharks-cover-en.jpg": ["2-sharks-cover-en-480.webp","3-sharks-cover-en-800.webp"],
+              "4-sharks-cover-ar.jpg": ["5-sharks-cover-ar-480.webp","6-sharks-cover-ar-800.webp"] } }
   ]
 };

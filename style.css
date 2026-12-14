@@ -365,3 +365,10 @@ html[lang="ar"] .psteps li::before{content:counter(ps,arabic-indic)}
 .pd .ofr{gap:6px 10px;margin:10px 0 0}
 .pd .ofd{font-size:13px}
 .pd .ofp{font-size:14px;padding:1px 10px}
+
+/* ---- v41: phones only — comfortable touch targets + full card titles (nothing else changes) ---- */
+@media(max-width:759px){
+ .lang{min-height:44px;padding:0 14px;font-size:12px}
+ .csw{min-height:44px;padding:0 14px;font-size:12px}
+ .card .t{display:block;-webkit-line-clamp:unset;overflow:visible}
+}

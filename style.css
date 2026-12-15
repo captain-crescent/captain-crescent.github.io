@@ -432,4 +432,19 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--t);box-shadow:0
 .pcopy.ok{background:var(--t);color:#fff}
 .pcb{color:#4A554F;background:var(--s)}
 .pcb.soon{color:var(--m);background:var(--s)}
-h1.sec small{color:var(--m)!important}
+h1.sec small{color:var(--m)!important}/* ===== v43: contrast and alignment fixes found in the live review ===== */
+/* the edition switch (on a card and on a book page): the muted side was 3.57:1 on the raised surface */
+.csw{color:var(--m)}
+.csw i{color:var(--m)}
+/* the header language pill: the inactive side was 2.17:1, because the muted ink was drawn at 55% opacity */
+.lang span{opacity:1;color:var(--m)}
+.lang span.on{opacity:1;color:var(--t)}
+.lang i{opacity:1;color:var(--m)}
+/* the toast still carried the old centring transform, so it jumped half its own width to the right
+   after its intro animation and was clipped by 13px on a 390px phone */
+.toast{transform:none}
+/* a form field has to be identifiable: its hairline was 1.35:1 on the raised surface (3:1 is the floor) */
+input.f,select.f,textarea.f{border-color:#8A8375}
+/* 15px in the search box makes iOS Safari zoom the page when the field is tapped */
+.search input{font-size:16px}
+

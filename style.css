@@ -98,7 +98,7 @@ img.pi{transition:opacity .25s var(--e)}
 #sbar.show~#toasts{bottom:84px}
 
 /* ===== v3 design layer: type, spacing, colour, details ===== */
-:root{--g:#1f3d36;--g2:#163029;--y:#f0b23e;--bg:#fff;--s:#f5f5f7;--t:#1d1d1f;--m:#6e6e73;--l:#e8e8ed;--r:16px}
+:root{--g:#1E6B45;--g2:#175537;--y:#f0b23e;--bg:#FAF8F2;--s:#F4F0E6;--t:#1E2A26;--m:#5E6A64;--l:#E6E1D4;--r:16px}
 html{-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 body{font-family:Plex,"Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);font-size:15px;line-height:1.65;font-weight:400;font-feature-settings:"kern","liga"}
 button,input,select,textarea{font-family:inherit}
@@ -372,3 +372,64 @@ html[lang="ar"] .psteps li::before{content:counter(ps,arabic-indic)}
  .csw{min-height:44px;padding:0 14px;font-size:12px}
  .card .t{display:block;-webkit-line-clamp:unset;overflow:visible}
 }
+
+/* ---- v42: the chosen palette, applied. One cream page, one dark text, and the accent green
+   on the add-to-cart button and the cart badge only. Colours only: no size, spacing, type,
+   wording, order or layout rule is touched anywhere in this block. ---- */
+:root{
+  --g:#1E6B45;   /* the one accent: add-to-cart button + cart badge */
+  --g2:#175537;  /* the accent, pressed/hover */
+  --bg:#FAF8F2;  /* page background, every page */
+  --w:#FFFDF7;   /* raised surfaces: header, panels, inputs, drawer */
+  --s:#F4F0E6;   /* quiet surface: strip, footer, chips */
+  --t:#1E2A26;   /* body text, and the price */
+  --t2:#16211C;  /* the dark button, hover */
+  --m:#5E6A64;   /* secondary text */
+  --l:#E6E1D4;   /* hairlines */
+}
+
+/* -- surfaces: warm white on the cream page -- */
+.top{background:rgba(255,253,247,.94)}
+.box,.pcard,.req,#drawer,#sbar,.qty,.csw,.pcopy{background:var(--w)}
+.search:focus-within,.search input:focus{background:var(--w)}
+input.f,select.f,textarea.f{background:var(--w);border-color:#DCD5C6}
+.qty{border-color:#DCD5C6}
+.pcard.off{background:#F8F5EE}
+.dh button{background:var(--s)}
+.qty button:active{background:#EDE7DA}
+
+/* -- buttons: dark is the normal action, green is only the buy button -- */
+.btn{background:var(--t);color:#fff}
+.btn:hover{background:var(--t2)}
+.btn.y{background:var(--t);color:#fff}
+.btn.y:hover{background:var(--t2)}
+.btn.w,.req .reqsend{background:var(--t);color:#fff}
+.btn.w:hover,.req .reqsend:hover{background:var(--t2)}
+.btn[disabled],.pcard.off .btn[disabled]{background:var(--s);color:#8A8375}
+.card .btn{background:var(--g);color:#fff;box-shadow:none}
+.card .btn:hover{background:var(--g2);color:#fff}
+.pd .btn.y,.sb .btn.y{background:var(--g);color:#fff}
+.pd .btn.y:hover,.sb .btn.y:hover{background:var(--g2)}
+.btn.ok,.card .btn.ok{background:var(--g2);color:#fff;box-shadow:none}
+.pd .btn.y.ok,.sb .btn.y.ok{background:var(--g2);color:#fff}
+.cartlink b{background:var(--g);color:#fff;border-color:var(--w)}
+
+/* -- the rest of the page: text and hairlines, never the accent -- */
+.logo,.lang span.on,.csw span.on,footer #ftterms,.crumb a,.ordid,.pcopy,.pr{color:var(--t)}
+.pr s{color:#8A8375}
+.cats a.on{border-bottom-color:var(--t)}
+.search button{background:var(--t)}
+.search:focus-within,.search input:focus{border-color:var(--t)}
+input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--t);box-shadow:0 0 0 3px #1e2a2622}
+:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+.thumbs img.cur{border-color:var(--t)}
+.csw:hover{border-color:var(--t);color:var(--t)}
+.csw:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+.desc li::before{color:var(--t)}
+.desc p:first-child{color:var(--t)}
+.desc,.psteps,.terms p,.nfline{color:#3D4741}
+.pcopy{box-shadow:inset 0 0 0 1px var(--l);color:var(--t)}
+.pcopy.ok{background:var(--t);color:#fff}
+.pcb{color:#4A554F;background:var(--s)}
+.pcb.soon{color:var(--m);background:var(--s)}
+h1.sec small{color:var(--m)!important}

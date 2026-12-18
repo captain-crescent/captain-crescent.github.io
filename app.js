@@ -1,5 +1,5 @@
 (()=>{
-const S=window.STORE,$=s=>document.querySelector(s),app=$("#app");
+const S=window.STORE,X=window.STORE_EXTRA||{},$=s=>document.querySelector(s),app=$("#app");
 const PAY=window.PAY||{instapay:"",wallet:{}};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cart={};try{cart=JSON.parse(localStorage.getItem("cart")||"{}")}catch(e){}
@@ -56,6 +56,7 @@ const T={
   reqWaName:"الاسم: ", reqWaPhone:"واتساب: ", reqWaNeedBook:"الكتاب: ", reqWaNeedCustom:"المطلوب: ",
   offerAfter:d=>`بعد ${d}:`,
   pmInsta:"إنستاباي (حوّلت)", pmWallet:"محفظة إلكترونية (حوّلت)",
+  addonTitle:"كمّل طلبك", addonAdd:"أضف", pickGo:"اختار الكتب", pickHint:n=>`اختار ${n} كتب من الخمسة. الاختيار ده هو اللي هيتبعت في الطلب.`, pickNeed:n=>`اختار ${n===2?"كتابين":n+" كتب"}`, saveLine:(n,p,sm,sv,c,raw)=>`${raw===2?"كتابين":n+" "+(raw>=3&&raw<=10?"كتب":"كتاب")} بـ${p} بدل ${sm} — توفير ${sv} ${c}`,
   waTitle:"طلب جديد من", waOrderNo:"رقم الطلب: ", waTotal:"الإجمالي: ", waName:"الاسم: ",
   waPhone:"واتساب: ", waMethod:"طريقة الدفع: ", waPaid:"حوّلت المبلغ، وصورة التحويل هبعتها هنا.",
   waClose:"الملف يبعت على واتساب بعد تأكيد التحويل.",
@@ -114,6 +115,7 @@ const T={
   reqWaName:"Name: ", reqWaPhone:"WhatsApp: ", reqWaNeedBook:"Book: ", reqWaNeedCustom:"Needed: ",
   offerAfter:d=>`After ${d}:`,
   pmInsta:"InstaPay (transferred)", pmWallet:"E-wallet (transferred)",
+  addonTitle:"Add to your order", addonAdd:"Add", pickGo:"Choose the books", pickHint:n=>`Choose ${n} of the five. What you choose here is what goes on the order.`, pickNeed:n=>`Choose ${n} books`, saveLine:(n,p,sm,sv,c)=>`${n} books for ${p} instead of ${sm} — saving ${sv} ${c}`,
   waTitle:"New order from", waOrderNo:"Order number: ", waTotal:"Total: ", waName:"Name: ",
   waPhone:"WhatsApp: ", waMethod:"Payment method: ", waPaid:"I have sent the transfer, and I will send the screenshot here.",
   waClose:"The file is sent on WhatsApp once the transfer is confirmed.",
@@ -150,8 +152,8 @@ const noteE=(p,e)=>p["note_"+e]||pnote(p);
 const labelE=(p,e)=>p["label_"+e]||plabel(p);
 const descE=(p,e)=>p["desc_"+e]||pdesc(p);
 const imgsE=(p,e)=>(e==="ar"&&p.images_ar&&p.images_ar.length)?p.images_ar:(p.images||[]);
-const ck=(p,e)=>edOK(p)?p.id+"@"+e:p.id;
-const parseKey=k=>{const i=k.indexOf("@"),id=i<0?k:k.slice(0,i),e=i<0?null:k.slice(i+1),p=P(id);return {p,k,ed:p?(e&&edOK(p)?e:LANG):null}};
+const ck=(p,e,sel)=>((edOK(p)?p.id+"@"+e:p.id)+(sel&&sel.length?"~"+sel.join(","):""));
+const parseKey=k=>{const t=k.split("~"),sel=t[1]?t[1].split(",").filter(Boolean):[],base=t[0],i=base.indexOf("@"),id=i<0?base:base.slice(0,i),e=i<0?null:base.slice(i+1),p=P(id);return {p,k,ed:p?(e&&edOK(p)?e:LANG):null,sel}};
 const catName=c=>LANG==="ar"?c:((S.categories_en||[])[(S.categories||[]).indexOf(c)]||c);
 const edShort=e=>e==="ar"?t("edShortA"):t("edShortE");
 const edLong=e=>e==="ar"?t("edLongA"):t("edLongE");
@@ -220,14 +222,22 @@ const dims=p=>p.ratio?String(p.ratio).split("/"):[900,1163];
 const img=(p,all,e)=>`<div class="ph${p.ratio?" fit":""}${all?" pdph":""}">${imgs(p,all,e)}</div>`;
 const price=p=>p.price==null?`<div class="pr na">${t("priceSoon")}</div>`:`<div class="pr">${p.oldPrice&&p.oldPrice>p.price?`<s>${money(p.oldPrice)}</s>`:""}${money(p.price)}</div>`;
 const offerLine=p=>{const after=p.afterPrice;if(!after||after<=p.price)return "";const d=LANG==="ar"?S.offer_ar:S.offer_en;return `<div class="ofr"><span class="ofd">${esc(t("offerAfter")(d))}</span><b class="ofp">${money(after)}</b></div>`};
+/* saving line: only on a product that lists its parts (bundleOf). The numbers come from the real
+   prices of those parts, so the line can never drift from what the store actually charges. */
+const priceOf=id=>{const q=P(id);return q&&q.price!=null?q.price:0};
+const bundleSum=(p,sel)=>{const ids=(sel&&sel.length)?sel:(p.bundleOf||[]);return ids.reduce((a,id)=>a+priceOf(id),0)};
+const saveLine=(p,sel)=>{if(!X.saving)return "";const ids=(sel&&sel.length)?sel:(p.bundleOf||[]);
+ if(!ids.length||!p.price)return "";const sm=bundleSum(p,sel);if(!sm||sm<=p.price)return "";
+ const n=ids.length,cur=LANG==="ar"?S.currency_ar:S.currency_en;
+ return `<div class="svl">${esc(t("saveLine")(N(n),N(p.price),N(sm),N(sm-p.price),cur,n))}</div>`};
 function add(key,q,btn){const {p}=parseKey(key);if(!p||!ok(p))return;cart[key]=(cart[key]||0)+(q||1);save();toast(t("added"));
  if(btn){if(!btn.dataset.l)btn.dataset.l=btn.textContent;btn.classList.add("ok");btn.textContent=t("addedDone");clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove("ok");btn.textContent=btn.dataset.l},1000)}
- drawerRefresh()}
+ drawerRefresh();if(addonPick())openDrawer()}
 let stagger=true;
 const addLabel=p=>p.inStock===false?t("notAvailable"):p.price==null?t("priceSoon"):t("add");
 const edPill=(p,e,tag)=>`<${tag} class="csw"${tag==="button"?` type="button" data-ed="${esc(p.id)}"`:` href="#/p/${esc(p.id)}/${e==="ar"?"en":"ar"}"`} aria-label="${t("edAria")}"><span class="${e==="ar"?"on":""}">عربي</span><i>/</i><span class="${e==="en"?"on":""}">EN</span></${tag}>`;
 function card(p,i,st,eo){const e=eo||((switchOK(p)&&CARDV[p.id])||LANG),h=`#/p/${esc(p.id)}${switchOK(p)?"/"+e:""}`;
- return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb" dir="${LANG==="ar"?"rtl":"ltr"}">${switchOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb"${dirX(labelE(p,e))}>${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d"${dirX(noteE(p,e))}>${esc(noteE(p,e))}</div>${offerLine(p)}${price(p)}<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button></div></div>`}
+ return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb" dir="${LANG==="ar"?"rtl":"ltr"}">${switchOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb"${dirX(labelE(p,e))}>${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d"${dirX(noteE(p,e))}>${esc(noteE(p,e))}</div>${offerLine(p)}${saveLine(p)}${price(p)}${p.pick?`<a class="btn" href="${h}">${t("pickGo")}</a>`:`<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button>`}</div></div>`}
 function empty(svg,txt,btn){return `<div class="empty"><div class="ic">${svg}</div><p>${txt}</p>${btn||""}</div>`}
 const IC=d=>`<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#b9b09a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I_CART=IC('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/>'),I_SEARCH=IC('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),I_BOX=IC('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');
@@ -267,6 +277,13 @@ function home(cat,q){
   img:(q||cat)?DEFAULT_IMG:(S.products[0]&&S.products[0].images?S.products[0].images[0]:DEFAULT_IMG),
   href:q?"#/s/"+encodeURIComponent(q):cat?"#/c/"+encodeURIComponent(cat):""});
  app.innerHTML=hero+`<h1 class="sec">${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h1>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st,ov[p.id])).join("")}</div>`:empty(I_SEARCH,t("noMatch"),`<a class="btn" href="#/">${t("browseAll")}</a>`))+((!q&&!cat)?`<div class="reqs">${reqCard("book")}${reqCard("custom")}</div>`:"");}
+/* add-on: one suggestion, offered once. It appears only while the cart holds a single line, so it
+   cannot turn into a chain of upsells, and it is always the book's own price, never a special one. */
+const addonPick=()=>{if(!X.addon)return null;const L=lines();if(L.length!==1)return null;
+ const inC=new Set(L.map(x=>x.p.id)),c=S.products.filter(p=>ok(p)&&!p.pick&&!inC.has(p.id));
+ if(!c.length)return null;c.sort((a,b)=>a.price-b.price);return c[0]};
+const addonBlock=()=>{const p=addonPick();if(!p)return "";const e=edOf(p);
+ return `<div class="adn"><div class="adnh">${t("addonTitle")}</div><div class="adnr">${img(p,false,e)}<div class="adni"><a class="t" href="#/p/${esc(p.id)}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="pr">${money(p.price)}</div></div><button type="button" class="btn y adnb" data-add="${esc(ck(p,e))}">${t("addonAdd")}</button></div></div>`};
 let stickyBtn=null;
 const stickyCheck=()=>{const sb=$("#sbar");const root=document.documentElement;
  if(!stickyBtn){sb.classList.remove("show");root.classList.remove("sbaron");return}
@@ -282,28 +299,39 @@ function product(id,pe){const p=P(id);if(!p){setMeta({title:t("missing"),desc:t(
  const th=many?`<div class="thumbs">${list.map((x,i)=>`<img class="${i===0?"cur":""}" src="images/${esc(x)}" data-i="${i}" alt="">`).join("")}</div>`:"";
  const lab=addLabel(p);
  app.innerHTML=`<div class="crumb"><a href="#/">${t("home")}</a> › <a href="#/c/${encodeURIComponent(p.category)}">${esc(catName(p.category))}</a></div>
- <div class="pd"><div class="pdw">${img(p,true,ed)}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1 dir="${ed==="ar"?"rtl":"ltr"}" lang="${ed}">${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}<div class="note">${t("digitalNote")}</div><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div>${price(p)}${offerLine(p)}
+ <div class="pd"><div class="pdw">${img(p,true,ed)}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1 dir="${ed==="ar"?"rtl":"ltr"}" lang="${ed}">${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}<div class="note">${t("digitalNote")}</div><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div>${price(p)}${offerLine(p)}<span id="svl">${saveLine(p)}</span>
+ ${p.pick?`<div class="pick" id="pk"><div class="pkh">${esc(t("pickHint")(N(p.pick)))}</div>${(p.pickFrom||[]).map(id=>{const q=P(id);return q?`<label class="pkr"><input type="checkbox" value="${esc(id)}"><span class="pkn"${dirA(pnE(q,LANG))}>${esc(pnE(q,LANG))}</span><span class="pkp">${money(q.price)}</span></label>`:""}).join("")}</div>`:""}
  <div class="row"><div class="qty"><button data-q="-1" aria-label="${t("less")}">−</button><span id="qv">${N(1)}</span><button data-q="1" aria-label="${t("more")}">+</button></div></div>
  <button class="btn y" id="addp" ${ok(p)?"":"disabled"}>${lab}</button>
  </div></div>`;
  let q=1;app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const n=Math.max(1,Math.min(20,q+ +b.dataset.q));if(n===q)return;const up=n>q;q=n;const v=$("#qv");v.textContent=N(q);if(!reduce&&v.animate)v.animate([{opacity:.3,transform:`translateY(${up?6:-6}px)`},{opacity:1,transform:"none"}],{duration:180,easing:"cubic-bezier(.22,1,.36,1)"})});
- $("#addp").onclick=ev=>add(ck(p,ed),q,ev.currentTarget);
+ let picked=()=>[];
+ if(p.pick){const boxes=[...app.querySelectorAll("#pk input")];
+  picked=()=>boxes.filter(b=>b.checked).map(b=>b.value);
+  const sync=()=>{const n=picked().length,lbl=n===p.pick?lab:t("pickNeed")(p.pick);
+   ["#addp","#sadd"].forEach(s=>{const b=$(s);if(b){b.textContent=lbl;b.disabled=n!==p.pick}});
+   boxes.forEach(b=>{b.disabled=!b.checked&&n>=p.pick});
+   const sv=$("#svl");if(sv)sv.innerHTML=n?saveLine(p,picked()):""};
+  boxes.forEach(b=>b.onchange=sync);sync()}
+ $("#addp").onclick=ev=>add(ck(p,ed,p.pick?picked():null),q,ev.currentTarget);
  app.querySelectorAll(".thumbs img").forEach(x=>x.onclick=()=>{app.querySelectorAll(".pd .ph img.pi,.thumbs img").forEach(y=>y.classList.remove("cur"));const i=+x.dataset.i;app.querySelectorAll(".pd .ph img.pi")[i].classList.add("cur");x.classList.add("cur")});
  const sb=$("#sbar");sb.innerHTML=`<div class="sb"><div><div class="t"${dirX(pnE(p,ed))}>${esc(pnE(p,ed))}</div>${price(p)}</div><button class="btn y" id="sadd" ${ok(p)?"":"disabled"}>${lab}</button></div>`;
- $("#sadd").onclick=ev=>add(ck(p,ed),q,ev.currentTarget);
+ $("#sadd").onclick=ev=>add(ck(p,ed,p.pick?picked():null),q,ev.currentTarget);
  stickyBtn=$("#addp");stickyCheck()}
-const lines=()=>Object.keys(cart).map(k=>{const {p,ed}=parseKey(k);return {k,p,ed,q:cart[k]}}).filter(x=>x.p&&ok(x.p));
+const lines=()=>Object.keys(cart).map(k=>{const {p,ed,sel}=parseKey(k);return {k,p,ed,q:cart[k],sel}}).filter(x=>x.p&&ok(x.p));
+const selNames=(p,sel)=>(sel||[]).map(id=>{const q=P(id);return q?pnE(q,LANG):""}).filter(Boolean).join(" + ");
+const titleOf=(p,ed,sel)=>pnE(p,ed)+(sel&&sel.length?" — "+selNames(p,sel):"");
 const sub=()=>lines().reduce((a,x)=>a+x.p.price*x.q,0);
 const totals=()=>`<div class="sum"><div class="tot"><span>${t("total")}</span><span>${money(sub())}</span></div></div>`;
 const edTag=it=>it.ed?` <span class="edtag">${esc(edLong(it.ed))}</span>`:"";
 const edTagTxt=it=>it.ed?" ("+edLong(it.ed)+")":"";
-const items=L=>L.map(({k,p,ed,q})=>`<div class="ci">${img(p,false,ed)}<div class="in"><div class="tt">${edOK(p)?`<span class="edtag">${edShort(ed)}</span>`:""}<a class="t" href="#/p/${esc(p.id)}${edOK(p)?"/"+ed:""}"${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</a></div>${price(p)}<div class="row" style="margin:6px 0"><div class="qty"><button data-c="${esc(k)}" data-d="-1" aria-label="${t("less")}">−</button><span>${N(q)}</span><button data-c="${esc(k)}" data-d="1" aria-label="${t("more")}">+</button></div><button class="rm" data-r="${esc(k)}">${t("remove")}</button></div></div></div>`).join("");
+const items=L=>L.map(({k,p,ed,q,sel})=>`<div class="ci">${img(p,false,ed)}<div class="in"><div class="tt">${edOK(p)?`<span class="edtag">${edShort(ed)}</span>`:""}<a class="t" href="#/p/${esc(p.id)}${edOK(p)?"/"+ed:""}"${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</a>${sel&&sel.length?`<div class="sel"${dirA(selNames(p,sel))}>${esc(selNames(p,sel))}</div>`:""}</div>${price(p)}<div class="row" style="margin:6px 0"><div class="qty"><button data-c="${esc(k)}" data-d="-1" aria-label="${t("less")}">−</button><span>${N(q)}</span><button data-c="${esc(k)}" data-d="1" aria-label="${t("more")}">+</button></div><button class="rm" data-r="${esc(k)}">${t("remove")}</button></div></div></div>`).join("");
 function cartPage(){const L=lines();setMeta({title:t("cart"),desc:t("cartNote"),href:"#/cart"});
  if(!L.length){app.innerHTML=`<h1 class="sec">${t("cart")}</h1>`+empty(I_CART,t("emptyCart"),`<a class="btn" href="#/">${t("startShopping")}</a>`);return}
- app.innerHTML=`<h1 class="sec">${t("cart")}</h1><div class="lay"><div class="box">${items(L)}</div><div class="box">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a><div class="note">${t("cartNote")}</div></div></div>`;}
+ app.innerHTML=`<h1 class="sec">${t("cart")}</h1><div class="lay"><div class="box">${items(L)}${addonBlock()}</div><div class="box">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a><div class="note">${t("cartNote")}</div></div></div>`;}
 const dr=$("#drawer"),ov=$("#ov");
 function drawerRefresh(){const L=lines();
- dr.innerHTML=`<div class="dh"><b>${t("cart")}</b><button id="dx" aria-label="${t("close")}">×</button></div>`+(L.length?`<div class="db">${items(L)}</div><div class="df">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a></div>`:`<div class="db">${empty(I_CART,t("emptyCart"),`<button class="btn" id="dgo">${t("startShopping")}</button>`)}</div>`);}
+ dr.innerHTML=`<div class="dh"><b>${t("cart")}</b><button id="dx" aria-label="${t("close")}">×</button></div>`+(L.length?`<div class="db">${items(L)}${addonBlock()}</div><div class="df">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a></div>`:`<div class="db">${empty(I_CART,t("emptyCart"),`<button class="btn" id="dgo">${t("startShopping")}</button>`)}</div>`);}
 function openDrawer(){$("#toasts").replaceChildren();drawerRefresh();ov.classList.add("on");dr.classList.add("open");dr.setAttribute("aria-hidden","false")}
 function closeDrawer(){ov.classList.remove("on");dr.classList.remove("open");dr.setAttribute("aria-hidden","true")}
 window.__drawer={open:openDrawer,close:closeDrawer};
@@ -331,14 +359,14 @@ function checkout(){const L=lines();setMeta({title:t("checkout"),desc:t("checkou
  <label>${t("waNumber")}</label><input class="f" name="p" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" dir="ltr"><div class="err" data-e="p"></div>
  <button class="btn" style="margin-top:14px">${t("continuePay")}</button>
  <div class="note">${t("checkoutNote")}</div></form>
- <div class="box"><b>${t("orderSummary")}</b>${L.map(({p,ed,q})=>`<div class="itrow"><span class="itt"${dirX(pnE(p,ed))}>${esc(pnE(p,ed))}${edTag({ed:edOK(p)?ed:null})}</span><div class="itm"><span>× ${N(q)}</span><b>${money(p.price*q)}</b></div></div>`).join("")}${totals()}</div></div>`;
+ <div class="box"><b>${t("orderSummary")}</b>${L.map(({p,ed,q,sel})=>`<div class="itrow"><span class="itt"${dirX(pnE(p,ed))}>${esc(titleOf(p,ed,sel))}${edTag({ed:edOK(p)?ed:null})}</span><div class="itm"><span>× ${N(q)}</span><b>${money(p.price*q)}</b></div></div>`).join("")}${totals()}</div></div>`;
  $("#cf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),v=k=>(f.get(k)||"").trim(),er={};
   if(v("n").length<3)er.n=t("errName");
   const ph=v("p").replace(/[\s-]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
   if(!/^(\+?20|0)?1[0125]\d{8}$/.test(ph))er.p=t("errPhone");
   app.querySelectorAll("[data-e]").forEach(d=>{const m=er[d.dataset.e];if(m)d.textContent=m;d.classList.toggle("show",!!m)});
   if(Object.keys(er).length)return;
-  const o={id:newId(),ts:Date.now(),sub:sub(),lang:LANG,items:L.map(({p,ed,q})=>({id:p.id,ed:edOK(p)?ed:null,title:pnE(p,ed),q:q,price:p.price})),customer:{name:v("n"),phone:ph}};
+  const o={id:newId(),ts:Date.now(),sub:sub(),lang:LANG,items:L.map(({p,ed,q,sel})=>({id:p.id,ed:edOK(p)?ed:null,title:titleOf(p,ed,sel),sel:sel&&sel.length?sel:null,q:q,price:p.price})),customer:{name:v("n"),phone:ph}};
   try{localStorage.setItem("order",JSON.stringify(o));const all=JSON.parse(localStorage.getItem("orders")||"[]");all.unshift(o);localStorage.setItem("orders",JSON.stringify(all.slice(0,20)))}catch(e){}
   cart={};save();drawerRefresh();
   location.hash="#/pay"}}

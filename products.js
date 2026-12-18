@@ -20,6 +20,11 @@
 //            cover + title + note + description. A book without images_ar shows no switch.
 //  digital   true for a PDF: the file is sent on WhatsApp after the order is confirmed
 //  inStock   false to show "غير متاح حالياً" / "Out of stock"
+// ===== pricing extras: each one can be switched off on its own with false =====
+window.STORE_EXTRA = {
+ saving: true,  // saving line on a bundle, computed from its members' real prices (never typed by hand)
+ addon: true,   // one-tap add-on at its normal price, offered once, right after the first add to cart
+};
 window.STORE = {
   name_ar: "متجر هلال",
   name_en: "Hilal Store",
@@ -41,6 +46,7 @@ window.STORE = {
   categories_en: ["Comic stories", "Activity books", "Other books"],
   products: [
     { id: "captain-crescent-set", category: "قصص كوميكس",
+      bundleOf: ["captain-crescent-1","captain-crescent-2","captain-crescent-3","captain-crescent-4","captain-crescent-activity"],
       label_ar: "السلسلة كاملة", label_en: "Complete set",
       name_ar: "كابتن هلال: السلسلة\u00a0الكاملة،\u00a0٥\u00a0كتب",
       name_en: "Captain Crescent: The Complete\u00a0Set\u00a0(5\u00a0Books)",
@@ -49,6 +55,30 @@ window.STORE = {
       desc_ar: "السلسلة كلها في تحميل واحد: أربع كوميكس وكتاب الأنشطة.\n٥ ملفات PDF، من ٦ لـ ١٠ سنوات: الأربع قصص ٣٢ صفحة بالألوان، وكتاب الأنشطة ٣٢ صفحة بالأبيض والأسود.\n• الكتاب الأول: القمر المفقود. الهلال الجديد اختفى والمدينة كلها مستنياه\n• الكتاب التاني: الشيء الصغير الطيب. تلات حاجات حلوة قبل المغرب، ولا واحدة ماشية زي ما اتخطط\n• الكتاب التالت: الفتاة في النافذة. آخر يوم في رمضان، من الناحية الغلط من الشباك\n• الكتاب الرابع: الحَمَل الذي في البيت المجاور. الأسبوع اللي قبل عيد الأضحى، وخروف اسمه باتش\n• كتاب الأنشطة. متاهات، وبحث عن كلمات، وصفحات تلوين، ونقط توصلها\nكل كتاب ينفع يتقرأ لوحده. تشتري الطقم مرة، والشارع كله يبقى عندك.",
       desc_en: "The whole series in one download: four comics and the activity book.\nFive PDF files for ages 6 to 10: the four stories are 32 full-colour pages each, and the activity book is 32 black-and-white pages.\n• Book One: The Missing Moon. The new crescent has vanished and the whole city is waiting for it\n• Book Two: The Small Good Thing. Three good things before sunset, and not one of them going to plan\n• Book Three: The Girl in the Window. The last day of Ramadan, seen from the wrong side of a window\n• Book Four: The Lamb Next Door. The week before Eid al-Adha, and a lamb called Patch\n• The Activity Book. Mazes, word searches, colouring pages and dot-to-dot\nEach book reads on its own. Buy the set once and the whole street is there.",
       price: 499, afterPrice: 599, age_ar: "من ٦ لـ ١٠ سنوات", age_en: "Ages 6 to 10", oldPrice: null, images: ["captain-crescent-set.jpg"], images_ar: ["captain-crescent-set-ar.jpg"], inStock: true, digital: true },
+    { id: "captain-crescent-any2", category: "قصص كوميكس",
+      pick: 2,
+      pickFrom: ["captain-crescent-1","captain-crescent-2","captain-crescent-3","captain-crescent-4","captain-crescent-activity"],
+      label_ar: "كتابين", label_en: "Any two",
+      name_ar: "كابتن هلال: اختار أي كتابين",
+      name_en: "Captain Crescent: Any Two Books",
+      note_ar: "اختار أي كتابين من الخمسة، والملفات توصلك على واتساب",
+      note_en: "Pick any two of the five books, files arrive on WhatsApp",
+      desc_ar: "الباقة دي كتابين تختارهم بنفسك من كتب كابتن هلال الخمسة: الأربع قصص وكتاب الأنشطة.\nبتختارهم من القايمة وقت الإضافة، والاختيار بيتسجل في الطلب وبيظهر في رسالة الواتساب مع رقم الطلب، فمفيش لبس في إيه اللي هتستلمه.\nكل كتاب ينفع يتقرأ لوحده، والملفات PDF بتوصلك على واتساب بعد تأكيد التحويل.",
+      desc_en: "Two books you pick yourself from the five Captain Crescent books: the four stories and the activity book.\nYou choose them from the list when you add the bundle, and the choice is saved on the order and shown in the WhatsApp message with the order number, so there is no confusion about what you get.\nEach book reads on its own, and the PDFs arrive on WhatsApp once the transfer is confirmed.",
+      price: 269, oldPrice: null, afterPrice: null,
+      images: ["cc-any2.jpg"], ratio: "800/1034", digital: true, inStock: true },
+    { id: "captain-crescent-any3", category: "قصص كوميكس",
+      pick: 3,
+      pickFrom: ["captain-crescent-1","captain-crescent-2","captain-crescent-3","captain-crescent-4","captain-crescent-activity"],
+      label_ar: "ثلاثة كتب", label_en: "Any three",
+      name_ar: "كابتن هلال: اختار أي ثلاثة كتب",
+      name_en: "Captain Crescent: Any Three Books",
+      note_ar: "اختار أي ثلاثة من الخمسة، والملفات توصلك على واتساب",
+      note_en: "Pick any three of the five books, files arrive on WhatsApp",
+      desc_ar: "الباقة دي ثلاثة كتب تختارهم بنفسك من كتب كابتن هلال الخمسة: الأربع قصص وكتاب الأنشطة.\nبتختارهم من القايمة وقت الإضافة، والاختيار بيتسجل في الطلب وبيظهر في رسالة الواتساب مع رقم الطلب.\nلو عايز السلسلة كلها، الطقم الكامل أوفر من التلاتة.",
+      desc_en: "Three books you pick yourself from the five Captain Crescent books: the four stories and the activity book.\nYou choose them from the list when you add the bundle, and the choice is saved on the order and shown in the WhatsApp message with the order number.\nIf you want the whole series, the complete set is better value than three.",
+      price: 379, oldPrice: null, afterPrice: null,
+      images: ["cc-any3.jpg"], ratio: "800/1034", digital: true, inStock: true },
     { id: "captain-crescent-1", category: "قصص كوميكس",
       label_ar: "الكتاب الأول", label_en: "Book one",
       name_ar: "كابتن هلال والقمر المفقود",

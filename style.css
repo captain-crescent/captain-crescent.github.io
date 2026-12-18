@@ -448,3 +448,15 @@ input.f,select.f,textarea.f{border-color:#8A8375}
 /* 15px in the search box makes iOS Safari zoom the page when the field is tapped */
 .search input{font-size:16px}
 
+
+/* ---- pricing extras: saving line + add-on (each driven by window.STORE_EXTRA) ---- */
+.svl{font-size:12px;font-weight:700;color:#7a5200;background:#fbefd2;border-radius:8px;padding:5px 8px;margin:2px 0;line-height:1.45}
+.pd .svl{font-size:14px;padding:8px 10px;margin:8px 0}
+.adn{border-top:1px dashed var(--l);margin-top:10px;padding-top:10px}
+.adnh{font-size:12px;font-weight:700;color:var(--m);margin-bottom:8px}
+.adnr{display:flex;align-items:center;gap:10px}
+.adnr .ph{width:46px;flex:none;aspect-ratio:900/1163;border-radius:6px}
+.adni{flex:1;min-width:0}
+.adni .t{display:block;font-size:13px;line-height:1.35}
+.adni .pr{font-size:13px}
+.adnb{width:auto;flex:none;padding:8px 14px;font-size:13px}

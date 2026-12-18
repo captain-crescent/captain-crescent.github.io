@@ -57,7 +57,8 @@ const T={
   offerAfter:d=>`بعد ${d}:`,
   offerLeft:(n,d)=>`فاضل ${n} يوم، وبعد ${d} السعر يبقى`,
   pmInsta:"إنستاباي (حوّلت)", pmWallet:"محفظة إلكترونية (حوّلت)",
-  addonTitle:"كمّل طلبك", addonAdd:"أضف", pickGo:"اختار الكتب", pickHint:n=>`اختار ${n} كتب من الخمسة. الاختيار ده هو اللي هيتبعت في الطلب.`, pickNeed:n=>`اختار ${n===2?"كتابين":n+" كتب"}`, saveLine:(n,p,sm,sv,c,raw)=>`${raw===2?"كتابين":n+" "+(raw>=3&&raw<=10?"كتب":"كتاب")} بـ${p} بدل ${sm} — توفير ${sv} ${c}`,
+  readSample:"اقرأ ٨ صفحات مجانًا", sampleTitle:"٨ صفحات من الكتاب الأول", sampleHint:"نفس الصفحات اللي في الملف، تقراها هنا من غير تحميل",
+  addonTitle:"كمّل طلبك", addonAdd:"أضف", pickGo:"اختار الكتب", pickHint:n=>`اختار ${n} كتب من الخمسة. الاختيار ده هو اللي هيتبعت في الطلب.`, pickNeed:n=>`اختار ${n===2?"كتابين":N(n)+" كتب"}`, saveLine:(n,p,sm,sv,c,raw)=>`${raw===2?"كتابين":n+" "+(raw>=3&&raw<=10?"كتب":"كتاب")} بدل ${sm} — توفير ${sv} ${c}`,
   waTitle:"طلب جديد من", waOrderNo:"رقم الطلب: ", waTotal:"الإجمالي: ", waName:"الاسم: ",
   waPhone:"واتساب: ", waMethod:"طريقة الدفع: ", waPaid:"حوّلت المبلغ، وصورة التحويل هبعتها هنا.",
   waClose:"الملف يبعت على واتساب بعد تأكيد التحويل.",
@@ -117,7 +118,8 @@ const T={
   offerAfter:d=>`After ${d}:`,
   offerLeft:(n,d)=>`${n} days left, and after ${d} the price is`,
   pmInsta:"InstaPay (transferred)", pmWallet:"E-wallet (transferred)",
-  addonTitle:"Add to your order", addonAdd:"Add", pickGo:"Choose the books", pickHint:n=>`Choose ${n} of the five. What you choose here is what goes on the order.`, pickNeed:n=>`Choose ${n} books`, saveLine:(n,p,sm,sv,c)=>`${n} books for ${p} instead of ${sm} — saving ${sv} ${c}`,
+  readSample:"Read 8 pages free", sampleTitle:"8 pages from Book One", sampleHint:"The same pages as the file, read here, nothing to download",
+  addonTitle:"Add to your order", addonAdd:"Add", pickGo:"Choose the books", pickHint:n=>`Choose ${n} of the five. What you choose here is what goes on the order.`, pickNeed:n=>`Choose ${n} books`, saveLine:(n,p,sm,sv,c)=>`${n} books instead of ${sm} — saving ${sv} ${c}`,
   waTitle:"New order from", waOrderNo:"Order number: ", waTotal:"Total: ", waName:"Name: ",
   waPhone:"WhatsApp: ", waMethod:"Payment method: ", waPaid:"I have sent the transfer, and I will send the screenshot here.",
   waClose:"The file is sent on WhatsApp once the transfer is confirmed.",
@@ -247,7 +249,7 @@ const pageE=(p,e)=>p["pages_"+e]||p["pages_"+LANG]||"";
 const addLabel=p=>p.inStock===false?t("notAvailable"):p.price==null?t("priceSoon"):t("add");
 const edPill=(p,e,tag)=>`<${tag} class="csw"${tag==="button"?` type="button" data-ed="${esc(p.id)}"`:` href="#/p/${esc(p.id)}/${e==="ar"?"en":"ar"}"`} aria-label="${t("edAria")}"><span class="${e==="ar"?"on":""}">عربي</span><i>/</i><span class="${e==="en"?"on":""}">EN</span></${tag}>`;
 function card(p,i,st,eo){const e=eo||((switchOK(p)&&CARDV[p.id])||LANG),h=`#/p/${esc(p.id)}${switchOK(p)?"/"+e:""}`;
- return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb" dir="${LANG==="ar"?"rtl":"ltr"}">${switchOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb"${dirX(labelE(p,e))}>${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d"${dirX(noteE(p,e))}>${esc(noteE(p,e))}</div>${pageE(p,e)?`<div class="pgs">${esc(pageE(p,e))}</div>`:""}${price(p)}${offerLine(p)}${saveLine(p)}${p.pick?`<a class="btn" href="${h}">${t("pickGo")}</a>`:`<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button>`}</div></div>`}
+ return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb" dir="${LANG==="ar"?"rtl":"ltr"}">${switchOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb"${dirX(labelE(p,e))}>${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d"${dirX(noteE(p,e))}>${esc(noteE(p,e))}</div>${pageE(p,e)?`<div class="pgs">${esc(pageE(p,e))}</div>`:""}${offerLine(p)}${saveLine(p)}${price(p)}${p.pick?`<a class="btn" href="${h}">${t("pickGo")}</a>`:`<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button>`}</div></div>`}
 function empty(svg,txt,btn){return `<div class="empty"><div class="ic">${svg}</div><p>${txt}</p>${btn||""}</div>`}
 const IC=d=>`<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#b9b09a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I_CART=IC('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/>'),I_SEARCH=IC('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),I_BOX=IC('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');
@@ -300,6 +302,13 @@ const stickyCheck=()=>{const sb=$("#sbar");const root=document.documentElement;
  const top=$(".top");const hh=top?top.offsetHeight:0;
  const s=stickyBtn.getBoundingClientRect().top<hh+4;
  if(sb.classList.contains("show")!==s){sb.classList.toggle("show",s);sb.setAttribute("aria-hidden",s?"false":"true");root.classList.toggle("sbaron",s)}};
+/* free sample: the approved pages, rendered as images and read inside the page. No PDF, no download. */
+function sampleOverlay(p,ed){
+ const n=p.sample,key=p.sampleKey||p.id,dir=ed==="ar"?"rtl":"ltr";
+ const pages=Array.from({length:n},(_,i)=>`<img loading="lazy" decoding="async" src="images/sample/${esc(key)}-${ed}-${i+1}.webp" alt="" width="760" height="984">`).join("");
+ return `<div class="smp" id="smp" aria-hidden="true"><div class="smpw" role="dialog" aria-modal="true" aria-label="${esc(t("sampleTitle"))}">
+ <div class="smpbar"><b>${esc(t("sampleTitle"))}</b><button type="button" id="smpc" aria-label="${esc(t("close"))}">×</button></div>
+ <div class="smpages" dir="${dir}">${pages}</div></div></div>`}
 function product(id,pe){const p=P(id);if(!p){setMeta({title:t("missing"),desc:t("nfLine")});app.innerHTML=empty(I_BOX,t("missing"),`<a class="btn" href="#/">${t("backStore")}</a>`);return}
  if(pe&&!switchOK(p)){location.replace("#/p/"+encodeURIComponent(id));return}
  const ed=switchOK(p)?((pe==="ar"||pe==="en")?pe:(ED[p.id]||LANG)):LANG;
@@ -309,11 +318,12 @@ function product(id,pe){const p=P(id);if(!p){setMeta({title:t("missing"),desc:t(
  const th=many?`<div class="thumbs">${list.map((x,i)=>`<img class="${i===0?"cur":""}" src="images/${esc(x)}" data-i="${i}" alt="">`).join("")}</div>`:"";
  const lab=addLabel(p);
  app.innerHTML=`<div class="crumb"><a href="#/">${t("home")}</a> › <a href="#/c/${encodeURIComponent(p.category)}">${esc(catName(p.category))}</a></div>
- <div class="pd"><div class="pdw">${img(p,true,ed)}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1 dir="${ed==="ar"?"rtl":"ltr"}" lang="${ed}">${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}<div class="note">${t("digitalNote")}</div><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div>${price(p)}${offerLine(p)}<span id="svl">${saveLine(p)}</span>
+ <div class="pd"><div class="pdw">${img(p,true,ed)}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1 dir="${ed==="ar"?"rtl":"ltr"}" lang="${ed}">${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}<div class="note">${t("digitalNote")}</div><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div>${offerLine(p)}<span id="svl">${saveLine(p)}</span>${price(p)}
  ${p.pick?`<div class="pick" id="pk"><div class="pkh">${esc(t("pickHint")(N(p.pick)))}</div>${(p.pickFrom||[]).map(id=>{const q=P(id);return q?`<label class="pkr"><input type="checkbox" value="${esc(id)}"><span class="pkn"${dirA(pnE(q,LANG))}>${esc(pnE(q,LANG))}</span><span class="pkp">${money(q.price)}</span></label>`:""}).join("")}</div>`:""}
  <div class="row"><div class="qty"><button data-q="-1" aria-label="${t("less")}">−</button><span id="qv">${N(1)}</span><button data-q="1" aria-label="${t("more")}">+</button></div></div>
  <button class="btn y" id="addp" ${ok(p)?"":"disabled"}>${lab}</button>
- </div></div>`;
+ ${p.sample?`<button type="button" class="btn smpb" id="smpb">${t("readSample")}</button><div class="smpn">${t("sampleHint")}</div>`:""}
+ </div></div>`+ (p.sample?sampleOverlay(p,ed):"");
  let q=1;app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const n=Math.max(1,Math.min(20,q+ +b.dataset.q));if(n===q)return;const up=n>q;q=n;const v=$("#qv");v.textContent=N(q);if(!reduce&&v.animate)v.animate([{opacity:.3,transform:`translateY(${up?6:-6}px)`},{opacity:1,transform:"none"}],{duration:180,easing:"cubic-bezier(.22,1,.36,1)"})});
  let picked=()=>[];
  if(p.pick){const boxes=[...app.querySelectorAll("#pk input")];
@@ -324,6 +334,11 @@ function product(id,pe){const p=P(id);if(!p){setMeta({title:t("missing"),desc:t(
    const sv=$("#svl");if(sv)sv.innerHTML=n?saveLine(p,picked()):""};
   boxes.forEach(b=>b.onchange=sync);sync()}
  $("#addp").onclick=ev=>add(ck(p,ed,p.pick?picked():null),q,ev.currentTarget);
+ const sb2=$("#smpb"),smp=$("#smp");
+ if(sb2&&smp){const open=()=>{smp.classList.add("on");smp.setAttribute("aria-hidden","false");document.documentElement.classList.add("lock")};
+  const close=()=>{smp.classList.remove("on");smp.setAttribute("aria-hidden","true");document.documentElement.classList.remove("lock")};
+  sb2.onclick=open;$("#smpc").onclick=close;smp.onclick=e=>{if(e.target===smp)close()};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()}, {once:false})}
  app.querySelectorAll(".thumbs img").forEach(x=>x.onclick=()=>{app.querySelectorAll(".pd .ph img.pi,.thumbs img").forEach(y=>y.classList.remove("cur"));const i=+x.dataset.i;app.querySelectorAll(".pd .ph img.pi")[i].classList.add("cur");x.classList.add("cur")});
  const sb=$("#sbar");sb.innerHTML=`<div class="sb"><div><div class="t"${dirX(pnE(p,ed))}>${esc(pnE(p,ed))}</div>${price(p)}</div><button class="btn y" id="sadd" ${ok(p)?"":"disabled"}>${lab}</button></div>`;
  $("#sadd").onclick=ev=>add(ck(p,ed,p.pick?picked():null),q,ev.currentTarget);

@@ -55,6 +55,7 @@ const T={
   reqWaTitle:"طلب من", reqWaBook:"مش لاقي كتاب", reqWaCustom:"صور وأنشطة",
   reqWaName:"الاسم: ", reqWaPhone:"واتساب: ", reqWaNeedBook:"الكتاب: ", reqWaNeedCustom:"المطلوب: ",
   offerAfter:d=>`بعد ${d}:`,
+  offerLeft:(n,d)=>`فاضل ${n} يوم، وبعد ${d} السعر يبقى`,
   pmInsta:"إنستاباي (حوّلت)", pmWallet:"محفظة إلكترونية (حوّلت)",
   addonTitle:"كمّل طلبك", addonAdd:"أضف", pickGo:"اختار الكتب", pickHint:n=>`اختار ${n} كتب من الخمسة. الاختيار ده هو اللي هيتبعت في الطلب.`, pickNeed:n=>`اختار ${n===2?"كتابين":n+" كتب"}`, saveLine:(n,p,sm,sv,c,raw)=>`${raw===2?"كتابين":n+" "+(raw>=3&&raw<=10?"كتب":"كتاب")} بـ${p} بدل ${sm} — توفير ${sv} ${c}`,
   waTitle:"طلب جديد من", waOrderNo:"رقم الطلب: ", waTotal:"الإجمالي: ", waName:"الاسم: ",
@@ -114,6 +115,7 @@ const T={
   reqWaTitle:"Request from", reqWaBook:"Can't find a book", reqWaCustom:"Pictures and activity pages",
   reqWaName:"Name: ", reqWaPhone:"WhatsApp: ", reqWaNeedBook:"Book: ", reqWaNeedCustom:"Needed: ",
   offerAfter:d=>`After ${d}:`,
+  offerLeft:(n,d)=>`${n} days left, and after ${d} the price is`,
   pmInsta:"InstaPay (transferred)", pmWallet:"E-wallet (transferred)",
   addonTitle:"Add to your order", addonAdd:"Add", pickGo:"Choose the books", pickHint:n=>`Choose ${n} of the five. What you choose here is what goes on the order.`, pickNeed:n=>`Choose ${n} books`, saveLine:(n,p,sm,sv,c)=>`${n} books for ${p} instead of ${sm} — saving ${sv} ${c}`,
   waTitle:"New order from", waOrderNo:"Order number: ", waTotal:"Total: ", waName:"Name: ",
@@ -221,7 +223,14 @@ const imgs=(p,all,e)=>{const ed=e||LANG,L=imgsE(p,ed);if(!L.length)return `<span
 const dims=p=>p.ratio?String(p.ratio).split("/"):[900,1163];
 const img=(p,all,e)=>`<div class="ph${p.ratio?" fit":""}${all?" pdph":""}">${imgs(p,all,e)}</div>`;
 const price=p=>p.price==null?`<div class="pr na">${t("priceSoon")}</div>`:`<div class="pr">${p.oldPrice&&p.oldPrice>p.price?`<s>${money(p.oldPrice)}</s>`:""}${money(p.price)}</div>`;
-const offerLine=p=>{const after=p.afterPrice;if(!after||after<=p.price)return "";const d=LANG==="ar"?S.offer_ar:S.offer_en;return `<div class="ofr"><span class="ofd">${esc(t("offerAfter")(d))}</span><b class="ofp">${money(after)}</b></div>`};
+/* days left until the offer ends, computed from S.offer_iso at render time so the line is right
+   tomorrow and the day after, without a build step and without anyone retyping a number. */
+const offerDays=()=>{const iso=S.offer_iso;if(!iso)return null;const q=iso.split("-").map(Number);if(q.length!==3||!q[0])return null;
+ const end=Date.UTC(q[0],q[1]-1,q[2]);const now=new Date();const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ const n=Math.round((end-today)/86400000);return n>0?n:null};
+const offerLine=p=>{const after=p.afterPrice;if(!after||after<=p.price)return "";const d=LANG==="ar"?S.offer_ar:S.offer_en;const n=offerDays();
+ const lead=n?t("offerLeft")(N(n),d):t("offerAfter")(d);
+ return `<div class="ofr"><span class="ofd">${esc(lead)}</span><b class="ofp">${money(after)}</b></div>`};
 /* saving line: only on a product that lists its parts (bundleOf). The numbers come from the real
    prices of those parts, so the line can never drift from what the store actually charges. */
 const priceOf=id=>{const q=P(id);return q&&q.price!=null?q.price:0};
@@ -234,10 +243,11 @@ function add(key,q,btn){const {p}=parseKey(key);if(!p||!ok(p))return;cart[key]=(
  if(btn){if(!btn.dataset.l)btn.dataset.l=btn.textContent;btn.classList.add("ok");btn.textContent=t("addedDone");clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove("ok");btn.textContent=btn.dataset.l},1000)}
  drawerRefresh();if(addonPick())openDrawer()}
 let stagger=true;
+const pageE=(p,e)=>p["pages_"+e]||p["pages_"+LANG]||"";
 const addLabel=p=>p.inStock===false?t("notAvailable"):p.price==null?t("priceSoon"):t("add");
 const edPill=(p,e,tag)=>`<${tag} class="csw"${tag==="button"?` type="button" data-ed="${esc(p.id)}"`:` href="#/p/${esc(p.id)}/${e==="ar"?"en":"ar"}"`} aria-label="${t("edAria")}"><span class="${e==="ar"?"on":""}">عربي</span><i>/</i><span class="${e==="en"?"on":""}">EN</span></${tag}>`;
 function card(p,i,st,eo){const e=eo||((switchOK(p)&&CARDV[p.id])||LANG),h=`#/p/${esc(p.id)}${switchOK(p)?"/"+e:""}`;
- return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb" dir="${LANG==="ar"?"rtl":"ltr"}">${switchOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb"${dirX(labelE(p,e))}>${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d"${dirX(noteE(p,e))}>${esc(noteE(p,e))}</div>${offerLine(p)}${saveLine(p)}${price(p)}${p.pick?`<a class="btn" href="${h}">${t("pickGo")}</a>`:`<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button>`}</div></div>`}
+ return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb" dir="${LANG==="ar"?"rtl":"ltr"}">${switchOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb"${dirX(labelE(p,e))}>${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d"${dirX(noteE(p,e))}>${esc(noteE(p,e))}</div>${pageE(p,e)?`<div class="pgs">${esc(pageE(p,e))}</div>`:""}${offerLine(p)}${saveLine(p)}${price(p)}${p.pick?`<a class="btn" href="${h}">${t("pickGo")}</a>`:`<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button>`}</div></div>`}
 function empty(svg,txt,btn){return `<div class="empty"><div class="ic">${svg}</div><p>${txt}</p>${btn||""}</div>`}
 const IC=d=>`<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#b9b09a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I_CART=IC('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/>'),I_SEARCH=IC('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),I_BOX=IC('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');

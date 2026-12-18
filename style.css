@@ -460,3 +460,7 @@ input.f,select.f,textarea.f{border-color:#8A8375}
 .adni .t{display:block;font-size:13px;line-height:1.35}
 .adni .pr{font-size:13px}
 .adnb{width:auto;flex:none;padding:8px 14px;font-size:13px}
+
+/* ===== v4.6: page-count fact on the card, and the toast no longer sits on the checkout button ===== */
+.card .pgs{font-size:12px;line-height:1.5;color:var(--m);margin:2px 0 6px;letter-spacing:.01em}
+#drawer.open ~ #toasts{bottom:150px}

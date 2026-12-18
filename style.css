@@ -504,6 +504,7 @@ html.lock{overflow:hidden}
    a price never wraps, the offer sentence and its future price flow as one paragraph instead of
    dropping a single word onto its own line, and the small lines step down a notch on a phone. */
 .pr{white-space:nowrap}
+body{text-wrap:pretty}
 p,h1,h2,h3,h4,li,.t,.d,.pgs,.svl,.ofr,.ofd,.box p,.reqs p{text-wrap:pretty}
 @media(max-width:759px){.ofr{text-wrap:balance}}
 .ofr{display:block;margin:0 0 7px;line-height:1.5}

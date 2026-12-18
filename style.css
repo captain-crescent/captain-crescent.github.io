@@ -498,3 +498,25 @@ html.lock{overflow:hidden}
 .card>.cb{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
 .card .pr{margin-top:auto;margin-bottom:10px}
 .card .btn{margin-top:0;flex:none}
+
+/* ===== v5.0: no line on a phone ends with a lone currency or a lone word =====
+   The currency is glued to its amount (non-breaking space in money() and in the saving line),
+   a price never wraps, the offer sentence and its future price flow as one paragraph instead of
+   dropping a single word onto its own line, and the small lines step down a notch on a phone. */
+.pr{white-space:nowrap}
+.card .t,.card .d,.card .pgs,.card .svl,.card .ofr,.pd .svl,.pd .ofr{text-wrap:pretty}
+.ofr{display:block;margin:0 0 7px;line-height:1.5}
+.ofr .ofd{display:inline;font-size:11px;line-height:1.45}
+.ofr .ofp{display:inline-block;font-size:13px;line-height:1.45;padding:0 8px;white-space:nowrap}
+.pd .ofr{margin:10px 0 0}
+.pd .ofr .ofd{font-size:13px}
+.pd .ofr .ofp{font-size:14px;padding:1px 10px}
+@media(max-width:759px){
+ .card .svl{font-size:11.5px;line-height:1.5;padding:4px 7px}
+ .card .ofr .ofd{font-size:10.5px}
+ .card .ofr .ofp{font-size:12px;padding:0 7px}
+ .card .pgs{font-size:11.5px}
+ .pd .svl{font-size:13px;line-height:1.55}
+ .pd .ofr .ofd{font-size:12px}
+ .pd .ofr .ofp{font-size:13px}
+}

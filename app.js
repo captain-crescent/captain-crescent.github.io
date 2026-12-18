@@ -278,9 +278,9 @@ const reqProblem=({n,p,m})=>{const e={};
  return e};
 const reqErr=(sec,bad)=>{let any=false;sec.querySelectorAll(".err[data-re]").forEach(d=>{const msg=bad[d.dataset.re]||"";d.textContent=msg;d.classList.toggle("show",!!msg);if(msg)any=true});return any};
 function home(cat,q){
- let L=S.products,ov={};
+ let L=S.products;
  if(cat)L=L.filter(p=>p.category===cat);
- if(q){const k=q.trim().toLowerCase();L=L.filter(p=>{const a=hay(p,"ar").includes(k),b=hay(p,"en").includes(k);if(a&&!b&&edOK(p))ov[p.id]="ar";else if(b&&!a&&edOK(p))ov[p.id]="en";return a||b})}
+ if(q){const k=q.trim().toLowerCase();L=L.filter(p=>hay(p,"ar").includes(k)||hay(p,"en").includes(k))}
  const h=q?t("searchFor")(esc(q)):cat?esc(catName(cat)):t("allProducts");
  const st=stagger&&!reduce&&L.length>0;if(L.length)stagger=false;
  const hero=(!q&&!cat&&S.hero)?`<div class="hero"><h1>${esc(LANG==="ar"?S.hero.title_ar:S.hero.title_en)}</h1><p>${esc(LANG==="ar"?S.hero.sub_ar:S.hero.sub_en)}</p></div>`:"";
@@ -288,7 +288,7 @@ function home(cat,q){
   desc:q?t("searchFor")(q):(LANG==="ar"?S.hero.sub_ar:S.hero.sub_en),
   img:(q||cat)?DEFAULT_IMG:(S.products[0]&&S.products[0].images?S.products[0].images[0]:DEFAULT_IMG),
   href:q?"#/s/"+encodeURIComponent(q):cat?"#/c/"+encodeURIComponent(cat):""});
- app.innerHTML=hero+`<h1 class="sec">${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h1>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st,ov[p.id])).join("")}</div>`:empty(I_SEARCH,t("noMatch"),`<a class="btn" href="#/">${t("browseAll")}</a>`))+((!q&&!cat)?`<div class="reqs">${reqCard("book")}${reqCard("custom")}</div>`:"");}
+ app.innerHTML=hero+`<h1 class="sec">${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h1>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st)).join("")}</div>`:empty(I_SEARCH,t("noMatch"),`<a class="btn" href="#/">${t("browseAll")}</a>`))+((!q&&!cat)?`<div class="reqs">${reqCard("book")}${reqCard("custom")}</div>`:"");}
 /* add-on: one suggestion, offered once. It appears only while the cart holds a single line, so it
    cannot turn into a chain of upsells, and it is always the book's own price, never a special one. */
 const addonPick=()=>{if(!X.addon)return null;const L=lines();if(L.length!==1||L[0].q>1)return null;

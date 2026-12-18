@@ -488,3 +488,13 @@ html.lock{overflow:hidden}
 .smpbar button{border:0;background:var(--s);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;color:var(--t);cursor:pointer}
 .smpages{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .smpages img{display:block;width:100%;height:auto;background:#fff}
+
+/* ===== v4.9: every grid row is one height, and the price block + button sit on the card's bottom edge =====
+   Whatever sits above the price (edition pill, label, page count, offer line, saving line) can be one
+   line on one card and three on the next; the price and the button still land on the same horizontal
+   line across the row, at 390 and at 1440, in Arabic and in English. */
+.grid{align-items:stretch}
+.grid>.card{height:100%;align-self:stretch}
+.card>.cb{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.card .pr{margin-top:auto;margin-bottom:10px}
+.card .btn{margin-top:0;flex:none}

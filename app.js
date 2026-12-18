@@ -58,7 +58,7 @@ const T={
   offerLeft:(n,d)=>`فاضل ${n} يوم، وبعد ${d} السعر يبقى`,
   pmInsta:"إنستاباي (حوّلت)", pmWallet:"محفظة إلكترونية (حوّلت)",
   readSample:"اقرأ ٨ صفحات مجانًا", sampleTitle:"٨ صفحات من الكتاب الأول", sampleHint:"نفس الصفحات اللي في الملف، تقراها هنا من غير تحميل",
-  addonTitle:"كمّل طلبك", addonAdd:"أضف", pickGo:"اختار الكتب", pickHint:n=>`اختار ${n} كتب من الخمسة. الاختيار ده هو اللي هيتبعت في الطلب.`, pickNeed:n=>`اختار ${n===2?"كتابين":N(n)+" كتب"}`, saveLine:(n,p,sm,sv,c,raw)=>`${raw===2?"كتابين":n+" "+(raw>=3&&raw<=10?"كتب":"كتاب")} بدل ${sm} — توفير ${sv} ${c}`,
+  addonTitle:"كمّل طلبك", addonAdd:"أضف", pickGo:"اختار الكتب", pickHint:n=>`اختار ${n} كتب من الخمسة. الاختيار ده هو اللي هيتبعت في الطلب.`, pickNeed:n=>`اختار ${n===2?"كتابين":N(n)+" كتب"}`, saveLine:(n,p,sm,sv,c,raw)=>`${raw===2?"كتابين":n+" "+(raw>=3&&raw<=10?"كتب":"كتاب")} بدل ${sm} — توفير ${sv}\u00A0${c}`,
   waTitle:"طلب جديد من", waOrderNo:"رقم الطلب: ", waTotal:"الإجمالي: ", waName:"الاسم: ",
   waPhone:"واتساب: ", waMethod:"طريقة الدفع: ", waPaid:"حوّلت المبلغ، وصورة التحويل هبعتها هنا.",
   waClose:"الملف يبعت على واتساب بعد تأكيد التحويل.",
@@ -119,7 +119,7 @@ const T={
   offerLeft:(n,d)=>`${n} days left, and after ${d} the price is`,
   pmInsta:"InstaPay (transferred)", pmWallet:"E-wallet (transferred)",
   readSample:"Read 8 pages free", sampleTitle:"8 pages from Book One", sampleHint:"The same pages as the file, read here, nothing to download",
-  addonTitle:"Add to your order", addonAdd:"Add", pickGo:"Choose the books", pickHint:n=>`Choose ${n} of the five. What you choose here is what goes on the order.`, pickNeed:n=>`Choose ${n} books`, saveLine:(n,p,sm,sv,c)=>`${n} books instead of ${sm} — saving ${sv} ${c}`,
+  addonTitle:"Add to your order", addonAdd:"Add", pickGo:"Choose the books", pickHint:n=>`Choose ${n} of the five. What you choose here is what goes on the order.`, pickNeed:n=>`Choose ${n} books`, saveLine:(n,p,sm,sv,c)=>`${n} books instead of ${sm} — saving ${sv}\u00A0${c}`,
   waTitle:"New order from", waOrderNo:"Order number: ", waTotal:"Total: ", waName:"Name: ",
   waPhone:"WhatsApp: ", waMethod:"Payment method: ", waPaid:"I have sent the transfer, and I will send the screenshot here.",
   waClose:"The file is sent on WhatsApp once the transfer is confirmed.",
@@ -134,7 +134,7 @@ const T={
  }};
 const t=k=>{const v=T[LANG][k];return v!==undefined?v:(T.ar[k]!==undefined?T.ar[k]:k)};
 const N=n=>Number(n).toLocaleString(LANG==="ar"?"ar-EG":"en-US");
-const money=n=>LANG==="ar"?("\u200F"+N(n)+"\u00A0"+S.currency_ar+".\u200F"):(N(n)+" "+S.currency_en);
+const money=n=>LANG==="ar"?("\u200F"+N(n)+"\u00A0"+S.currency_ar+".\u200F"):(N(n)+"\u00A0"+S.currency_en);
 const PROV={ar:{"فودافون كاش":"فودافون كاش","أورنج كاش":"أورنج كاش","اتصالات كاش":"اتصالات كاش","وي باي":"وي باي"},en:{"فودافون كاش":"Vodafone Cash","أورنج كاش":"Orange Cash","اتصالات كاش":"Etisalat Cash","وي باي":"WE Pay"}};
 const pn=p=>p["name_"+LANG]||p.name_ar||p.name_en;
 const pnote=p=>p["note_"+LANG]||p.note_ar||"";

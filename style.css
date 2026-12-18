@@ -464,3 +464,12 @@ input.f,select.f,textarea.f{border-color:#8A8375}
 /* ===== v4.6: page-count fact on the card, and the toast no longer sits on the checkout button ===== */
 .card .pgs{font-size:12px;line-height:1.5;color:var(--m);margin:2px 0 6px;letter-spacing:.01em}
 #drawer.open ~ #toasts{bottom:150px}
+
+/* v4.7: the picker rows on the bundle pages need air between the book name and its price */
+.pick{margin:14px 0 4px}
+.pkh{font-size:13px;color:var(--m);margin-bottom:8px}
+.pkr{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--l);border-radius:10px;margin-bottom:8px;cursor:pointer;background:#fff}
+.pkr input{flex:none;width:18px;height:18px;accent-color:var(--g);margin:0}
+.pkn{flex:1;min-width:0;font-size:14px;line-height:1.4}
+.pkp{flex:none;font-size:14px;color:var(--m);white-space:nowrap;padding-inline-start:8px}
+.pkr:has(input:checked){border-color:var(--g);background:#F7FBF8}

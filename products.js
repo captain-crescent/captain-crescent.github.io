@@ -82,7 +82,7 @@ window.STORE = {
       desc_ar: "الباقة دي ثلاثة كتب تختارهم بنفسك من كتب كابتن هلال الخمسة: الأربع قصص وكتاب الأنشطة.\nبتختارهم من القايمة وقت الإضافة، والاختيار بيتسجل في الطلب وبيظهر في رسالة الواتساب مع رقم الطلب.\nلو عايز السلسلة كلها، الطقم الكامل أوفر من التلاتة.",
       desc_en: "Three books you pick yourself from the five Captain Crescent books: the four stories and the activity book.\nYou choose them from the list when you add the bundle, and the choice is saved on the order and shown in the WhatsApp message with the order number.\nIf you want the whole series, the complete set is better value than three.",
       price: 379, oldPrice: null, afterPrice: null,
-      images: ["cc-any3v3.jpg"], images_ar: ["cc-any3v3-ar.jpg"], ratio: "800/1034", digital: true, inStock: true },
+      images: ["cc-any3v4.jpg"], images_ar: ["cc-any3v4-ar.jpg"], ratio: "800/1034", digital: true, inStock: true },
     { id: "captain-crescent-1", category: "قصص كوميكس",
       label_ar: "الكتاب الأول", label_en: "Book one",
       name_ar: "كابتن هلال والقمر المفقود",

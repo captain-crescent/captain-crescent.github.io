@@ -134,6 +134,16 @@ window.STORE = {
       desc_ar: "قلم رصاص وشوية ألوان، والشارع كله بتاع كابتن هلال تتشتغل عليه.\n٣٢ صفحة ألغاز من نفس عالم الكوميكس: متاهات في السوق وعلى السطوح وفي الشوارع المنوّرة بالفوانيس؛ وبحث عن كلمات فيها كلمات رمضان وكلمات الطيبة؛ وصفحات تلوين؛ ونقط توصلها ببعض. مش لازم تبدأ من صفحة واحد، كل صفحة مغامرة صغيرة لوحدها، والإجابات في الآخر، فالطفل يراجع شغله بنفسه قبل أي حد يشوفه.\n• متاهات، وبحث عن كلمات، وصفحات تلوين، ونقط توصلها\n• نفس الشخصيات ونفس الشارع، فيشتغل عليها لوحده أو جنب القصص\n• الإجابات في آخر الكتاب\n• تنفع في الطريق، أو في قاعة الانتظار، أو في آخر ساعة قبل المغرب\n٣٢ صفحة.",
       desc_en: "A pencil, some colours, and the whole Captain Crescent street to work through.\nThirty-two pages of puzzles built on the same world as the comics: mazes through the market, the rooftops and the lantern-lit streets; word searches with Ramadan words and kindness words; colouring pages; and dot-to-dot. You do not have to start at page one, every page is a small adventure of its own, and the answers are at the back, so a child can check their own work before anyone else sees it.\n• Mazes, word searches, colouring pages and dot-to-dot\n• The same characters and the same street as the comics, so it works alone or alongside the stories\n• Answers at the back\n• A good one for a car, a waiting room, or the last hour before iftar\n32 pages.",
       price: 149, age_ar: "من ٦ لـ ١٠ سنوات", age_en: "Ages 6 to 10", oldPrice: null, images: ["captain-crescent-activity.jpg"], images_ar: ["ar-activity.jpg"], inStock: true, digital: true },
+    { id: "robot-friend", category: "قصص كوميكس",
+      label_ar: "الذكاء الاصطناعي للأطفال", label_en: "AI for kids",
+      name_ar: "صديقي الروبوت يتعلّم",
+      name_en: "My Robot Friend Learns",
+      note_ar: "ثماني مغامرات مع بيكو، من ٦ لـ ٨ سنوات",
+      note_en: "Eight adventures with Pico, for ages 6 to 8",
+      pages_ar: "٣٢ صفحة بالألوان", pages_en: "32 full-colour pages",
+      desc_ar: "تعرّف على نور، بنت فضولية عمرها ثماني سنوات، وعلى بيكو، الروبوت الصغير الذي يتعلّم.\nفي ثماني مغامرات قصيرة يكتشف الأطفال ما هو الذكاء الاصطناعي، وكيف يتعلّم من الأمثلة، وكيف يرى ويسمع، ولماذا قد يخطئ.\n• ٨ مغامرات و٨ أنشطة: كل فصل ينتهي بنشاط ممتع وتلميح من بيكو\n• شهادة «مستكشف الذكاء الاصطناعي» في آخر الكتاب، وقائمة كلمات، وأسئلة للكلام مع بعض\n• مناسب للقراءة بصوت عالٍ في البيت والفصل، من ٦ إلى ٨ سنوات\n٣٢ صفحة بالألوان. الملف PDF بيوصلك على واتساب بعد تأكيد التحويل، والسعر للنسخة الواحدة: عربي أو إنجليزي.",
+      desc_en: "Meet Nour, a curious eight-year-old, and Pico, the little robot who is just learning.\nIn eight short adventures, children discover what AI is, how it learns from examples, how it sees and hears, and why it can make mistakes.\n• Eight adventures and eight activities: every chapter ends with a fun activity and a safety tip from Pico\n• An AI Explorer certificate at the end, plus a word list and questions for talking together\n• Perfect for reading aloud, at home and in class, for ages 6 to 8\n32 full-colour pages. The PDF arrives on WhatsApp once the transfer is confirmed, and the price is for one edition: Arabic or English.",
+      price: 149, age_ar: "من ٦ لـ ٨ سنوات", age_en: "Ages 6 to 8", oldPrice: null, images: ["robot-friend-en.jpg"], images_ar: ["robot-friend-ar.jpg"], ratio: "800/1034", inStock: true, digital: true },
     { id: "ekhtar-masirak", category: "كتب أخرى",
       label_ar: "رواية تفاعلية", label_en: "Interactive novel",
       name_ar: "اختار مصيرك المالي",
@@ -156,3 +166,4 @@ window.STORE = {
       images: ["cheque-en.jpg"], images_ar: ["aql-ar.jpg"] }
   ]
 };
+

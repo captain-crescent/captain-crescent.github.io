@@ -522,3 +522,13 @@ p,h1,h2,h3,h4,li,.t,.d,.pgs,.svl,.ofr,.ofd,.box p,.reqs p{text-wrap:pretty}
  .pd .ofr .ofd{font-size:12px}
  .pd .ofr .ofp{font-size:13px}
 }
+
+/* ===== v5.3: every cover is padded, never cropped =====
+   One box for every card cover (800/1034). A cover of any other shape is drawn whole
+   inside that box, and the space around it is the card's own surface, so a row still
+   reads at one size and no part of any cover is ever cut. The small cover thumbs
+   follow the same rule instead of cropping the artwork. */
+.card .ph{background:var(--bg)}
+.card .ph:not(:has(img)){background:linear-gradient(160deg,#e9e3d3,#d9d0b8)}
+.card .ph img,.adnr .ph img,.ci .ph img{object-fit:contain}
+.adnr .ph{background:transparent}

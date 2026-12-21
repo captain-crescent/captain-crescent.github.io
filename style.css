@@ -532,3 +532,15 @@ p,h1,h2,h3,h4,li,.t,.d,.pgs,.svl,.ofr,.ofd,.box p,.reqs p{text-wrap:pretty}
 .card .ph:not(:has(img)){background:linear-gradient(160deg,#e9e3d3,#d9d0b8)}
 .card .ph img,.adnr .ph img,.ci .ph img{object-fit:contain}
 .adnr .ph{background:transparent}
+
+/* ===== v5.4: the free 8-page sample opens from the card itself =====
+   A reader should be able to look inside the book before the buy button. The pill sits on
+   the cover's own corner: no line is added between the price and the add button, no card
+   grows, and nothing covers the price. It opens the same reader as the product page. */
+.cvr{position:relative}
+.smpl{position:absolute;bottom:8px;inset-inline-start:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;border:0;background:#fffffff2;color:var(--t);font-family:inherit;font-size:11px;font-weight:700;line-height:1;padding:7px 9px;border-radius:999px;box-shadow:0 2px 8px #0000002e;cursor:pointer;transition:background-color .18s,box-shadow .18s}
+.smpl:hover{background:#fff;box-shadow:0 3px 12px #0000003d}
+.smpl:active{transform:scale(.97)}
+.smpl svg{width:11px;height:11px;flex:none}
+.smpl:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+@media(max-width:759px){.smpl{font-size:10.5px;padding:6px 8px;bottom:7px;inset-inline-start:7px}.smpl svg{width:10px;height:10px}}

@@ -57,7 +57,7 @@ const T={
   offerAfter:d=>`بعد ${d}:`,
   offerLeft:(n,d)=>`فاضل ${n} يوم، وبعد ${d} السعر يبقى`,
   pmInsta:"إنستاباي (حوّلت)", pmWallet:"محفظة إلكترونية (حوّلت)",
-  readSample:"اقرأ ٨ صفحات مجانًا", sampleTitle:"٨ صفحات من الكتاب الأول", sampleHint:"نفس الصفحات اللي في الملف، تقراها هنا من غير تحميل",
+  readSample:"اقرأ ٨ صفحات مجانًا", readSampleShort:"اقرأ ٨ صفحات", sampleTitle:"٨ صفحات من الكتاب الأول", sampleHint:"نفس الصفحات اللي في الملف، تقراها هنا من غير تحميل",
   addonTitle:"كمّل طلبك", addonAdd:"أضف", pickGo:"اختار الكتب", pickHint:n=>`اختار ${n} كتب من الخمسة. الاختيار ده هو اللي هيتبعت في الطلب.`, pickNeed:n=>`اختار ${n===2?"كتابين":N(n)+" كتب"}`, saveLine:(n,p,sm,sv,c,raw)=>`${raw===2?"كتابين":n+" "+(raw>=3&&raw<=10?"كتب":"كتاب")} بدل ${sm} — توفير ${sv}\u00A0${c}`,
   waTitle:"طلب جديد من", waOrderNo:"رقم الطلب: ", waTotal:"الإجمالي: ", waName:"الاسم: ",
   waPhone:"واتساب: ", waMethod:"طريقة الدفع: ", waPaid:"حوّلت المبلغ، وصورة التحويل هبعتها هنا.",
@@ -118,7 +118,7 @@ const T={
   offerAfter:d=>`After ${d}:`,
   offerLeft:(n,d)=>`${n} days left, and after ${d} the price is`,
   pmInsta:"InstaPay (transferred)", pmWallet:"E-wallet (transferred)",
-  readSample:"Read 8 pages free", sampleTitle:"8 pages from Book One", sampleHint:"The same pages as the file, read here, nothing to download",
+  readSample:"Read 8 pages free", readSampleShort:"Read 8 pages", sampleTitle:"8 pages from Book One", sampleHint:"The same pages as the file, read here, nothing to download",
   addonTitle:"Add to your order", addonAdd:"Add", pickGo:"Choose the books", pickHint:n=>`Choose ${n} of the five. What you choose here is what goes on the order.`, pickNeed:n=>`Choose ${n} books`, saveLine:(n,p,sm,sv,c)=>`${n} books instead of ${sm} — saving ${sv}\u00A0${c}`,
   waTitle:"New order from", waOrderNo:"Order number: ", waTotal:"Total: ", waName:"Name: ",
   waPhone:"WhatsApp: ", waMethod:"Payment method: ", waPaid:"I have sent the transfer, and I will send the screenshot here.",
@@ -248,8 +248,10 @@ let stagger=true;
 const pageE=(p,e)=>p["pages_"+e]||p["pages_"+LANG]||"";
 const addLabel=p=>p.inStock===false?t("notAvailable"):p.price==null?t("priceSoon"):t("add");
 const edPill=(p,e,tag)=>`<${tag} class="csw"${tag==="button"?` type="button" data-ed="${esc(p.id)}"`:` href="#/p/${esc(p.id)}/${e==="ar"?"en":"ar"}"`} aria-label="${t("edAria")}"><span class="${e==="ar"?"on":""}">عربي</span><i>/</i><span class="${e==="en"?"on":""}">EN</span></${tag}>`;
+const SMPIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>';
 function card(p,i,st,eo){const e=eo||((switchOK(p)&&CARDV[p.id])||LANG),h=`#/p/${esc(p.id)}${switchOK(p)?"/"+e:""}`;
- return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><a href="${h}">${img(p,false,e)}</a><div class="cb" dir="${LANG==="ar"?"rtl":"ltr"}">${switchOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb"${dirX(labelE(p,e))}>${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d"${dirX(noteE(p,e))}>${esc(noteE(p,e))}</div>${pageE(p,e)?`<div class="pgs">${esc(pageE(p,e))}</div>`:""}${offerLine(p)}${saveLine(p)}${price(p)}${p.pick?`<a class="btn" href="${h}">${t("pickGo")}</a>`:`<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button>`}</div></div>`}
+ const smp=p.sample?`<button type="button" class="smpl" data-smp="${esc(p.id)}" data-smped="${e}" aria-label="${esc(t("readSample"))}">${SMPIC}${esc(t("readSampleShort"))}</button>`:"";
+ return `<div class="card${st?" st":""}" id="c-${esc(p.id)}" style="--i:${Math.min(i,12)}"><div class="cvr"><a href="${h}">${img(p,false,e)}</a>${smp}</div><div class="cb" dir="${LANG==="ar"?"rtl":"ltr"}">${switchOK(p)?edPill(p,e,"button"):""}${labelE(p,e)?`<span class="lb"${dirX(labelE(p,e))}>${esc(labelE(p,e))}</span>`:""}<a class="t" href="${h}"${dirA(pnE(p,e))}>${esc(pnE(p,e))}</a><div class="d"${dirX(noteE(p,e))}>${esc(noteE(p,e))}</div>${pageE(p,e)?`<div class="pgs">${esc(pageE(p,e))}</div>`:""}${offerLine(p)}${saveLine(p)}${price(p)}${p.pick?`<a class="btn" href="${h}">${t("pickGo")}</a>`:`<button class="btn" data-add="${esc(ck(p,e))}" ${ok(p)?"":"disabled"}>${addLabel(p)}</button>`}</div></div>`}
 function empty(svg,txt,btn){return `<div class="empty"><div class="ic">${svg}</div><p>${txt}</p>${btn||""}</div>`}
 const IC=d=>`<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#b9b09a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I_CART=IC('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/>'),I_SEARCH=IC('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),I_BOX=IC('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');
@@ -309,6 +311,13 @@ function sampleOverlay(p,ed){
  return `<div class="smp" id="smp" aria-hidden="true"><div class="smpw" role="dialog" aria-modal="true" aria-label="${esc(t("sampleTitle"))}">
  <div class="smpbar"><b>${esc(t("sampleTitle"))}</b><button type="button" id="smpc" aria-label="${esc(t("close"))}">×</button></div>
  <div class="smpages" dir="${dir}">${pages}</div></div></div>`}
+function sampleOpen(smp){smp.classList.add("on");smp.setAttribute("aria-hidden","false");document.documentElement.classList.add("lock")}
+function sampleClose(smp){smp.classList.remove("on");smp.setAttribute("aria-hidden","true");document.documentElement.classList.remove("lock")}
+/* the same reader serves the product page and the card: one overlay, one set of pages */
+function wireSample(root){const smp=root.querySelector("#smp");if(!smp)return;
+ const btn=root.querySelector("#smpb");if(btn)btn.onclick=()=>sampleOpen(smp);
+ const c=smp.querySelector("#smpc");if(c)c.onclick=()=>sampleClose(smp);
+ smp.onclick=e=>{if(e.target===smp)sampleClose(smp)}}
 function product(id,pe){const p=P(id);if(!p){setMeta({title:t("missing"),desc:t("nfLine")});app.innerHTML=empty(I_BOX,t("missing"),`<a class="btn" href="#/">${t("backStore")}</a>`);return}
  if(pe&&!switchOK(p)){location.replace("#/p/"+encodeURIComponent(id));return}
  const ed=switchOK(p)?((pe==="ar"||pe==="en")?pe:(ED[p.id]||LANG)):LANG;
@@ -334,11 +343,7 @@ function product(id,pe){const p=P(id);if(!p){setMeta({title:t("missing"),desc:t(
    const sv=$("#svl");if(sv)sv.innerHTML=n?saveLine(p,picked()):""};
   boxes.forEach(b=>b.onchange=sync);sync()}
  $("#addp").onclick=ev=>add(ck(p,ed,p.pick?picked():null),q,ev.currentTarget);
- const sb2=$("#smpb"),smp=$("#smp");
- if(sb2&&smp){const open=()=>{smp.classList.add("on");smp.setAttribute("aria-hidden","false");document.documentElement.classList.add("lock")};
-  const close=()=>{smp.classList.remove("on");smp.setAttribute("aria-hidden","true");document.documentElement.classList.remove("lock")};
-  sb2.onclick=open;$("#smpc").onclick=close;smp.onclick=e=>{if(e.target===smp)close()};
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()}, {once:false})}
+ wireSample(app);
  app.querySelectorAll(".thumbs img").forEach(x=>x.onclick=()=>{app.querySelectorAll(".pd .ph img.pi,.thumbs img").forEach(y=>y.classList.remove("cur"));const i=+x.dataset.i;app.querySelectorAll(".pd .ph img.pi")[i].classList.add("cur");x.classList.add("cur")});
  const sb=$("#sbar");sb.innerHTML=`<div class="sb"><div><div class="t"${dirX(pnE(p,ed))}>${esc(pnE(p,ed))}</div>${price(p)}</div><button class="btn y" id="sadd" ${ok(p)?"":"disabled"}>${lab}</button></div>`;
  $("#sadd").onclick=ev=>add(ck(p,ed,p.pick?picked():null),q,ev.currentTarget);
@@ -362,11 +367,17 @@ function closeDrawer(){ov.classList.remove("on");dr.classList.remove("open");dr.
 window.__drawer={open:openDrawer,close:closeDrawer};
 $("#cartbtn").onclick=openDrawer;ov.onclick=closeDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const s=document.getElementById("smp");if(s&&s.classList.contains("on"))sampleClose(s)});
 dr.addEventListener("click",e=>{const x=e.target;if(x.closest("#dx")||x.closest("#dgo")){closeDrawer();if(x.closest("#dgo"))location.hash="#/";return}if(x.closest('a[href^="#/"]'))closeDrawer()});
 document.addEventListener("click",e=>{
  const c=e.target.closest("[data-c]");if(c){const id=c.dataset.c;cart[id]=Math.max(1,Math.min(20,cart[id]+ +c.dataset.d));save();drawerRefresh();if(location.hash==="#/cart")cartPage();return}
  const r=e.target.closest("[data-r]");if(r){delete cart[r.dataset.r];save();drawerRefresh();if(location.hash==="#/cart")cartPage();return}
  const b=e.target.closest("[data-add]");if(b)add(b.dataset.add,1,b);
+ const sb=e.target.closest("[data-smp]");if(sb){e.preventDefault();e.stopPropagation();const p=P(sb.dataset.smp);if(!p||!p.sample)return;
+  const k=p.id+"@"+(sb.dataset.smped||LANG);let smp=document.getElementById("smp");
+  if(smp&&smp.dataset.k!==k){smp.remove();smp=null}
+  if(!smp){document.body.insertAdjacentHTML("beforeend",sampleOverlay(p,sb.dataset.smped||LANG));smp=document.getElementById("smp");smp.dataset.k=k;wireSample(document.body)}
+  sampleOpen(smp);return}
  const sw=e.target.closest("[data-ed]");if(sw){e.preventDefault();const pid=sw.dataset.ed,p=P(pid);if(p&&edOK(p)){const nx=(CARDV[pid]||LANG)==="ar"?"en":"ar";CARDV[pid]=nx;ED[pid]=nx;saveED();const node=document.getElementById("c-"+pid);if(node)node.outerHTML=card(p,+(node.style.getPropertyValue("--i")||0),false)}return}
  const lg=e.target.closest("[data-l]");if(lg){e.preventDefault();setLang(lg.dataset.l);return}
  const lgb=e.target.closest("#lang");if(lgb){e.preventDefault();setLang(LANG==="ar"?"en":"ar")}});
@@ -448,6 +459,7 @@ function notFound(){setMeta({title:t("nfTitle"),desc:t("nfLine")});
 function termsPage(){setMeta({title:t("termsTitle"),desc:t("termsLead"),href:"#/terms"});
  app.innerHTML=`<h1 class="sec">${t("termsTitle")}</h1><div class="box terms">${t("termsBody")()}<a class="btn" href="#/" style="margin-top:14px">${esc(t("backStore"))}</a></div>`}
 function route(){const h=location.hash.slice(2),[a,b,c]=h.split("/");window.scrollTo(0,0);closeDrawer();CARDV={};
+ document.querySelectorAll("body > #smp").forEach(x=>x.remove());document.documentElement.classList.remove("lock");
  stickyBtn=null;stickyCheck();
  document.querySelectorAll(".cats a").forEach(x=>x.classList.toggle("on",x.dataset.k===(a==="c"?decodeURIComponent(b):"")));
  if(a==="p")product(b,c);else if(a==="cart")cartPage();else if(a==="checkout")checkout();else if(a==="pay")payPage();else if(a==="s")home(null,decodeURIComponent(b||""));else if(a==="c")home(decodeURIComponent(b));else if(a==="terms")termsPage();else if(h==="")home();else notFound()}

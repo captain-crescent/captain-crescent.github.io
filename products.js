@@ -144,6 +144,18 @@ window.STORE = {
       desc_ar: "قلم رصاص وشوية ألوان، والشارع كله بتاع كابتن هلال تتشتغل عليه.\n٣٢ صفحة ألغاز من نفس عالم الكوميكس: متاهات في السوق وعلى السطوح وفي الشوارع المنوّرة بالفوانيس؛ وبحث عن كلمات فيها كلمات رمضان وكلمات الطيبة؛ وصفحات تلوين؛ ونقط توصلها ببعض. مش لازم تبدأ من صفحة واحد، كل صفحة مغامرة صغيرة لوحدها، والإجابات في الآخر، فالطفل يراجع شغله بنفسه قبل أي حد يشوفه.\n• متاهات، وبحث عن كلمات، وصفحات تلوين، ونقط توصلها\n• نفس الشخصيات ونفس الشارع، فيشتغل عليها لوحده أو جنب القصص\n• الإجابات في آخر الكتاب\n• تنفع في الطريق، أو في قاعة الانتظار، أو في آخر ساعة قبل المغرب\n٣٢ صفحة.",
       desc_en: "A pencil, some colours, and the whole Captain Crescent street to work through.\nThirty-two pages of puzzles built on the same world as the comics: mazes through the market, the rooftops and the lantern-lit streets; word searches with Ramadan words and kindness words; colouring pages; and dot-to-dot. You do not have to start at page one, every page is a small adventure of its own, and the answers are at the back, so a child can check their own work before anyone else sees it.\n• Mazes, word searches, colouring pages and dot-to-dot\n• The same characters and the same street as the comics, so it works alone or alongside the stories\n• Answers at the back\n• A good one for a car, a waiting room, or the last hour before iftar\n32 pages.",
       price: 149, age_ar: "من ٦ لـ ١٠ سنوات", age_en: "Ages 6 to 10", oldPrice: null, images: ["captain-crescent-activity.jpg"], images_ar: ["ar-activity.jpg"], inStock: true, digital: true },
+    { id: "captain-crescent-coloring", category: "قصص كوميكس",
+      label_ar: "كتاب تلوين", label_en: "Colouring book",
+      name_ar: "كابتن هلال: كتاب التلوين",
+      name_en: "Captain Crescent Colouring Book",
+      note_ar: "٢٢ صفحة تلوين بخطوط سميكة، مقاس A4 للطباعة في البيت",
+      note_en: "22 thick-line colouring pages, A4, print at home",
+      pages_ar: "٢٥ صفحة · ٢٢ صفحة تلوين", pages_en: "25 pages · 22 to colour",
+      age_ar: "من ٤ لـ ١٠ سنوات", age_en: "Ages 4 to 10",
+      desc_ar: "٢٢ صفحة تلوين بعمر ونانو ونيمبوس، بخطوط سميكة نضيفة على أبيض، عشان الطفل يلون من غير ما يطلع بره الخط.\nملف PDF بيتحمّل بعد تأكيد التحويل، مقاس A4، ينفع تطبعه في البيت أو عند أي مطبعة.\n• ٢٢ صفحة تلوين: بورتريهات للشخصيات، ومشاهد من الكتب، وعناصر بسيطة\n• غلاف، وصفحة يكتب فيها الطفل اسمه\n• مقاس A4 (٢١٠×٢٩٧ مم)، أبيض وأسود، مناسب للطباعة في البيت\n• من ٤ لـ ١٠ سنوات",
+      desc_en: "22 colouring pages with Omar, Nano and Nimbus, drawn in thick clean lines on white so a child can colour without wandering over the line.\nA PDF file you download once the transfer is confirmed, A4 size, ready to print at home or at any print shop.\n• 22 pages: character portraits, scenes from the books, and simple single objects\n• A cover, and a page for the child's own name\n• A4 (210×297 mm), black and white, print at home\n• Ages 4 to 10",
+      price: 99, oldPrice: null, ratio: "800/1034", inStock: true, digital: true,
+      images: ["captain-crescent-coloring.jpg"] },
     { id: "robot-friend", category: "قصص كوميكس",
       label_ar: "الذكاء الاصطناعي للأطفال", label_en: "AI for kids",
       name_ar: "صديقي الروبوت يتعلّم",
@@ -166,5 +178,6 @@ window.STORE = {
       price: 99, afterPrice: 149, oldPrice: null, images: ["ekhtar-en.jpg"], images_ar: ["ekhtar-masirak.jpg"], inStock: true, digital: true },
   ]
 };
+
 
 

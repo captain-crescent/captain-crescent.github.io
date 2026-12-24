@@ -562,4 +562,19 @@ p,h1,h2,h3,h4,li,.t,.d,.pgs,.svl,.ofr,.ofd,.box p,.reqs p{text-wrap:pretty}
 .btn.sg:focus-visible{outline:3px solid rgba(0,0,0,.35);outline-offset:2px}
 .btn.sg:active{transform:scale(.985);filter:brightness(.95)}
 .btn.sg.is-off,.btn.sg.is-off:hover,.btn.sg.is-off:active{background:#E9E4D9;color:#9C9689;opacity:1;filter:none;cursor:not-allowed;transform:none;box-shadow:none}
-@media(max-width:600px){.sendrow{flex-direction:column}.btn.sg{width:100%;height:48px;flex:0 0 48px}}
+@media(max-width:600px){.sendrow{flex-direction:row;gap:8px}.btn.sg{width:auto;height:48px;flex:1 1 0;padding:0 8px;gap:6px;font-size:13px;white-space:nowrap}}
+@media(max-width:360px){.btn.sg{font-size:13px;padding:0 6px;gap:6px}.btn.sg svg{width:16px;height:16px;flex:0 0 16px}}
+
+/* v18: social pills (footer + terms) */
+.soc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.sic{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 12px;border-radius:999px;background:var(--bg);border:1px solid var(--l);color:#3B4741;font-size:12.5px;font-weight:600;line-height:1;text-decoration:none;transition:background-color .18s var(--e),color .18s var(--e),border-color .18s var(--e),transform .18s var(--e)}
+.sic svg{width:16px;height:16px;flex:0 0 16px;display:block}
+.sic .hd{font-size:12.5px;letter-spacing:.2px}
+.sic:hover{transform:translateY(-1px)}
+.sic.fb:hover{background:#1877F2;border-color:#1877F2;color:#fff}
+.sic.ig:hover{background:#C13584;border-color:#C13584;color:#fff}
+.sic:focus-visible{outline:3px solid rgba(0,0,0,.35);outline-offset:2px}
+footer .soc{margin:14px 0 6px}
+.socrow{display:flex;flex-direction:column;align-items:center;gap:10px;margin:20px 0 6px;text-align:center}
+.soclbl{font-size:13px;color:var(--m);font-weight:600}
+@media(max-width:360px){.sic{padding:0 10px 0 9px;gap:6px}.sic .hd,.sic{font-size:12px}}

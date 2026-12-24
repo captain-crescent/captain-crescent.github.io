@@ -69,7 +69,7 @@ const T={
   <p><b>الملف موصلش؟</b> كلّمنا على واتساب على نفس الرقم اللي حوّلت عليه، وابعت رقم الطلب، ونبعته تاني.</p>
   <p><b>الملف غلط أو ناقص؟</b> بنبعته صح على طول، من غير أي فلوس زيادة.</p>
   <p><b>الاسترجاع:</b> بيتقرر حالة بحالة على واتساب، لأن الملف رقمي وبيوصل في نفس اليوم.</p>
-  <p><b>تكلم معانا:</b> واتساب <bdi dir="ltr">${dig("+"+S.whatsapp)}</bdi></p>`
+  <p><b>تكلم معانا:</b> واتساب <a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener" dir="ltr">+${S.whatsapp}</a></p>`
  },
  en:{
   langSwitch:"العربية", langAria:"Change language", edAria:"Edition language",
@@ -130,7 +130,7 @@ const T={
   <p><b>File not arrived?</b> Message us on WhatsApp at the same number you transferred to, with the order number, and we send it again.</p>
   <p><b>Wrong or incomplete file?</b> We send the correct one straight away, at no extra cost.</p>
   <p><b>Refunds:</b> decided case by case on WhatsApp, because the file is digital and arrives the same day.</p>
-  <p><b>Talk to us:</b> WhatsApp <bdi dir="ltr">${dig("+"+S.whatsapp)}</bdi></p>`
+  <p><b>Talk to us:</b> WhatsApp <a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener" dir="ltr">+${S.whatsapp}</a></p>`
  }};
 const t=k=>{const v=T[LANG][k];return v!==undefined?v:(T.ar[k]!==undefined?T.ar[k]:k)};
 const N=n=>Number(n).toLocaleString(LANG==="ar"?"ar-EG":"en-US");
@@ -424,17 +424,17 @@ function payPage(){const o=getOrder();
  const ins=String(PAY.instapay||"").trim(),w=PAY.wallet||{},wnum=String(w.number||"").trim(),wprovRaw=String(w.provider||"").trim(),wprov=wprovRaw?((PROV[oLang(o)]||{})[wprovRaw]||wprovRaw):"",amt=moneyIn(o.sub);
  const insCard=`<div class="pcard"><div class="pch"><span class="pct">${D.instapay}</span><span class="pcb">${D.instant}</span></div>
   <p class="pcs">${D.instapaySub}</p>
-  ${ins?`<div class="pval"><bdi dir="ltr">${esc(dig(ins))}</bdi><button type="button" class="pcopy" data-copy="${esc(ins)}">${D.copy}</button></div>`:`<div class="pval pending">${D.pending}</div>`}
+  ${ins?`<div class="pval"><bdi dir="ltr">${esc(ins)}</bdi><button type="button" class="pcopy" data-copy="${esc(ins)}">${D.copy}</button></div>`:`<div class="pval pending">${D.pending}</div>`}
   <ol class="psteps"><li>${D.stepOpenIns}</li>
-  ${ins?`<li>${D.stepInsAddr(esc(dig(ins)))}</li>`:`<li>${D.stepGet}</li>`}
+  ${ins?`<li>${D.stepInsAddr(esc(ins))}</li>`:`<li>${D.stepGet}</li>`}
   <li>${D.stepSend(amt)}</li>
   <li>${D.stepPdf}</li></ol>
   <a class="btn w" data-sent target="_blank" rel="noopener" href="${waHref(o,D.pmInsta,true)}">${D.sendProof}</a></div>`;
  const walCard=`<div class="pcard"><div class="pch"><span class="pct">${wprov?esc(wprov):D.wallet}</span></div>
   <p class="pcs">${wprov?D.walletSub(esc(wprov)):D.walletSubPlain}</p>
-  ${wnum?`<div class="pval"><bdi dir="ltr">${esc(dig(wnum))}</bdi><button type="button" class="pcopy" data-copy="${esc(wnum)}">${D.copy}</button></div>`:`<div class="pval pending">${D.pending}</div>`}
+  ${wnum?`<div class="pval"><bdi dir="ltr">${esc(wnum)}</bdi><button type="button" class="pcopy" data-copy="${esc(wnum)}">${D.copy}</button></div>`:`<div class="pval pending">${D.pending}</div>`}
   <ol class="psteps"><li>${D.stepOpenWal}</li>
-  ${wnum?`<li>${D.stepNum(esc(dig(wnum)))}</li>`:`<li>${D.stepGet}</li>`}
+  ${wnum?`<li>${D.stepNum(esc(wnum))}</li>`:`<li>${D.stepGet}</li>`}
   <li>${D.stepSend(amt)}</li>
   <li>${D.stepPdf}</li></ol>
   ${wprov||!wnum?"":`<div class="paynote">${D.walletWarn}</div>`}

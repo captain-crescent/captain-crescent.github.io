@@ -587,3 +587,33 @@ footer .soc{margin:14px 0 6px}
 @media(min-width:1100px){.bsec .grid{grid-template-columns:repeat(auto-fill,minmax(180px,206px))}}
 .mkc{margin:10px 2px 0;font-size:13px;line-height:1.5;color:#7b7466;text-align:center}
 @media(min-width:760px){.mkc{font-size:13px}}
+
+/* ===== v61 design pass: one rhythm, equal cards, a picks section that reads as its own thing ===== */
+.hero{padding:4px 0 18px}
+.hero h1{font-size:26px}
+@media(min-width:760px){.hero{padding:6px 0 24px}.hero h1{font-size:34px}.hero p{font-size:16px;max-width:42em}}
+h1.sec{font-size:17px;margin:20px 0 12px}
+@media(min-width:760px){h1.sec{font-size:20px;margin:24px 0 16px}}
+.grid{align-items:stretch}
+.card{height:100%}
+.card .cb .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .cb .d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .pr{margin-top:auto;margin-bottom:10px}
+.card .btn{margin-top:0}
+/* picks band */
+.bsec{position:relative;margin:4px 0 6px;padding:16px 12px 20px;border:1px solid #EEE5D3;border-radius:16px;background:linear-gradient(180deg,#FDF9F0,#F8F2E4)}
+.bsec .bh{display:flex;align-items:center;gap:10px;font-size:19px;margin:0;padding:0}
+.bsec .bh::before{content:"";width:10px;height:10px;border-radius:50%;background:#F2B441;box-shadow:0 0 0 5px rgba(242,180,65,.18);flex:0 0 auto}
+.bsec .grid{margin-top:14px;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:760px){.bsec{padding:24px 22px 28px;border-radius:20px}.bsec .bh{font-size:25px}.bsec .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:18px}}
+.bst{position:absolute;inset-inline-start:8px;top:8px;z-index:3;background:#F2B441;color:#3A2A05;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;line-height:1.4;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.card{position:relative}
+h1.sec.allh{margin-top:22px;padding-top:20px;border-top:2px solid #E9E1CF}
+@media(min-width:760px){h1.sec.allh{margin-top:34px;padding-top:26px}}
+/* long product text collapses to a clean lead */
+.dwrap{position:relative}
+.dwrap.cut .desc{max-height:330px;overflow:hidden}
+.dwrap.cut:not(.open) .desc::after{content:"";position:absolute;inset-inline:0;bottom:34px;height:70px;background:linear-gradient(180deg,rgba(255,255,255,0),var(--bg,#fff))}
+.dmore{display:block;margin:8px 0 4px;background:none;border:0;color:var(--g);font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:6px 0}
+.dmore:hover{text-decoration:underline}
+@media(min-width:760px){.dwrap.cut .desc{max-height:360px}}

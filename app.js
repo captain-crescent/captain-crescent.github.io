@@ -20,6 +20,7 @@ const T={
   notAvailable:"غير متاح حالياً", priceSoon:"السعر يُحدد قريباً", soon:"قريباً",
   missing:"المنتج ده مش موجود.", backStore:"رجوع للمتجر", home:"الرئيسية",
   less:"أقل", more:"أكثر", digitalNote:"نسخة رقمية (PDF). الملف بيتبعتلك على تليجرام أو واتساب بعد تأكيد التحويل.",
+  printedNote:"منتج مطبوع. التوصيل بيتفق عليه على تليجرام أو واتساب بعد تأكيد التحويل.", cartNotePrinted:"هتختار طريقة الدفع في الخطوة الجاية، والتوصيل بيتفق عليه على تليجرام أو واتساب بعد تأكيد التحويل.", checkoutNotePrinted:"الخطوة الجاية تختار طريقة الدفع. بعد تأكيد التحويل بيتفق على التوصيل على تليجرام أو واتساب.", payNotePrinted:"حوّل المبلغ على الرقم اللي تحت، وابعت صورة التحويل على تليجرام أو واتساب مع رقم الطلب. بعد تأكيد التحويل بيتفق على التوصيل على تليجرام أو واتساب.", waClosePrinted:"التوصيل بيتفق عليه على تليجرام أو واتساب بعد تأكيد التحويل.",
   cart:"السلة", emptyCart:"السلة فاضية.", startShopping:"ابدأ التسوق",
   checkout:"إتمام الطلب", cartNote:"هتختار طريقة الدفع في الخطوة الجاية، والملف بيوصلك على تليجرام أو واتساب بعد تأكيد التحويل.",
   remove:"حذف", total:"الإجمالي", close:"إغلاق",
@@ -84,6 +85,7 @@ const T={
   notAvailable:"Out of stock", priceSoon:"Price coming soon", soon:"Soon",
   missing:"This product does not exist.", backStore:"Back to the store", home:"Home",
   less:"Fewer", more:"More", digitalNote:"Digital PDF. The file is sent to you on Telegram or WhatsApp once the transfer is confirmed.",
+  printedNote:"A printed product. Delivery is agreed on Telegram or WhatsApp once the transfer is confirmed.", cartNotePrinted:"You choose how to pay in the next step, and delivery is agreed on Telegram or WhatsApp once the transfer is confirmed.", checkoutNotePrinted:"Next you choose how to pay. Once the transfer is confirmed, delivery is agreed on Telegram or WhatsApp.", payNotePrinted:"Transfer the amount to the number below, then send the screenshot on Telegram or WhatsApp with the order number. Once the transfer is confirmed, delivery is agreed on Telegram or WhatsApp.", waClosePrinted:"Delivery is agreed on Telegram or WhatsApp once the transfer is confirmed.",
   cart:"Cart", emptyCart:"Your cart is empty.", startShopping:"Start shopping",
   checkout:"Checkout", cartNote:"You choose how to pay in the next step. The file reaches you on Telegram or WhatsApp once the transfer is confirmed.",
   remove:"Remove", total:"Total", close:"Close",
@@ -351,7 +353,7 @@ function product(id,pe){const p=P(id);if(!p){setMeta({title:t("missing"),desc:t(
  const th=many?`<div class="thumbs">${list.map((x,i)=>`<img class="${i===0?"cur":""}" src="images/${esc(x)}" data-i="${i}" alt="">`).join("")}</div>`:"";
  const lab=addLabel(p);
  app.innerHTML=`<div class="crumb"><a href="#/">${t("home")}</a> › <a href="#/c/${encodeURIComponent(p.category)}">${esc(catName(p.category))}</a></div>
- <div class="pd"><div class="pdw">${img(p,true,ed)}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1 dir="${ed==="ar"?"rtl":"ltr"}" lang="${ed}">${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}<div class="note">${t("digitalNote")} <a class="wanote" href="${waLink(t("waBuy")+pnE(p,ed))}" target="_blank" rel="noopener">${t("orWa")}</a></div><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div>${offerLine(p)}<span id="svl">${saveLine(p)}</span>${price(p)}
+ <div class="pd"><div class="pdw">${img(p,true,ed)}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1 dir="${ed==="ar"?"rtl":"ltr"}" lang="${ed}">${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}<div class="note">${p.digital===false?t("printedNote"):t("digitalNote")} <a class="wanote" href="${waLink(t("waBuy")+pnE(p,ed))}" target="_blank" rel="noopener">${t("orWa")}</a></div><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div>${offerLine(p)}<span id="svl">${saveLine(p)}</span>${price(p)}
  ${p.pick?`<div class="pick" id="pk"><div class="pkh">${esc(t("pickHint")(N(p.pick)))}</div>${(p.pickFrom||[]).map(id=>{const q=P(id);return q?`<label class="pkr"><input type="checkbox" value="${esc(id)}"><span class="pkn"${dirA(pnE(q,LANG))}>${esc(pnE(q,LANG))}</span><span class="pkp">${money(q.price)}</span></label>`:""}).join("")}</div>`:""}
  <div class="row"><div class="qty"><button data-q="-1" aria-label="${t("less")}">−</button><span id="qv">${N(1)}</span><button data-q="1" aria-label="${t("more")}">+</button></div></div>
  <button class="btn y" id="addp" ${ok(p)?"":"disabled"}>${lab}</button>
@@ -380,9 +382,9 @@ const totals=()=>`<div class="sum"><div class="tot"><span>${t("total")}</span><s
 const edTag=it=>it.ed?` <span class="edtag">${esc(edLong(it.ed))}</span>`:"";
 const edTagTxt=it=>it.ed?" ("+edLong(it.ed)+")":"";
 const items=L=>L.map(({k,p,ed,q,sel})=>`<div class="ci">${img(p,false,ed)}<div class="in"><div class="tt">${edOK(p)?`<span class="edtag">${edShort(ed)}</span>`:""}<a class="t" href="#/p/${esc(p.id)}${edOK(p)?"/"+ed:""}"${dirA(pnE(p,ed))}>${esc(pnE(p,ed))}</a>${sel&&sel.length?`<div class="sel"${dirA(selNames(p,sel))}>${esc(selNames(p,sel))}</div>`:""}</div>${price(p)}<div class="row" style="margin:6px 0"><div class="qty"><button data-c="${esc(k)}" data-d="-1" aria-label="${t("less")}">−</button><span>${N(q)}</span><button data-c="${esc(k)}" data-d="1" aria-label="${t("more")}">+</button></div><button class="rm" data-r="${esc(k)}">${t("remove")}</button></div></div></div>`).join("");
-function cartPage(){const L=lines();setMeta({title:t("cart"),desc:t("cartNote"),href:"#/cart"});
+function cartPage(){const L=lines();const prn=L.some(x=>x.p&&x.p.digital===false);setMeta({title:t("cart"),desc:t(prn?"cartNotePrinted":"cartNote"),href:"#/cart"});
  if(!L.length){app.innerHTML=`<h1 class="sec">${t("cart")}</h1>`+empty(I_CART,t("emptyCart"),`<a class="btn" href="#/">${t("startShopping")}</a>`);return}
- app.innerHTML=`<h1 class="sec">${t("cart")}</h1><div class="lay"><div class="box">${items(L)}${addonBlock()}</div><div class="box">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a><div class="note">${t("cartNote")}</div></div></div>`;}
+ app.innerHTML=`<h1 class="sec">${t("cart")}</h1><div class="lay"><div class="box">${items(L)}${addonBlock()}</div><div class="box">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a><div class="note">${t(prn?"cartNotePrinted":"cartNote")}</div></div></div>`;}
 const dr=$("#drawer"),ov=$("#ov");
 function drawerRefresh(){const L=lines();
  dr.innerHTML=`<div class="dh"><b>${t("cart")}</b><button id="dx" aria-label="${t("close")}">×</button></div>`+(L.length?`<div class="db">${items(L)}${addonBlock()}</div><div class="df">${totals()}<a class="btn y" style="display:block;text-align:center;margin-top:10px" href="#/checkout">${t("checkout")}</a></div>`:`<div class="db">${empty(I_CART,t("emptyCart"),`<button class="btn" id="dgo">${t("startShopping")}</button>`)}</div>`);}
@@ -415,13 +417,13 @@ document.addEventListener("click",e=>{const a=e.target.closest(".reqsend,.reqsen
  const v=reqVals(sec);
  const bad=reqErr(sec,reqProblem(v));if(bad||a.getAttribute("aria-disabled")==="true"){e.preventDefault();return}
  a.href=a.classList.contains("reqsendwa")?reqHrefWa(sec.dataset.kind,v.n,v.p,v.m):reqHref(sec.dataset.kind,v.n,v.p,v.m)});
-function checkout(){const L=lines();setMeta({title:t("checkout"),desc:t("checkoutNote"),href:"#/checkout"});
+function checkout(){const L=lines();const prn=L.some(x=>x.p&&x.p.digital===false);setMeta({title:t("checkout"),desc:t(prn?"checkoutNotePrinted":"checkoutNote"),href:"#/checkout"});
  if(!L.length){location.hash="#/cart";return}
  app.innerHTML=`<h1 class="sec">${t("checkout")}</h1><div class="lay"><form class="box" id="cf" novalidate>
  <label>${t("name")}</label><input class="f" name="n" autocomplete="name"><div class="err" data-e="n"></div>
  <label>${t("waNumber")}</label><input class="f" name="p" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" dir="ltr"><div class="err" data-e="p"></div>
  <button class="btn" style="margin-top:14px">${t("continuePay")}</button>
- <div class="note">${t("checkoutNote")}</div></form>
+ <div class="note">${t(prn?"checkoutNotePrinted":"checkoutNote")}</div></form>
  <div class="box"><b>${t("orderSummary")}</b>${L.map(({p,ed,q,sel})=>`<div class="itrow"><span class="itt"${dirX(pnE(p,ed))}>${esc(titleOf(p,ed,sel))}${edTag({ed:edOK(p)?ed:null})}</span><div class="itm"><span>× ${N(q)}</span><b>${money(p.price*q)}</b></div></div>`).join("")}${totals()}</div></div>`;
  $("#cf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),v=k=>(f.get(k)||"").trim(),er={};
   if(v("n").length<3)er.n=t("errName");
@@ -438,9 +440,10 @@ const getOrder=()=>{try{return JSON.parse(localStorage.getItem("order")||"null")
 const oLang=o=>(o&&o.lang==="en")?"en":"ar";
 function waText(o,method,paid){
  const D=T[oLang(o)],numIn=n=>Number(n).toLocaleString(oLang(o)==="ar"?"ar-EG":"en-US"),moneyIn=n=>numIn(n)+" "+(oLang(o)==="ar"?S.currency_ar:S.currency_en);
- const L=[D.waTitle+" "+(oLang(o)==="ar"?S.name_ar:S.name_en),D.waOrderNo+o.id,"",...o.items.map(it=>`• ${numIn(it.q)} × ${it.title}${edTagTxt(it)} = ${moneyIn(it.price*it.q)}`),"",D.waTotal+moneyIn(o.sub),"",D.waName+o.customer.name,D.waPhone+o.customer.phone,"",D.waMethod+method];
+ const prn=o.items.some(it=>{const q=P(it.id);return q&&q.digital===false});
+const L=[D.waTitle+" "+(oLang(o)==="ar"?S.name_ar:S.name_en),D.waOrderNo+o.id,"",...o.items.map(it=>`• ${numIn(it.q)} × ${it.title}${edTagTxt(it)} = ${moneyIn(it.price*it.q)}`),"",D.waTotal+moneyIn(o.sub),"",D.waName+o.customer.name,D.waPhone+o.customer.phone,"",D.waMethod+method];
  if(paid)L.push(D.waPaid);
- L.push("",D.waClose);
+ L.push("",prn?D.waClosePrinted:D.waClose);
  return L.join("\n")}
 const waHref=(o,m,paid)=>`https://t.me/${S.telegram}?text=${encodeURIComponent(waText(o,m,paid))}`;
 const waHrefWa=(o,m,paid)=>waLink(waText(o,m,paid));
@@ -449,6 +452,7 @@ function payPage(){const o=getOrder();
  if(o.lang!==LANG){o.lang=LANG;try{localStorage.setItem("order",JSON.stringify(o))}catch(e){}}
  setMeta({title:T[LANG].payTitle,desc:T[LANG].payNote});
  const D=T[oLang(o)],numIn=n=>Number(n).toLocaleString(oLang(o)==="ar"?"ar-EG":"en-US"),moneyIn=n=>numIn(n)+" "+(oLang(o)==="ar"?S.currency_ar:S.currency_en);
+ const payPrn=o.items.some(it=>{const q=P(it.id);return q&&q.digital===false});
  const ins=String(PAY.instapay||"").trim(),w=PAY.wallet||{},wnum=String(w.number||"").trim(),wprovRaw=String(w.provider||"").trim(),wprov=wprovRaw?((PROV[oLang(o)]||{})[wprovRaw]||wprovRaw):"",amt=moneyIn(o.sub);
  const insCard=`<div class="pcard"><div class="pch"><span class="pct">${D.instapay}</span><span class="pcb">${D.instant}</span></div>
   <p class="pcs">${D.instapaySub}</p>
@@ -472,7 +476,7 @@ function payPage(){const o=getOrder();
  app.innerHTML=`<h1 class="sec">${D.payTitle}</h1><div class="lay"><div>
   <div class="box ordbox"><div class="ordhead"><div><div class="ordlbl">${D.orderNo}</div><div class="ordid" dir="ltr">${esc(o.id)}</div></div>
   <div class="ordamt"><div class="ordlbl">${D.toTransfer}</div><div class="ordval">${amt}</div></div></div>
-  <div class="note">${D.payNote}</div></div>
+  <div class="note">${payPrn?D.payNotePrinted:D.payNote}</div></div>
   ${insCard}${walCard}${cardCard}
   <div class="paynote">${D.payFoot}</div>
  </div><div class="box"><b>${D.orderSummary}</b>${o.items.map(it=>`<div class="itrow"><span class="itt"${dirX(it.title)}>${esc(it.title)}${edTag(it)}</span><div class="itm"><span>× ${numIn(it.q)}</span><b>${moneyIn(it.price*it.q)}</b></div></div>`).join("")}<div class="sum"><div class="tot"><span>${D.total}</span><span>${amt}</span></div></div>

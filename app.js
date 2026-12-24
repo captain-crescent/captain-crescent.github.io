@@ -47,7 +47,7 @@ const T={
   cardTitle:"فيزا / ماستركارد", cardSoon:"الدفع بالكارت لسه مش متاح على الموقع.",
   payFoot:"مفيش أي بيانات كارت بتتاخد على الموقع، ومفيش تأكيد أوتوماتيك: بنراجع التحويل قبل ما نبعت الملف.",
   backCart:"رجوع للسلة", footer:"الملف بيوصلك على تليجرام أو واتساب بعد تأكيد التحويل",
-  followUs:"تابعنا على", fb:"فيسبوك", ig:"انستجرام",
+  followUs:"تابعنا على", fb:"فيسبوك", fbName:"متجر هلال", ig:"انستجرام",
   reqTitleBook:"مش لاقي كتاب؟",
   reqBodyBook:"ابعتلنا اسم الكتاب اللي بتدور عليه. لو قدرنا نجيبه، بنرد عليك بالسعر على تليجرام أو واتساب.",
   reqTitleCustom:"صور وأنشطة لأولادك",
@@ -112,7 +112,7 @@ const T={
   cardTitle:"Visa / Mastercard", cardSoon:"Card payment is not available on the site yet.",
   payFoot:"No card details are taken on this site and nothing is confirmed automatically: we check the transfer before sending the file.",
   backCart:"Back to the cart", footer:"The file reaches you on Telegram or WhatsApp once the transfer is confirmed",
-  followUs:"Follow us on", fb:"Facebook", ig:"Instagram",
+  followUs:"Follow us on", fb:"Facebook", fbName:"Hilal Store", ig:"Instagram",
   reqTitleBook:"Can't find a book?",
   reqBodyBook:"Send us the title you are looking for. If we can get it, we reply with the price on Telegram or WhatsApp.",
   reqTitleCustom:"Pictures and activity pages for your kids",
@@ -216,13 +216,14 @@ function applyLang(){
 }
 
 /* ---------- social links (footer + terms) ---------- */
-const SOCIAL=[{k:"fb",url:"https://www.facebook.com/hilalbookstore/",handle:"@hilalbookstore"},
+const SOCIAL=[{k:"fb",url:"https://www.facebook.com/61566032256105",handle:"",name:{ar:"متجر هلال",en:"Hilal Store"}},
               {k:"ig",url:"https://www.instagram.com/hilalbook.store",handle:"@hilalbook.store"}];
 function socialHTML(){
-  return `<div class="soc">`+SOCIAL.map(x=>`<a class="sic ${x.k}" href="${x.url}" target="_blank" rel="noopener" aria-label="${t(x.k)} ${x.handle}" title="${t(x.k)} ${x.handle}">${x.k==="fb"?SVG_FB:SVG_IG}<span class="hd" dir="ltr">${x.handle}</span></a>`).join("")+`</div>`;
+  return `<div class="soc">`+SOCIAL.map(x=>`<a class="sic ${x.k}" href="${x.url}" target="_blank" rel="noopener" aria-label="${t(x.k)} ${x.handle}" title="${t(x.k)} ${x.handle}">${x.k==="fb"?SVG_FB:SVG_IG}<span class="hd" dir="auto">${x.handle||x.name[LANG]}</span></a>`).join("")+`</div>`;
 }
 function socialLinks(){
-  document.querySelectorAll(".sic.fb").forEach(a=>{const l=t("fb")+" @hilalbookstore";a.setAttribute("aria-label",l);a.title=l});
+  document.querySelectorAll(".sic.fb .hd").forEach(s=>{s.textContent=t("fbName")});
+  document.querySelectorAll(".sic.fb").forEach(a=>{const l=t("fb")+" "+t("fbName");a.setAttribute("aria-label",l);a.title=l});
   document.querySelectorAll(".sic.ig").forEach(a=>{const l=t("ig")+" @hilalbook.store";a.setAttribute("aria-label",l);a.title=l});
 }
 function setLang(l){if(l!==LANG&&(l==="ar"||l==="en")){const had=Object.keys(ED).length;LANG=l;try{localStorage.setItem("lang",l)}catch(e){}for(const k in ED)delete ED[k];saveED();applyLang();route();drawerRefresh();if(had)toast(t("edReset"))}}

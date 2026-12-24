@@ -19,57 +19,57 @@ const T={
   add:"أضف للسلة", added:"اتضاف للسلة", addedDone:"تمت الإضافة",
   notAvailable:"غير متاح حالياً", priceSoon:"السعر يُحدد قريباً", soon:"قريباً",
   missing:"المنتج ده مش موجود.", backStore:"رجوع للمتجر", home:"الرئيسية",
-  less:"أقل", more:"أكثر", digitalNote:"نسخة رقمية (PDF). الملف بيتبعتلك على واتساب بعد تأكيد التحويل.",
+  less:"أقل", more:"أكثر", digitalNote:"نسخة رقمية (PDF). الملف بيتبعتلك على تليجرام بعد تأكيد التحويل.",
   cart:"السلة", emptyCart:"السلة فاضية.", startShopping:"ابدأ التسوق",
-  checkout:"إتمام الطلب", cartNote:"هتختار طريقة الدفع في الخطوة الجاية، والملف بيوصلك على واتساب بعد تأكيد التحويل.",
+  checkout:"إتمام الطلب", cartNote:"هتختار طريقة الدفع في الخطوة الجاية، والملف بيوصلك على تليجرام بعد تأكيد التحويل.",
   remove:"حذف", total:"الإجمالي", close:"إغلاق",
-  name:"الاسم", waNumber:"رقم واتساب", continuePay:"متابعة للدفع",
-  checkoutNote:"الخطوة الجاية تختار طريقة الدفع. بعد تأكيد التحويل بيتبعتلك ملف الـPDF على واتساب على نفس الرقم.",
-  orderSummary:"ملخص الطلب", errName:"اكتب الاسم", errPhone:"رقم واتساب مصري صحيح (مثال 01012345678)",
+  name:"الاسم", waNumber:"رقم الموبايل", continuePay:"متابعة للدفع",
+  checkoutNote:"الخطوة الجاية تختار طريقة الدفع. بعد تأكيد التحويل بيتبعتلك ملف الـPDF على تليجرام.",
+  orderSummary:"ملخص الطلب", errName:"اكتب الاسم", errPhone:"رقم موبايل مصري صحيح (مثال 01012345678)",
   payTitle:"إتمام الدفع", orderNo:"رقم الطلب", toTransfer:"المطلوب تحويله",
-  payNote:"حوّل المبلغ على الرقم اللي تحت، وابعت صورة التحويل على واتساب مع رقم الطلب. بعد تأكيد التحويل بيتبعتلك الملف على واتساب على نفس الرقم اللي كتبته.",
+  payNote:"حوّل المبلغ على الرقم اللي تحت، وابعت صورة التحويل على تليجرام مع رقم الطلب. بعد تأكيد التحويل بيتبعتلك الملف على تليجرام.",
   instapay:"إنستاباي", instant:"تحويل فوري", instapaySub:"تحويل من تطبيق بنكك أو محفظتك على الرقم ده.",
-  pending:"بيانات الاستلام هتتأكد معاك على واتساب قبل التحويل",
+  pending:"بيانات الاستلام هتتأكد معاك على تليجرام قبل التحويل",
   copy:"نسخ", copied:"تم النسخ", copyFail:"مش قادر أنسخ أوتوماتيك، انسخ الرقم من فوق",
   stepOpenIns:"افتح تطبيق إنستاباي واختار «تحويل».",
   stepInsAddr:n=>`اختار <bdi dir="ltr">Payment Address</bdi> (عنوان الدفع) واكتب الرقم <bdi dir="ltr">${n}</bdi>.`,
-  stepGet:"هيوصلك رقم الاستلام على واتساب.",
-  stepSend:amt=>`حوّل ${amt}، وصوّر شاشة التحويل وابعتها على واتساب مع رقم الطلب.`,
-  stepPdf:"بعد تأكيد التحويل بيتبعتلك ملف الـPDF على واتساب.",
-  sendProof:"بعّت صورة التحويل على واتساب",
+  stepGet:"هيوصلك رقم الاستلام على تليجرام.",
+  stepSend:amt=>`حوّل ${amt}، وصوّر شاشة التحويل وابعتها على تليجرام مع رقم الطلب.`,
+  stepPdf:"بعد تأكيد التحويل بيتبعتلك ملف الـPDF على تليجرام.",
+  sendProof:"بعّت صورة التحويل على تليجرام",
   wallet:"محفظة إلكترونية",
   walletSub:n=>`تحويل من تطبيق ${n} على الرقم ده.`,
   walletSubPlain:"تحويل من تطبيق محفظتك على الرقم ده.",
   stepOpenWal:"افتح تطبيق محفظتك واختار «تحويل».",
   stepNum:n=>`اكتب الرقم <bdi dir="ltr">${n}</bdi>.`,
-  walletWarn:"لو مش متأكد الرقم ده على أنهي محفظة، اسألنا على واتساب قبل ما تحوّل.",
+  walletWarn:"لو مش متأكد الرقم ده على أنهي محفظة، اسألنا على تليجرام قبل ما تحوّل.",
   cardTitle:"فيزا / ماستركارد", cardSoon:"الدفع بالكارت لسه مش متاح على الموقع.",
   payFoot:"مفيش أي بيانات كارت بتتاخد على الموقع، ومفيش تأكيد أوتوماتيك: بنراجع التحويل قبل ما نبعت الملف.",
-  backCart:"رجوع للسلة", footer:"الملف بيوصلك على واتساب بعد تأكيد التحويل",
+  backCart:"رجوع للسلة", footer:"الملف بيوصلك على تليجرام بعد تأكيد التحويل",
   reqTitleBook:"مش لاقي كتاب؟",
-  reqBodyBook:"ابعتلنا اسم الكتاب اللي بتدور عليه. لو قدرنا نجيبه، بنرد عليك بالسعر على واتساب.",
+  reqBodyBook:"ابعتلنا اسم الكتاب اللي بتدور عليه. لو قدرنا نجيبه، بنرد عليك بالسعر على تليجرام.",
   reqTitleCustom:"صور وأنشطة لأولادك",
-  reqBodyCustom:"بنعمل صور وأنشطة على مقاس ولادك، بنفس ستايل كتاب الأنشطة. قوللنا عايز إيه، وبنرد عليك بالسعر على واتساب.",
-  reqName:"اسمك", reqPhone:"رقم واتساب", reqNeedBook:"الكتاب اللي بتدور عليه", reqNeedCustom:"عايز إيه",
-  reqSend:"ابعت الطلب على واتساب", reqErrMsg:"اكتب الطلب في سطرين",
+  reqBodyCustom:"بنعمل صور وأنشطة على مقاس ولادك، بنفس ستايل كتاب الأنشطة. قوللنا عايز إيه، وبنرد عليك بالسعر على تليجرام.",
+  reqName:"اسمك", reqPhone:"رقم الموبايل", reqNeedBook:"الكتاب اللي بتدور عليه", reqNeedCustom:"عايز إيه",
+  reqSend:"ابعت الطلب على تليجرام", reqErrMsg:"اكتب الطلب في سطرين",
   reqWaTitle:"طلب من", reqWaBook:"مش لاقي كتاب", reqWaCustom:"صور وأنشطة",
-  reqWaName:"الاسم: ", reqWaPhone:"واتساب: ", reqWaNeedBook:"الكتاب: ", reqWaNeedCustom:"المطلوب: ",
+  reqWaName:"الاسم: ", reqWaPhone:"موبايل: ", reqWaNeedBook:"الكتاب: ", reqWaNeedCustom:"المطلوب: ",
   offerAfter:d=>`بعد ${d}:`,
   offerLeft:(n,d)=>`فاضل ${n} يوم، وبعد ${d} السعر يبقى`,
   pmInsta:"إنستاباي (حوّلت)", pmWallet:"محفظة إلكترونية (حوّلت)",
   readSample:"اقرأ ٨ صفحات مجانًا", readSampleShort:"اقرأ ٨ صفحات", sampleTitle:"٨ صفحات من الكتاب الأول", sampleHint:"نفس الصفحات اللي في الملف، تقراها هنا من غير تحميل",
   addonTitle:"كمّل طلبك", addonAdd:"أضف", pickGo:"اختار الكتب", pickHint:n=>`اختار ${n} كتب من الخمسة. الاختيار ده هو اللي هيتبعت في الطلب.`, pickNeed:n=>`اختار ${n===2?"كتابين":N(n)+" كتب"}`, saveLine:(n,p,sm,sv,c,raw)=>`${raw===2?"كتابين":n+" "+(raw>=3&&raw<=10?"كتب":"كتاب")} بدل ${sm} — توفير ${sv}\u00A0${c}`,
   waTitle:"طلب جديد من", waOrderNo:"رقم الطلب: ", waTotal:"الإجمالي: ", waName:"الاسم: ",
-  waPhone:"واتساب: ", waMethod:"طريقة الدفع: ", waPaid:"حوّلت المبلغ، وصورة التحويل هبعتها هنا.",
-  waClose:"الملف يبعت على واتساب بعد تأكيد التحويل.",
+  waPhone:"موبايل: ", waMethod:"طريقة الدفع: ", waPaid:"حوّلت المبلغ، وصورة التحويل هبعتها هنا.",
+  waClose:"الملف يبعت على تليجرام بعد تأكيد التحويل.",
   nfTitle:"الصفحة مش موجودة", nfLine:"اللينك اللي فتحته مش موجود في المتجر. ارجع للرئيسية واختار من الكروت.",
   termsTitle:"الشروط والتوصيل", ftTerms:"الشروط والتوصيل",
-  termsLead:"كل كتاب نسخة رقمية PDF بتوصلك على واتساب بعد تأكيد التحويل.",
-  termsBody:()=>`<p><b>إيه اللي بتشتريه:</b> نسخة رقمية PDF من الكتاب. مفيش نسخة ورقية ومفيش شحن، والملف بيتبعت على واتساب بعد تأكيد التحويل.</p>
-  <p><b>الملف موصلش؟</b> كلّمنا على واتساب على نفس الرقم اللي حوّلت عليه، وابعت رقم الطلب، ونبعته تاني.</p>
+  termsLead:"كل كتاب نسخة رقمية PDF بتوصلك على تليجرام بعد تأكيد التحويل.",
+  termsBody:()=>`<p><b>إيه اللي بتشتريه:</b> نسخة رقمية PDF من الكتاب. مفيش نسخة ورقية ومفيش شحن، والملف بيتبعت على تليجرام بعد تأكيد التحويل.</p>
+  <p><b>الملف موصلش؟</b> كلّمنا على تليجرام وابعت رقم الطلب، ونبعته تاني.</p>
   <p><b>الملف غلط أو ناقص؟</b> بنبعته صح على طول، من غير أي فلوس زيادة.</p>
-  <p><b>الاسترجاع:</b> بيتقرر حالة بحالة على واتساب، لأن الملف رقمي وبيوصل في نفس اليوم.</p>
-  <p><b>تكلم معانا:</b> واتساب <a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener" dir="ltr">+${S.whatsapp}</a></p>`
+  <p><b>الاسترجاع:</b> بيتقرر حالة بحالة على تليجرام، لأن الملف رقمي وبيوصل في نفس اليوم.</p>
+  <p><b>تكلم معانا:</b> تليجرام <a href="https://t.me/${S.telegram}" target="_blank" rel="noopener" dir="ltr">@${S.telegram}</a></p>`
  },
  en:{
   langSwitch:"العربية", langAria:"Change language", edAria:"Edition language",
@@ -80,57 +80,57 @@ const T={
   add:"Add to cart", added:"Added to cart", addedDone:"Added",
   notAvailable:"Out of stock", priceSoon:"Price coming soon", soon:"Soon",
   missing:"This product does not exist.", backStore:"Back to the store", home:"Home",
-  less:"Fewer", more:"More", digitalNote:"Digital PDF. The file is sent to you on WhatsApp once the transfer is confirmed.",
+  less:"Fewer", more:"More", digitalNote:"Digital PDF. The file is sent to you on Telegram once the transfer is confirmed.",
   cart:"Cart", emptyCart:"Your cart is empty.", startShopping:"Start shopping",
-  checkout:"Checkout", cartNote:"You choose how to pay in the next step. The file reaches you on WhatsApp once the transfer is confirmed.",
+  checkout:"Checkout", cartNote:"You choose how to pay in the next step. The file reaches you on Telegram once the transfer is confirmed.",
   remove:"Remove", total:"Total", close:"Close",
-  name:"Name", waNumber:"WhatsApp number", continuePay:"Continue to payment",
-  checkoutNote:"Next you choose how to pay. Once the transfer is confirmed the PDF is sent to you on WhatsApp at the same number.",
-  orderSummary:"Order summary", errName:"Enter your name", errPhone:"A valid Egyptian WhatsApp number (e.g. 01012345678)",
+  name:"Name", waNumber:"Mobile number", continuePay:"Continue to payment",
+  checkoutNote:"Next you choose how to pay. Once the transfer is confirmed the PDF is sent to you on Telegram.",
+  orderSummary:"Order summary", errName:"Enter your name", errPhone:"A valid Egyptian mobile number (e.g. 01012345678)",
   payTitle:"Payment", orderNo:"Order number", toTransfer:"Amount to transfer",
-  payNote:"Transfer the amount to the number below, then send the screenshot on WhatsApp with the order number. Once the transfer is confirmed the file is sent to you on WhatsApp at the number you entered.",
+  payNote:"Transfer the amount to the number below, then send the screenshot on Telegram with the order number. Once the transfer is confirmed the file is sent to you on Telegram.",
   instapay:"InstaPay", instant:"Instant transfer", instapaySub:"Transfer from your bank or wallet app to this number.",
-  pending:"The receiving details are confirmed with you on WhatsApp before you transfer",
+  pending:"The receiving details are confirmed with you on Telegram before you transfer",
   copy:"Copy", copied:"Copied", copyFail:"Could not copy automatically, copy the number above",
   stepOpenIns:"Open InstaPay and choose Transfer.",
   stepInsAddr:n=>`Choose <bdi dir="ltr">Payment Address</bdi> and enter the number <bdi dir="ltr">${n}</bdi>.`,
-  stepGet:"You get the receiving number on WhatsApp.",
-  stepSend:amt=>`Transfer ${amt}, screenshot it and send it on WhatsApp with the order number.`,
-  stepPdf:"Once the transfer is confirmed the PDF is sent to you on WhatsApp.",
-  sendProof:"Send the transfer screenshot on WhatsApp",
+  stepGet:"You get the receiving number on Telegram.",
+  stepSend:amt=>`Transfer ${amt}, screenshot it and send it on Telegram with the order number.`,
+  stepPdf:"Once the transfer is confirmed the PDF is sent to you on Telegram.",
+  sendProof:"Send the transfer screenshot on Telegram",
   wallet:"E-wallet",
   walletSub:n=>`Transfer from the ${n} app to this number.`,
   walletSubPlain:"Transfer from your wallet app to this number.",
   stepOpenWal:"Open your wallet app and choose Transfer.",
   stepNum:n=>`Enter the number <bdi dir="ltr">${n}</bdi>.`,
-  walletWarn:"If you are not sure which wallet this number belongs to, ask us on WhatsApp before transferring.",
+  walletWarn:"If you are not sure which wallet this number belongs to, ask us on Telegram before transferring.",
   cardTitle:"Visa / Mastercard", cardSoon:"Card payment is not available on the site yet.",
   payFoot:"No card details are taken on this site and nothing is confirmed automatically: we check the transfer before sending the file.",
-  backCart:"Back to the cart", footer:"The file reaches you on WhatsApp once the transfer is confirmed",
+  backCart:"Back to the cart", footer:"The file reaches you on Telegram once the transfer is confirmed",
   reqTitleBook:"Can't find a book?",
-  reqBodyBook:"Send us the title you are looking for. If we can get it, we reply with the price on WhatsApp.",
+  reqBodyBook:"Send us the title you are looking for. If we can get it, we reply with the price on Telegram.",
   reqTitleCustom:"Pictures and activity pages for your kids",
-  reqBodyCustom:"We make pictures and activity pages for your child, in the same style as the activity book. Tell us what you need and we reply with the price on WhatsApp.",
-  reqName:"Your name", reqPhone:"WhatsApp number", reqNeedBook:"Which book are you looking for?", reqNeedCustom:"What do you need?",
-  reqSend:"Send the request on WhatsApp", reqErrMsg:"Write the request in a line or two",
+  reqBodyCustom:"We make pictures and activity pages for your child, in the same style as the activity book. Tell us what you need and we reply with the price on Telegram.",
+  reqName:"Your name", reqPhone:"Mobile number", reqNeedBook:"Which book are you looking for?", reqNeedCustom:"What do you need?",
+  reqSend:"Send the request on Telegram", reqErrMsg:"Write the request in a line or two",
   reqWaTitle:"Request from", reqWaBook:"Can't find a book", reqWaCustom:"Pictures and activity pages",
-  reqWaName:"Name: ", reqWaPhone:"WhatsApp: ", reqWaNeedBook:"Book: ", reqWaNeedCustom:"Needed: ",
+  reqWaName:"Name: ", reqWaPhone:"Mobile: ", reqWaNeedBook:"Book: ", reqWaNeedCustom:"Needed: ",
   offerAfter:d=>`After ${d}:`,
   offerLeft:(n,d)=>`${n} days left, and after ${d} the price is`,
   pmInsta:"InstaPay (transferred)", pmWallet:"E-wallet (transferred)",
   readSample:"Read 8 pages free", readSampleShort:"Read 8 pages", sampleTitle:"8 pages from Book One", sampleHint:"The same pages as the file, read here, nothing to download",
   addonTitle:"Add to your order", addonAdd:"Add", pickGo:"Choose the books", pickHint:n=>`Choose ${n} of the five. What you choose here is what goes on the order.`, pickNeed:n=>`Choose ${n} books`, saveLine:(n,p,sm,sv,c)=>`${n} books instead of ${sm} — saving ${sv}\u00A0${c}`,
   waTitle:"New order from", waOrderNo:"Order number: ", waTotal:"Total: ", waName:"Name: ",
-  waPhone:"WhatsApp: ", waMethod:"Payment method: ", waPaid:"I have sent the transfer, and I will send the screenshot here.",
-  waClose:"The file is sent on WhatsApp once the transfer is confirmed.",
+  waPhone:"Mobile: ", waMethod:"Payment method: ", waPaid:"I have sent the transfer, and I will send the screenshot here.",
+  waClose:"The file is sent on Telegram once the transfer is confirmed.",
   nfTitle:"Page not found", nfLine:"This link is not in the store. Go back to the home page and pick a book.",
   termsTitle:"Terms and delivery", ftTerms:"Terms and delivery",
-  termsLead:"Every book is a digital PDF sent on WhatsApp once the transfer is confirmed.",
-  termsBody:()=>`<p><b>What you get:</b> a digital PDF of the book. There is no printed copy and no shipping, and the file is sent on WhatsApp once the transfer is confirmed.</p>
-  <p><b>File not arrived?</b> Message us on WhatsApp at the same number you transferred to, with the order number, and we send it again.</p>
+  termsLead:"Every book is a digital PDF sent on Telegram once the transfer is confirmed.",
+  termsBody:()=>`<p><b>What you get:</b> a digital PDF of the book. There is no printed copy and no shipping, and the file is sent on Telegram once the transfer is confirmed.</p>
+  <p><b>File not arrived?</b> Message us on Telegram with the order number, and we send it again.</p>
   <p><b>Wrong or incomplete file?</b> We send the correct one straight away, at no extra cost.</p>
-  <p><b>Refunds:</b> decided case by case on WhatsApp, because the file is digital and arrives the same day.</p>
-  <p><b>Talk to us:</b> WhatsApp <a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener" dir="ltr">+${S.whatsapp}</a></p>`
+  <p><b>Refunds:</b> decided case by case on Telegram, because the file is digital and arrives the same day.</p>
+  <p><b>Talk to us:</b> Telegram <a href="https://t.me/${S.telegram}" target="_blank" rel="noopener" dir="ltr">@${S.telegram}</a></p>`
  }};
 const t=k=>{const v=T[LANG][k];return v!==undefined?v:(T.ar[k]!==undefined?T.ar[k]:k)};
 const N=n=>Number(n).toLocaleString(LANG==="ar"?"ar-EG":"en-US");
@@ -257,11 +257,11 @@ const IC=d=>`<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke=
 const I_CART=IC('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/>'),I_SEARCH=IC('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),I_BOX=IC('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');
 /* search matches both editions; a hit in only one edition shows that edition */
 const hay=(p,e)=>[p["name_"+e],p["note_"+e],p["label_"+e],p["desc_"+e],e==="ar"?p.category:(S.categories_en||[])[(S.categories||[]).indexOf(p.category)]].filter(Boolean).join(" ").toLowerCase();
-/* ---- special requests: two forms that send a ready message to the store's WhatsApp ---- */
+/* ---- special requests: two forms that send a ready message to the store's Telegram ---- */
 const reqText=(kind,n,p,m)=>{const D=T[LANG];
  const L=[D.reqWaTitle+" "+(LANG==="ar"?S.name_ar:S.name_en)+" - "+(kind==="book"?D.reqWaBook:D.reqWaCustom),"",D.reqWaName+n,D.reqWaPhone+p,"",(kind==="book"?D.reqWaNeedBook:D.reqWaNeedCustom)+m];
  return L.join("\n")};
-const reqHref=(kind,n,p,m)=>`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(reqText(kind,n,p,m))}`;
+const reqHref=(kind,n,p,m)=>`https://t.me/${S.telegram}?text=${encodeURIComponent(reqText(kind,n,p,m))}`;
 const reqCard=kind=>`<section class="req" data-kind="${kind}">
  <h2 class="reqh">${esc(t(kind==="book"?"reqTitleBook":"reqTitleCustom"))}</h2>
  <p class="reqp">${esc(t(kind==="book"?"reqBodyBook":"reqBodyCustom"))}</p>
@@ -415,7 +415,7 @@ function waText(o,method,paid){
  if(paid)L.push(D.waPaid);
  L.push("",D.waClose);
  return L.join("\n")}
-const waHref=(o,m,paid)=>`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(waText(o,m,paid))}`;
+const waHref=(o,m,paid)=>`https://t.me/${S.telegram}?text=${encodeURIComponent(waText(o,m,paid))}`;
 function payPage(){const o=getOrder();
  if(!o||!o.items||!o.items.length){location.hash="#/cart";return}
  if(o.lang!==LANG){o.lang=LANG;try{localStorage.setItem("order",JSON.stringify(o))}catch(e){}}

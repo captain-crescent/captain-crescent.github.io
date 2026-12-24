@@ -18,7 +18,7 @@
 //  images_ar the Arabic edition covers, same rules as "images". Add it only for a book that
 //            really has an Arabic edition: the card then shows a small AR|EN switch that flips
 //            cover + title + note + description. A book without images_ar shows no switch.
-//  digital   true for a PDF: the file is sent on WhatsApp after the order is confirmed
+//  digital   true for a PDF: the file is sent on Telegram after the order is confirmed
 //  inStock   false to show "غير متاح حالياً" / "Out of stock"
 // ===== pricing extras: each one can be switched off on its own with false =====
 window.STORE_EXTRA = {
@@ -28,9 +28,9 @@ window.STORE_EXTRA = {
 window.STORE = {
   name_ar: "متجر هلال",
   name_en: "Hilal Store",
-  tagline_ar: "تحويل إنستاباي أو فودافون كاش، والملف يوصلك على واتساب بعد تأكيد التحويل",
-  tagline_en: "Pay by InstaPay or Vodafone Cash, and the file reaches you on WhatsApp once the transfer is confirmed",
-  whatsapp: "201030243872",      // orders go here (country code, no +)
+  tagline_ar: "تحويل إنستاباي أو فودافون كاش، والملف يوصلك على تليجرام بعد تأكيد التحويل",
+  tagline_en: "Pay by InstaPay or Vodafone Cash, and the file reaches you on Telegram once the transfer is confirmed",
+  telegram: "Hilallstore",      // the store's Telegram username: links open t.me/<username>
   currency_ar: "ج.م",
   currency_en: "EGP",
   // the day the launch prices end; the higher prices above are what we charge from then on
@@ -73,11 +73,11 @@ window.STORE = {
       label_ar: "كتابين", label_en: "Any two",
       name_ar: "كابتن هلال: اختار أي كتابين",
       name_en: "Captain Crescent: Any Two Books",
-      note_ar: "اختار أي كتابين من الخمسة، والملفات توصلك على واتساب",
-      note_en: "Pick any two of the five books, files arrive on\u00A0WhatsApp",
+      note_ar: "اختار أي كتابين من الخمسة، والملفات توصلك على تليجرام",
+      note_en: "Pick any two of the five books, files arrive on\u00A0Telegram",
       pages_ar: "٣٢ صفحة للكتاب", pages_en: "32 pages per book",
-      desc_ar: "الباقة دي كتابين تختارهم بنفسك من كتب كابتن هلال الخمسة: الأربع قصص وكتاب الأنشطة.\nبتختارهم من القايمة وقت الإضافة، والاختيار بيتسجل في الطلب وبيظهر في رسالة الواتساب مع رقم الطلب، فمفيش لبس في إيه اللي هتستلمه.\nكل كتاب ينفع يتقرأ لوحده، والملفات PDF بتوصلك على واتساب بعد تأكيد التحويل.",
-      desc_en: "Two books you pick yourself from the five Captain Crescent books: the four stories and the activity book.\nYou choose them from the list when you add the bundle, and the choice is saved on the order and shown in the WhatsApp message with the order number, so there is no confusion about what you get.\nEach book reads on its own, and the PDFs arrive on WhatsApp once the transfer is confirmed.",
+      desc_ar: "الباقة دي كتابين تختارهم بنفسك من كتب كابتن هلال الخمسة: الأربع قصص وكتاب الأنشطة.\nبتختارهم من القايمة وقت الإضافة، والاختيار بيتسجل في الطلب وبيظهر في رسالة التليجرام مع رقم الطلب، فمفيش لبس في إيه اللي هتستلمه.\nكل كتاب ينفع يتقرأ لوحده، والملفات PDF بتوصلك على تليجرام بعد تأكيد التحويل.",
+      desc_en: "Two books you pick yourself from the five Captain Crescent books: the four stories and the activity book.\nYou choose them from the list when you add the bundle, and the choice is saved on the order and shown in the Telegram message with the order number, so there is no confusion about what you get.\nEach book reads on its own, and the PDFs arrive on Telegram once the transfer is confirmed.",
       price: 269, oldPrice: null, afterPrice: null,
       images: ["cc-any2v3.jpg"], images_ar: ["cc-any2v3-ar.jpg"], ratio: "800/1034", digital: true, inStock: true },
     { id: "captain-crescent-any3", category: "قصص كوميكس",
@@ -86,11 +86,11 @@ window.STORE = {
       label_ar: "ثلاثة كتب", label_en: "Any three",
       name_ar: "كابتن هلال: اختار أي ثلاثة كتب",
       name_en: "Captain Crescent: Any Three Books",
-      note_ar: "اختار أي ثلاثة من الخمسة، والملفات توصلك على واتساب",
-      note_en: "Pick any three of the five books, files arrive on\u00A0WhatsApp",
+      note_ar: "اختار أي ثلاثة من الخمسة، والملفات توصلك على تليجرام",
+      note_en: "Pick any three of the five books, files arrive on\u00A0Telegram",
       pages_ar: "٣٢ صفحة للكتاب", pages_en: "32 pages per book",
-      desc_ar: "الباقة دي ثلاثة كتب تختارهم بنفسك من كتب كابتن هلال الخمسة: الأربع قصص وكتاب الأنشطة.\nبتختارهم من القايمة وقت الإضافة، والاختيار بيتسجل في الطلب وبيظهر في رسالة الواتساب مع رقم الطلب.\nلو عايز السلسلة كلها، الطقم الكامل أوفر من التلاتة.",
-      desc_en: "Three books you pick yourself from the five Captain Crescent books: the four stories and the activity book.\nYou choose them from the list when you add the bundle, and the choice is saved on the order and shown in the WhatsApp message with the order number.\nIf you want the whole series, the complete set is better value than three.",
+      desc_ar: "الباقة دي ثلاثة كتب تختارهم بنفسك من كتب كابتن هلال الخمسة: الأربع قصص وكتاب الأنشطة.\nبتختارهم من القايمة وقت الإضافة، والاختيار بيتسجل في الطلب وبيظهر في رسالة التليجرام مع رقم الطلب.\nلو عايز السلسلة كلها، الطقم الكامل أوفر من التلاتة.",
+      desc_en: "Three books you pick yourself from the five Captain Crescent books: the four stories and the activity book.\nYou choose them from the list when you add the bundle, and the choice is saved on the order and shown in the Telegram message with the order number.\nIf you want the whole series, the complete set is better value than three.",
       price: 379, oldPrice: null, afterPrice: null,
       images: ["cc-any3v4.jpg"], images_ar: ["cc-any3v4-ar.jpg"], ratio: "800/1034", digital: true, inStock: true },
     { id: "captain-crescent-1", category: "قصص كوميكس",
@@ -163,8 +163,8 @@ window.STORE = {
       note_ar: "ثماني مغامرات مع بيكو، من ٦ لـ ٨ سنوات",
       note_en: "Eight adventures with Pico, for ages 6 to 8",
       pages_ar: "٣٢ صفحة بالألوان", pages_en: "32 full-colour pages",
-      desc_ar: "تعرّف على نور، بنت فضولية عمرها ثماني سنوات، وعلى بيكو، الروبوت الصغير الذي يتعلّم.\nفي ثماني مغامرات قصيرة يكتشف الأطفال ما هو الذكاء الاصطناعي، وكيف يتعلّم من الأمثلة، وكيف يرى ويسمع، ولماذا قد يخطئ.\n• ٨ مغامرات و٨ أنشطة: كل فصل ينتهي بنشاط ممتع وتلميح من بيكو\n• شهادة «مستكشف الذكاء الاصطناعي» في آخر الكتاب، وقائمة كلمات، وأسئلة للكلام مع بعض\n• مناسب للقراءة بصوت عالٍ في البيت والفصل، من ٦ إلى ٨ سنوات\n٣٢ صفحة بالألوان. الملف PDF بيوصلك على واتساب بعد تأكيد التحويل، والسعر للنسخة الواحدة: عربي أو إنجليزي.",
-      desc_en: "Meet Nour, a curious eight-year-old, and Pico, the little robot who is just learning.\nIn eight short adventures, children discover what AI is, how it learns from examples, how it sees and hears, and why it can make mistakes.\n• Eight adventures and eight activities: every chapter ends with a fun activity and a safety tip from Pico\n• An AI Explorer certificate at the end, plus a word list and questions for talking together\n• Perfect for reading aloud, at home and in class, for ages 6 to 8\n32 full-colour pages. The PDF arrives on WhatsApp once the transfer is confirmed, and the price is for one edition: Arabic or English.",
+      desc_ar: "تعرّف على نور، بنت فضولية عمرها ثماني سنوات، وعلى بيكو، الروبوت الصغير الذي يتعلّم.\nفي ثماني مغامرات قصيرة يكتشف الأطفال ما هو الذكاء الاصطناعي، وكيف يتعلّم من الأمثلة، وكيف يرى ويسمع، ولماذا قد يخطئ.\n• ٨ مغامرات و٨ أنشطة: كل فصل ينتهي بنشاط ممتع وتلميح من بيكو\n• شهادة «مستكشف الذكاء الاصطناعي» في آخر الكتاب، وقائمة كلمات، وأسئلة للكلام مع بعض\n• مناسب للقراءة بصوت عالٍ في البيت والفصل، من ٦ إلى ٨ سنوات\n٣٢ صفحة بالألوان. الملف PDF بيوصلك على تليجرام بعد تأكيد التحويل، والسعر للنسخة الواحدة: عربي أو إنجليزي.",
+      desc_en: "Meet Nour, a curious eight-year-old, and Pico, the little robot who is just learning.\nIn eight short adventures, children discover what AI is, how it learns from examples, how it sees and hears, and why it can make mistakes.\n• Eight adventures and eight activities: every chapter ends with a fun activity and a safety tip from Pico\n• An AI Explorer certificate at the end, plus a word list and questions for talking together\n• Perfect for reading aloud, at home and in class, for ages 6 to 8\n32 full-colour pages. The PDF arrives on Telegram once the transfer is confirmed, and the price is for one edition: Arabic or English.",
       price: 149, age_ar: "من ٦ لـ ٨ سنوات", age_en: "Ages 6 to 8", oldPrice: null, images: ["robot-friend-en.jpg"], images_ar: ["robot-friend-ar.jpg"], ratio: "800/1034", inStock: true, digital: true },
     { id: "ekhtar-masirak", category: "كتب أخرى",
       label_ar: "رواية تفاعلية", label_en: "Interactive novel",

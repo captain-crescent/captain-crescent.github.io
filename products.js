@@ -31,6 +31,7 @@ window.STORE = {
   tagline_ar: "تحويل إنستاباي أو فودافون كاش، والملف يوصلك على تليجرام بعد تأكيد التحويل",
   tagline_en: "Pay by InstaPay or Vodafone Cash, and the file reaches you on Telegram once the transfer is confirmed",
   telegram: "Hilallstore",      // the store's Telegram username: links open t.me/<username>
+  whatsapp: "201030243872",      // the WhatsApp number used by the secondary link (no +, country code first)
   currency_ar: "ج.م",
   currency_en: "EGP",
   // the day the launch prices end; the higher prices above are what we charge from then on

@@ -52,6 +52,7 @@ const T={
   reqBodyCustom:"بنعمل صور وأنشطة على مقاس ولادك، بنفس ستايل كتاب الأنشطة. قوللنا عايز إيه، وبنرد عليك بالسعر على تليجرام.",
   reqName:"اسمك", reqPhone:"رقم الموبايل", reqNeedBook:"الكتاب اللي بتدور عليه", reqNeedCustom:"عايز إيه",
   reqSend:"ابعت الطلب على تليجرام", reqErrMsg:"اكتب الطلب في سطرين",
+  reqSendWa:"ابعت الطلب على واتساب", sendProofWa:"بعّت صورة التحويل على واتساب", orWa:"أو واتساب لو تحب", waBuy:"عايز أشتري: ",
   reqWaTitle:"طلب من", reqWaBook:"مش لاقي كتاب", reqWaCustom:"صور وأنشطة",
   reqWaName:"الاسم: ", reqWaPhone:"موبايل: ", reqWaNeedBook:"الكتاب: ", reqWaNeedCustom:"المطلوب: ",
   offerAfter:d=>`بعد ${d}:`,
@@ -69,7 +70,7 @@ const T={
   <p><b>الملف موصلش؟</b> كلّمنا على تليجرام وابعت رقم الطلب، ونبعته تاني.</p>
   <p><b>الملف غلط أو ناقص؟</b> بنبعته صح على طول، من غير أي فلوس زيادة.</p>
   <p><b>الاسترجاع:</b> بيتقرر حالة بحالة على تليجرام، لأن الملف رقمي وبيوصل في نفس اليوم.</p>
-  <p><b>تكلم معانا:</b> تليجرام <a href="https://t.me/${S.telegram}" target="_blank" rel="noopener" dir="ltr">@${S.telegram}</a></p>`
+  <p><b>تكلم معانا:</b> تليجرام <a href="https://t.me/${S.telegram}" target="_blank" rel="noopener" dir="ltr">@${S.telegram}</a> — أو واتساب <a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener" dir="ltr">+${S.whatsapp}</a></p>`
  },
  en:{
   langSwitch:"العربية", langAria:"Change language", edAria:"Edition language",
@@ -113,6 +114,7 @@ const T={
   reqBodyCustom:"We make pictures and activity pages for your child, in the same style as the activity book. Tell us what you need and we reply with the price on Telegram.",
   reqName:"Your name", reqPhone:"Mobile number", reqNeedBook:"Which book are you looking for?", reqNeedCustom:"What do you need?",
   reqSend:"Send the request on Telegram", reqErrMsg:"Write the request in a line or two",
+  reqSendWa:"Send the request on WhatsApp", sendProofWa:"Send the transfer screenshot on WhatsApp", orWa:"or WhatsApp if you prefer", waBuy:"I'd like to buy: ",
   reqWaTitle:"Request from", reqWaBook:"Can't find a book", reqWaCustom:"Pictures and activity pages",
   reqWaName:"Name: ", reqWaPhone:"Mobile: ", reqWaNeedBook:"Book: ", reqWaNeedCustom:"Needed: ",
   offerAfter:d=>`After ${d}:`,
@@ -130,7 +132,7 @@ const T={
   <p><b>File not arrived?</b> Message us on Telegram with the order number, and we send it again.</p>
   <p><b>Wrong or incomplete file?</b> We send the correct one straight away, at no extra cost.</p>
   <p><b>Refunds:</b> decided case by case on Telegram, because the file is digital and arrives the same day.</p>
-  <p><b>Talk to us:</b> Telegram <a href="https://t.me/${S.telegram}" target="_blank" rel="noopener" dir="ltr">@${S.telegram}</a></p>`
+  <p><b>Talk to us:</b> Telegram <a href="https://t.me/${S.telegram}" target="_blank" rel="noopener" dir="ltr">@${S.telegram}</a> — or WhatsApp <a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener" dir="ltr">+${S.whatsapp}</a></p>`
  }};
 const t=k=>{const v=T[LANG][k];return v!==undefined?v:(T.ar[k]!==undefined?T.ar[k]:k)};
 const N=n=>Number(n).toLocaleString(LANG==="ar"?"ar-EG":"en-US");
@@ -261,7 +263,9 @@ const hay=(p,e)=>[p["name_"+e],p["note_"+e],p["label_"+e],p["desc_"+e],e==="ar"?
 const reqText=(kind,n,p,m)=>{const D=T[LANG];
  const L=[D.reqWaTitle+" "+(LANG==="ar"?S.name_ar:S.name_en)+" - "+(kind==="book"?D.reqWaBook:D.reqWaCustom),"",D.reqWaName+n,D.reqWaPhone+p,"",(kind==="book"?D.reqWaNeedBook:D.reqWaNeedCustom)+m];
  return L.join("\n")};
+const waLink=text=>`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`;
 const reqHref=(kind,n,p,m)=>`https://t.me/${S.telegram}?text=${encodeURIComponent(reqText(kind,n,p,m))}`;
+const reqHrefWa=(kind,n,p,m)=>waLink(reqText(kind,n,p,m));
 const reqCard=kind=>`<section class="req" data-kind="${kind}">
  <h2 class="reqh">${esc(t(kind==="book"?"reqTitleBook":"reqTitleCustom"))}</h2>
  <p class="reqp">${esc(t(kind==="book"?"reqBodyBook":"reqBodyCustom"))}</p>
@@ -269,7 +273,7 @@ const reqCard=kind=>`<section class="req" data-kind="${kind}">
   <label for="rn-${kind}">${t("reqName")}</label><input id="rn-${kind}" class="f" data-rf="n" autocomplete="name"><div class="err" data-re="n"></div>
   <label for="rp-${kind}">${t("reqPhone")}</label><input id="rp-${kind}" class="f" data-rf="p" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" dir="ltr"><div class="err" data-re="p"></div>
   <label for="rm-${kind}">${t(kind==="book"?"reqNeedBook":"reqNeedCustom")}</label><textarea id="rm-${kind}" class="f" data-rf="m" rows="3"></textarea><div class="err" data-re="m"></div>
-  <a class="btn w reqsend" href="${reqHref(kind,"","","")}" target="_blank" rel="noopener">${t("reqSend")}</a>
+  <div class="sendrow"><a class="btn w reqsend" href="${reqHref(kind,"","","")}" target="_blank" rel="noopener">${t("reqSend")}</a><a class="btn w reqsendwa" href="${reqHrefWa(kind,"","","")}" target="_blank" rel="noopener">${t("reqSendWa")}</a></div>
  </div></section>`;
 const reqVals=sec=>{const g=k=>{const el=sec.querySelector('[data-rf="'+k+'"]');return el?el.value.trim():""};return {n:g("n"),p:g("p"),m:g("m")}};
 const reqProblem=({n,p,m})=>{const e={};
@@ -327,7 +331,7 @@ function product(id,pe){const p=P(id);if(!p){setMeta({title:t("missing"),desc:t(
  const th=many?`<div class="thumbs">${list.map((x,i)=>`<img class="${i===0?"cur":""}" src="images/${esc(x)}" data-i="${i}" alt="">`).join("")}</div>`:"";
  const lab=addLabel(p);
  app.innerHTML=`<div class="crumb"><a href="#/">${t("home")}</a> › <a href="#/c/${encodeURIComponent(p.category)}">${esc(catName(p.category))}</a></div>
- <div class="pd"><div class="pdw">${img(p,true,ed)}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1 dir="${ed==="ar"?"rtl":"ltr"}" lang="${ed}">${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}<div class="note">${t("digitalNote")}</div><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div>${offerLine(p)}<span id="svl">${saveLine(p)}</span>${price(p)}
+ <div class="pd"><div class="pdw">${img(p,true,ed)}${th}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1 dir="${ed==="ar"?"rtl":"ltr"}" lang="${ed}">${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}<div class="note">${t("digitalNote")} <a class="wanote" href="${waLink(t("waBuy")+pnE(p,ed))}" target="_blank" rel="noopener">${t("orWa")}</a></div><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div>${offerLine(p)}<span id="svl">${saveLine(p)}</span>${price(p)}
  ${p.pick?`<div class="pick" id="pk"><div class="pkh">${esc(t("pickHint")(N(p.pick)))}</div>${(p.pickFrom||[]).map(id=>{const q=P(id);return q?`<label class="pkr"><input type="checkbox" value="${esc(id)}"><span class="pkn"${dirA(pnE(q,LANG))}>${esc(pnE(q,LANG))}</span><span class="pkp">${money(q.price)}</span></label>`:""}).join("")}</div>`:""}
  <div class="row"><div class="qty"><button data-q="-1" aria-label="${t("less")}">−</button><span id="qv">${N(1)}</span><button data-q="1" aria-label="${t("more")}">+</button></div></div>
  <button class="btn y" id="addp" ${ok(p)?"":"disabled"}>${lab}</button>
@@ -382,12 +386,13 @@ document.addEventListener("click",e=>{
  const lg=e.target.closest("[data-l]");if(lg){e.preventDefault();setLang(lg.dataset.l);return}
  const lgb=e.target.closest("#lang");if(lgb){e.preventDefault();setLang(LANG==="ar"?"en":"ar")}});
 document.addEventListener("input",e=>{const sec=e.target.closest(".req");if(!sec)return;
- const v=reqVals(sec),a=sec.querySelector(".reqsend");if(a)a.href=reqHref(sec.dataset.kind,v.n,v.p,v.m);
+ const v=reqVals(sec),a=sec.querySelector(".reqsend"),b=sec.querySelector(".reqsendwa");
+ if(a)a.href=reqHref(sec.dataset.kind,v.n,v.p,v.m);if(b)b.href=reqHrefWa(sec.dataset.kind,v.n,v.p,v.m);
  const k=e.target.dataset.rf,er=k?sec.querySelector('.err[data-re="'+k+'"]'):null;if(er){er.classList.remove("show");er.textContent=""}});
-document.addEventListener("click",e=>{const a=e.target.closest(".reqsend");if(!a)return;const sec=a.closest(".req");if(!sec)return;
+document.addEventListener("click",e=>{const a=e.target.closest(".reqsend,.reqsendwa");if(!a)return;const sec=a.closest(".req");if(!sec)return;
  const v=reqVals(sec);
  if(reqErr(sec,reqProblem(v))){e.preventDefault();return}
- a.href=reqHref(sec.dataset.kind,v.n,v.p,v.m)});
+ a.href=a.classList.contains("reqsendwa")?reqHrefWa(sec.dataset.kind,v.n,v.p,v.m):reqHref(sec.dataset.kind,v.n,v.p,v.m)});
 function checkout(){const L=lines();setMeta({title:t("checkout"),desc:t("checkoutNote"),href:"#/checkout"});
  if(!L.length){location.hash="#/cart";return}
  app.innerHTML=`<h1 class="sec">${t("checkout")}</h1><div class="lay"><form class="box" id="cf" novalidate>
@@ -416,6 +421,7 @@ function waText(o,method,paid){
  L.push("",D.waClose);
  return L.join("\n")}
 const waHref=(o,m,paid)=>`https://t.me/${S.telegram}?text=${encodeURIComponent(waText(o,m,paid))}`;
+const waHrefWa=(o,m,paid)=>waLink(waText(o,m,paid));
 function payPage(){const o=getOrder();
  if(!o||!o.items||!o.items.length){location.hash="#/cart";return}
  if(o.lang!==LANG){o.lang=LANG;try{localStorage.setItem("order",JSON.stringify(o))}catch(e){}}
@@ -429,7 +435,7 @@ function payPage(){const o=getOrder();
   ${ins?`<li>${D.stepInsAddr(esc(ins))}</li>`:`<li>${D.stepGet}</li>`}
   <li>${D.stepSend(amt)}</li>
   <li>${D.stepPdf}</li></ol>
-  <a class="btn w" data-sent target="_blank" rel="noopener" href="${waHref(o,D.pmInsta,true)}">${D.sendProof}</a></div>`;
+  <div class="sendrow"><a class="btn w" data-sent target="_blank" rel="noopener" href="${waHref(o,D.pmInsta,true)}">${D.sendProof}</a><a class="btn w" data-sentwa target="_blank" rel="noopener" href="${waHrefWa(o,D.pmInsta,true)}">${D.sendProofWa}</a></div></div>`;
  const walCard=`<div class="pcard"><div class="pch"><span class="pct">${wprov?esc(wprov):D.wallet}</span></div>
   <p class="pcs">${wprov?D.walletSub(esc(wprov)):D.walletSubPlain}</p>
   ${wnum?`<div class="pval"><bdi dir="ltr">${esc(wnum)}</bdi><button type="button" class="pcopy" data-copy="${esc(wnum)}">${D.copy}</button></div>`:`<div class="pval pending">${D.pending}</div>`}
@@ -438,7 +444,7 @@ function payPage(){const o=getOrder();
   <li>${D.stepSend(amt)}</li>
   <li>${D.stepPdf}</li></ol>
   ${wprov||!wnum?"":`<div class="paynote">${D.walletWarn}</div>`}
-  <a class="btn w" data-sent target="_blank" rel="noopener" href="${waHref(o,D.pmWallet,true)}">${D.sendProof}</a></div>`;
+  <div class="sendrow"><a class="btn w" data-sent target="_blank" rel="noopener" href="${waHref(o,D.pmWallet,true)}">${D.sendProof}</a><a class="btn w" data-sentwa target="_blank" rel="noopener" href="${waHrefWa(o,D.pmWallet,true)}">${D.sendProofWa}</a></div></div>`;
  const cardCard=`<div class="pcard off"><div class="pch"><span class="pct">${D.cardTitle}</span><span class="pcb soon">${D.soon}</span></div>
   <p class="pcs">${D.cardSoon}</p><button class="btn" type="button" disabled>${D.soon}</button></div>`;
  app.innerHTML=`<h1 class="sec">${D.payTitle}</h1><div class="lay"><div>

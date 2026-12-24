@@ -544,3 +544,9 @@ p,h1,h2,h3,h4,li,.t,.d,.pgs,.svl,.ofr,.ofd,.box p,.reqs p{text-wrap:pretty}
 .smpl svg{width:11px;height:11px;flex:none}
 .smpl:focus-visible{outline:2px solid var(--t);outline-offset:2px}
 @media(max-width:759px){.smpl{font-size:10.5px;padding:6px 8px;bottom:7px;inset-inline-start:7px}.smpl svg{width:10px;height:10px}}
+
+/* send row: Telegram and WhatsApp side by side, same size; wraps when the screen is narrow */
+.sendrow{display:flex;gap:8px;flex-wrap:wrap}
+.sendrow .btn{flex:1 1 190px;width:auto;margin:0}
+.note .wanote{font-size:13px;color:var(--t);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.note .wanote:hover{color:var(--t2)}

@@ -6,6 +6,8 @@
 //  note_ar / note_en    one short line for the card
 //  desc_ar / desc_en    longer text for the product page (use \n for a new line)
 //  label_ar / label_en  small tag above the name (optional)
+//  best      a number only for products shown in the "best sellers" strip at the top of the shop
+//            (1 = first). Leave it out for everything else. The strip hides itself when none is set.
 //  price     price in EGP, or null if not decided (product cannot be ordered until set)
 //  oldPrice  only if there is a real previous price, otherwise null (the strike-through shows only then)
 //  afterPrice  the price this book will actually cost after the launch offer ends (see offer_ar/
@@ -47,7 +49,7 @@ window.STORE = {
   categories: ["قصص كوميكس", "كتب أنشطة", "كتب أخرى", "منتجات"],
   categories_en: ["Comic stories", "Activity books", "Other books", "Products"],
   products: [
-    { id: "puzzle-print", category: "منتجات",
+    { id: "puzzle-print", category: "منتجات", best: 1,
       label_ar: "هدية مطبوعة", label_en: "Printed gift",
       name_ar: "بازل مطبوع",
       name_en: "Printed Puzzle",
@@ -56,7 +58,7 @@ window.STORE = {
       desc_ar: "بازل مطبوع بصورة طفلك، واسمه مطبوع معاها. القطع كبيرة وتناسب إيد الطفل الصغير.\nبازل مطبوع مجمّع، صورته رسمة كرتون لطفل، وقطعه كبيرة\nالتفاصيل: السعر ٣٩٩ ج.م · المقاس — يتأكد مع الطلب على تليجرام أو واتساب · الاسم — مطبوع على البازل · الصورة — رسمة كرتون أو صورة حقيقية\nإيه اللي جواه: صورة الطفل هي صورة البازل · الاسم مطبوع مع الصورة · قطع كبيرة سهلة على إيد الطفل\nشكل الصورة: رسمة كرتون — بنحوّل صورة الطفل لرسمة بنفس ستايل الحكاية · صورة حقيقية — بنستخدم صورة الطفل زي ما هي، من غير تحويل\nفي الحالتين الاسم مطبوع على المنتج، والاختيار بيتم وقت الطلب على تليجرام أو واتساب.\nالصورة تتبعت على تليجرام أو واتساب: بعد الطلب ابعت صورة الطفل، وقول تحبها رسمة كرتون ولا صورة حقيقية.",
       desc_en: "A printed puzzle with your child's photo, with their name printed alongside it. The pieces are large and fit a small child's hand.\nA printed puzzle, assembled: its picture is a cartoon drawing of a boy, and its pieces are large.\nDetails: Price 399 EGP · Size — confirmed with the order on Telegram or WhatsApp · Name — printed on the puzzle · Picture — cartoon drawing or a real photo\nWhat's in it: the child's photo is the puzzle picture · the name is printed with the photo · large pieces, easy for a child's hand\nPicture style: cartoon drawing — we turn the child's photo into a drawing in the story's own style · real photo — we use the child's photo as it is, with no conversion\nIn both cases the name is printed on the product, and the choice is made with the order on Telegram or WhatsApp.\nSend the photo on Telegram or WhatsApp: after ordering, send the child's photo and say whether you want it as a cartoon drawing or a real photo.",
       price: 399, oldPrice: null, ratio: "800/1034", inStock: true, digital: false, printed: true,
-      images: ["puzzle-print-v3.jpg"], webp: { "puzzle-print-v3.jpg": ["puzzle-print-v3-480b.webp", "puzzle-print-v3-800.webp"] } },
+      images: ["puzzle-print-v4.jpg"], webp: { "puzzle-print-v4.jpg": ["puzzle-print-v4-480b.webp", "puzzle-print-v4-800.webp"] } },
     { id: "sharks-playbook", category: "كتب أخرى",
       label_ar: "دليل المؤسس", label_en: "A founder's guide",
       name_ar: "عقل القروش",
@@ -67,7 +69,7 @@ window.STORE = {
       desc_en: "12 million EGP ÷ 25% = what? Solve it and you have started to think like a Shark.\nThe investor is not negotiating the amount. They are negotiating the price of your company. This book walks that arithmetic step by step, from the first offer on the table to the last deal of the season, using the numbers that were said on screen.\n• The cheque stays, the stake moves: how the same cheque can be two different prices, and why the stake is what changes in most deals\n• The price, not the amount: pre-money, post-money, dilution, and the three steps that turn any offer into a valuation\n• The language of the deal: 28 terms, each with a plain explanation and a line of how it is said in the episodes\n• The five formulas: valuation, margin, ROI, runway and break-even, each with a worked example\n• Real deals, read by the numbers: Helpoo, Tap Tag, Makkook AI, Al Ahram and Nutrifits, priced from the broadcast, not from the headline\n• Seven rules for the beginner, an appendix for building your own analysis, and an exercise on the same cheque at a different price\n• Sources at the back: 19 broadcasts with links and timestamps, so you can check any figure yourself\nFull-colour design.\nAn independent educational work, not affiliated with the show or its producers, and not investment advice.",
       price: 149, oldPrice: null, ratio: "800/1034", inStock: true, digital: true,
       images: ["cheque-en-navy.jpg"], images_ar: ["aql-ar.jpg"] },
-    { id: "captain-crescent-set", category: "قصص كوميكس",
+    { id: "captain-crescent-set", category: "قصص كوميكس", best: 2,
       bundleOf: ["captain-crescent-1","captain-crescent-2","captain-crescent-3","captain-crescent-4","captain-crescent-activity"],
       label_ar: "السلسلة كاملة", label_en: "Complete set",
       name_ar: "كابتن هلال: السلسلة\u00a0الكاملة،\u00a0٥\u00a0كتب",
@@ -177,7 +179,7 @@ window.STORE = {
       desc_ar: "تعرّف على نور، بنت فضولية عمرها ثماني سنوات، وعلى بيكو، الروبوت الصغير الذي يتعلّم.\nفي ثماني مغامرات قصيرة يكتشف الأطفال ما هو الذكاء الاصطناعي، وكيف يتعلّم من الأمثلة، وكيف يرى ويسمع، ولماذا قد يخطئ.\n• ٨ مغامرات و٨ أنشطة: كل فصل ينتهي بنشاط ممتع وتلميح من بيكو\n• شهادة «مستكشف الذكاء الاصطناعي» في آخر الكتاب، وقائمة كلمات، وأسئلة للكلام مع بعض\n• مناسب للقراءة بصوت عالٍ في البيت والفصل، من ٦ إلى ٨ سنوات\n٣٢ صفحة بالألوان. الملف PDF بيوصلك على تليجرام أو واتساب بعد تأكيد التحويل، والسعر للنسخة الواحدة: عربي أو إنجليزي.",
       desc_en: "Meet Nour, a curious eight-year-old, and Pico, the little robot who is just learning.\nIn eight short adventures, children discover what AI is, how it learns from examples, how it sees and hears, and why it can make mistakes.\n• Eight adventures and eight activities: every chapter ends with a fun activity and a safety tip from Pico\n• An AI Explorer certificate at the end, plus a word list and questions for talking together\n• Perfect for reading aloud, at home and in class, for ages 6 to 8\n32 full-colour pages. The PDF arrives on Telegram or WhatsApp once the transfer is confirmed, and the price is for one edition: Arabic or English.",
       price: 149, age_ar: "من ٦ لـ ٨ سنوات", age_en: "Ages 6 to 8", oldPrice: null, images: ["robot-friend-en.jpg"], images_ar: ["robot-friend-ar.jpg"], ratio: "800/1034", inStock: true, digital: true },
-    { id: "ekhtar-masirak", category: "كتب أخرى",
+    { id: "ekhtar-masirak", category: "كتب أخرى", best: 3,
       label_ar: "رواية تفاعلية", label_en: "Interactive novel",
       name_ar: "اختار مصيرك المالي",
       name_en: "Choose Your Financial Destiny",

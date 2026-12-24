@@ -14,7 +14,7 @@ const T={
   langSwitch:"English", langAria:"تغيير اللغة", edAria:"لغة النسخة",
   edReset:"كل الكروت رجعت للنسخة العربية", edShortA:"عربي", edShortE:"إنجليزي", edLongA:"نسخة عربية", edLongE:"نسخة إنجليزية",
   all:"الكل", searchPh:"ابحث عن منتج", searchAria:"بحث", cartAria:"السلة",
-  allProducts:"كل المنتجات", searchFor:q=>`نتائج البحث عن «⁨${q}⁩»`,
+  allProducts:"كل المنتجات", bestsellers:"مختارات المتجر", searchFor:q=>`نتائج البحث عن «⁨${q}⁩»`,
   noMatch:"مفيش منتجات مطابقة.", browseAll:"شوف كل المنتجات",
   add:"أضف للسلة", added:"اتضاف للسلة", addedDone:"تمت الإضافة",
   notAvailable:"غير متاح حالياً", priceSoon:"السعر يُحدد قريباً", soon:"قريباً",
@@ -79,7 +79,7 @@ const T={
   langSwitch:"العربية", langAria:"Change language", edAria:"Edition language",
   edReset:"All cards are back to English", edShortA:"Arabic", edShortE:"English", edLongA:"Arabic edition", edLongE:"English edition",
   all:"All", searchPh:"Search products", searchAria:"Search", cartAria:"Cart",
-  allProducts:"All products", searchFor:q=>`Search results for “⁨${q}⁩”`,
+  allProducts:"All products", bestsellers:"Store picks", searchFor:q=>`Search results for “⁨${q}⁩”`,
   noMatch:"No matching products.", browseAll:"Browse all products",
   add:"Add to cart", added:"Added to cart", addedDone:"Added",
   notAvailable:"Out of stock", priceSoon:"Price coming soon", soon:"Soon",
@@ -316,7 +316,9 @@ function home(cat,q){
   desc:q?t("searchFor")(q):(LANG==="ar"?S.hero.sub_ar:S.hero.sub_en),
   img:(q||cat)?DEFAULT_IMG:(S.products[0]&&S.products[0].images?S.products[0].images[0]:DEFAULT_IMG),
   href:q?"#/s/"+encodeURIComponent(q):cat?"#/c/"+encodeURIComponent(cat):""});
- app.innerHTML=hero+`<h1 class="sec">${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h1>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st)).join("")}</div>`:empty(I_SEARCH,t("noMatch"),`<a class="btn" href="#/">${t("browseAll")}</a>`))+((!q&&!cat)?`<div class="reqs">${reqCard("book")}${reqCard("custom")}</div>`:"");}
+ const best=(!q&&!cat)?S.products.filter(p=>p.best).sort((a,b)=>a.best-b.best):[];
+ const bestBlock=best.length?`<section class="bsec"><h2 class="sec bh">${t("bestsellers")}</h2><div class="grid">${best.map((p,i)=>card(p,i,false)).join("")}</div></section>`:"";
+ app.innerHTML=hero+bestBlock+`<h1 class="sec">${h} <small style="color:#888;font-weight:400">(${N(L.length)})</small></h1>`+(L.length?`<div class="grid${L.length===6?" six":""}">${L.map((p,i)=>card(p,i,st)).join("")}</div>`:empty(I_SEARCH,t("noMatch"),`<a class="btn" href="#/">${t("browseAll")}</a>`))+((!q&&!cat)?`<div class="reqs">${reqCard("book")}${reqCard("custom")}</div>`:"");}
 /* add-on: one suggestion, offered once. It appears only while the cart holds a single line, so it
    cannot turn into a chain of upsells, and it is always the book's own price, never a special one. */
 const addonPick=()=>{if(!X.addon)return null;const L=lines();if(L.length!==1||L[0].q>1)return null;

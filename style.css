@@ -576,3 +576,12 @@ footer .soc{margin:14px 0 6px}
 .socrow{display:flex;flex-direction:column;align-items:center;gap:10px;margin:20px 0 6px;text-align:center}
 .soclbl{font-size:13px;color:var(--m);font-weight:600}
 @media(max-width:360px){.sic{padding:0 10px 0 9px;gap:6px}.sic .hd,.sic{font-size:12px}}
+
+/* ===== best sellers strip at the top of the shop ===== */
+.bsec{position:relative;margin:2px 0 26px;padding:0 0 22px;border-bottom:1px solid #e8e1d2}
+.bsec .bh{display:flex;align-items:center;gap:9px}
+.bsec .bh::before{content:"";width:9px;height:9px;border-radius:50%;background:#F2B441;box-shadow:0 0 0 4px rgba(242,180,65,.16);flex:0 0 auto}
+.bsec .grid{margin-top:14px}
+@media(min-width:760px){.bsec{margin:4px 0 34px;padding-bottom:28px}}
+@media(min-width:760px){.bsec .grid{grid-template-columns:repeat(auto-fill,minmax(220px,240px))}}
+@media(min-width:1100px){.bsec .grid{grid-template-columns:repeat(auto-fill,minmax(180px,206px))}}

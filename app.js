@@ -413,7 +413,7 @@ document.addEventListener("input",e=>{const sec=e.target.closest(".req");if(!sec
  const k=e.target.dataset.rf,er=k?sec.querySelector('.err[data-re="'+k+'"]'):null;if(er){er.classList.remove("show");er.textContent=""}});
 document.addEventListener("click",e=>{const a=e.target.closest(".reqsend,.reqsendwa");if(!a)return;const sec=a.closest(".req");if(!sec)return;
  const v=reqVals(sec);
- if(a.getAttribute("aria-disabled")==="true"||reqErr(sec,reqProblem(v))){e.preventDefault();return}
+ const bad=reqErr(sec,reqProblem(v));if(bad||a.getAttribute("aria-disabled")==="true"){e.preventDefault();return}
  a.href=a.classList.contains("reqsendwa")?reqHrefWa(sec.dataset.kind,v.n,v.p,v.m):reqHref(sec.dataset.kind,v.n,v.p,v.m)});
 function checkout(){const L=lines();setMeta({title:t("checkout"),desc:t("checkoutNote"),href:"#/checkout"});
  if(!L.length){location.hash="#/cart";return}

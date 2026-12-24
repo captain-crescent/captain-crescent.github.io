@@ -354,8 +354,6 @@ html[lang="ar"] .psteps li::before{content:counter(ps,arabic-indic)}
 .reqf label:first-child{margin-top:0}
 .req .err{min-height:0;padding:0;transition:opacity .2s var(--e)}
 .req .err.show{min-height:22px;padding-top:6px}
-.req .reqsend{margin-top:14px;background:#168a4a;color:#fff}
-.req .reqsend:hover{background:#127a41}
 @media(min-width:760px){.reqs{grid-template-columns:1fr 1fr;gap:20px}}
 
 /* ---- v38: launch price line (current price now, the higher price from the date) ---- */
@@ -403,8 +401,8 @@ input.f,select.f,textarea.f{background:var(--w);border-color:#DCD5C6}
 .btn:hover{background:var(--t2)}
 .btn.y{background:var(--t);color:#fff}
 .btn.y:hover{background:var(--t2)}
-.btn.w,.req .reqsend{background:var(--t);color:#fff}
-.btn.w:hover,.req .reqsend:hover{background:var(--t2)}
+.btn.w{background:var(--t);color:#fff}
+.btn.w:hover{background:var(--t2)}
 .btn[disabled],.pcard.off .btn[disabled]{background:var(--s);color:#8A8375}
 .card .btn{background:var(--g);color:#fff;box-shadow:none}
 .card .btn:hover{background:var(--g2);color:#fff}
@@ -552,14 +550,14 @@ p,h1,h2,h3,h4,li,.t,.d,.pgs,.svl,.ofr,.ofd,.box p,.reqs p{text-wrap:pretty}
 /* send block: small heading + Telegram and WhatsApp buttons on the same grid as the fields */
 .sendblock{margin:24px 0 16px}
 .sendh{font-size:13px;font-weight:600;color:#6E6A5F;margin:0 0 10px}
-.sendrow{display:flex;gap:12px;flex-wrap:nowrap}
+.sendrow{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
 .btn.sg{flex:1 1 0;width:auto;height:52px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:700;color:#fff;border:0;box-shadow:none;letter-spacing:0}
 .btn.sg svg{width:19px;height:19px;flex:0 0 19px;display:block}
 .btn.sg.tg{background:#229ED9}
 .btn.sg.tg:hover{background:#1B8BC0}
 .btn.sg.wa{background:#128C7E}
 .btn.sg.wa:hover{background:#0F776B}
-.btn.sg:focus-visible{outline:3px solid rgba(0,0,0,.35);outline-offset:2px}
+.btn.sg:focus-visible{outline:2px solid var(--t);outline-offset:2px}
 .btn.sg:active{transform:scale(.985);filter:brightness(.95)}
 .btn.sg.is-off,.btn.sg.is-off:hover,.btn.sg.is-off:active{background:#E9E4D9;color:#9C9689;opacity:1;filter:none;cursor:not-allowed;transform:none;box-shadow:none}
 @media(max-width:600px){.sendrow{flex-direction:row;gap:8px}.btn.sg{width:auto;height:48px;flex:1 1 0;padding:0 8px;gap:6px;font-size:13px;white-space:nowrap}}

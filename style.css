@@ -585,3 +585,5 @@ footer .soc{margin:14px 0 6px}
 @media(min-width:760px){.bsec{margin:4px 0 34px;padding-bottom:28px}}
 @media(min-width:760px){.bsec .grid{grid-template-columns:repeat(auto-fill,minmax(220px,240px))}}
 @media(min-width:1100px){.bsec .grid{grid-template-columns:repeat(auto-fill,minmax(180px,206px))}}
+.mkc{margin:10px 2px 0;font-size:13px;line-height:1.5;color:#7b7466;text-align:center}
+@media(min-width:760px){.mkc{font-size:13px}}

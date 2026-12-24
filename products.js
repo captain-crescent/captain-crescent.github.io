@@ -8,6 +8,8 @@
 //  label_ar / label_en  small tag above the name (optional)
 //  best      a number only for products shown in the "best sellers" strip at the top of the shop
 //            (1 = first). Leave it out for everything else. The strip hides itself when none is set.
+//  mockup_ar / mockup_en  a small caption under the product photo, for a design mock-up that is not a
+//            photograph of a finished product (e.g. "Personalization example"). Leave it out otherwise.
 //  price     price in EGP, or null if not decided (product cannot be ordered until set)
 //  oldPrice  only if there is a real previous price, otherwise null (the strike-through shows only then)
 //  afterPrice  the price this book will actually cost after the launch offer ends (see offer_ar/
@@ -57,6 +59,7 @@ window.STORE = {
       note_en: "A puzzle with your child's photo and name printed on it, in pieces big enough for small hands",
       desc_ar: "بازل مطبوع بصورة طفلك، واسمه مطبوع معاها. القطع كبيرة وتناسب إيد الطفل الصغير.\nبازل مطبوع مجمّع، صورته رسمة كرتون لطفل، وقطعه كبيرة\nالتفاصيل: السعر ٣٩٩ ج.م · المقاس — يتأكد مع الطلب على تليجرام أو واتساب · الاسم — مطبوع على البازل · الصورة — رسمة كرتون أو صورة حقيقية\nإيه اللي جواه: صورة الطفل هي صورة البازل · الاسم مطبوع مع الصورة · قطع كبيرة سهلة على إيد الطفل\nشكل الصورة: رسمة كرتون — بنحوّل صورة الطفل لرسمة بنفس ستايل الحكاية · صورة حقيقية — بنستخدم صورة الطفل زي ما هي، من غير تحويل\nفي الحالتين الاسم مطبوع على المنتج، والاختيار بيتم وقت الطلب على تليجرام أو واتساب.\nالصورة تتبعت على تليجرام أو واتساب: بعد الطلب ابعت صورة الطفل، وقول تحبها رسمة كرتون ولا صورة حقيقية.",
       desc_en: "A printed puzzle with your child's photo, with their name printed alongside it. The pieces are large and fit a small child's hand.\nA printed puzzle, assembled: its picture is a cartoon drawing of a boy, and its pieces are large.\nDetails: Price 399 EGP · Size — confirmed with the order on Telegram or WhatsApp · Name — printed on the puzzle · Picture — cartoon drawing or a real photo\nWhat's in it: the child's photo is the puzzle picture · the name is printed with the photo · large pieces, easy for a child's hand\nPicture style: cartoon drawing — we turn the child's photo into a drawing in the story's own style · real photo — we use the child's photo as it is, with no conversion\nIn both cases the name is printed on the product, and the choice is made with the order on Telegram or WhatsApp.\nSend the photo on Telegram or WhatsApp: after ordering, send the child's photo and say whether you want it as a cartoon drawing or a real photo.",
+      mockup_ar: "صورة توضيحية للتخصيص", mockup_en: "Personalization example",
       price: 399, oldPrice: null, ratio: "800/1034", inStock: true, digital: false, printed: true,
       images: ["puzzle-print-v4.jpg"], webp: { "puzzle-print-v4.jpg": ["puzzle-print-v4-480b.webp", "puzzle-print-v4-800.webp"] } },
     { id: "sharks-playbook", category: "كتب أخرى",

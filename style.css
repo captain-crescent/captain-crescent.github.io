@@ -553,10 +553,10 @@ p,h1,h2,h3,h4,li,.t,.d,.pgs,.svl,.ofr,.ofd,.box p,.reqs p{text-wrap:pretty}
 .sendrow{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
 .btn.sg{flex:1 1 0;width:auto;height:52px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:700;color:#fff;border:0;box-shadow:none;letter-spacing:0}
 .btn.sg svg{width:19px;height:19px;flex:0 0 19px;display:block}
-.btn.sg.tg{background:#229ED9}
-.btn.sg.tg:hover{background:#1B8BC0}
-.btn.sg.wa{background:#128C7E}
-.btn.sg.wa:hover{background:#0F776B}
+.btn.sg.tg{background:#137BA8}
+.btn.sg.tg:hover{background:#0F6E9A}
+.btn.sg.wa{background:#0F776B}
+.btn.sg.wa:hover{background:#0C6459}
 .btn.sg:focus-visible{outline:2px solid var(--t);outline-offset:2px}
 .btn.sg:active{transform:scale(.985);filter:brightness(.95)}
 .btn.sg.is-off,.btn.sg.is-off:hover,.btn.sg.is-off:active{background:#E9E4D9;color:#9C9689;opacity:1;filter:none;cursor:not-allowed;transform:none;box-shadow:none}

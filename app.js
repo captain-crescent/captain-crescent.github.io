@@ -53,6 +53,7 @@ const T={
   reqName:"اسمك", reqPhone:"رقم الموبايل", reqNeedBook:"الكتاب اللي بتدور عليه", reqNeedCustom:"عايز إيه",
   reqSend:"ابعت الطلب على تليجرام", reqErrMsg:"اكتب الطلب في سطرين",
   reqSendWa:"ابعت الطلب على واتساب", sendProofWa:"بعّت صورة التحويل على واتساب", orWa:"أو واتساب لو تحب", waBuy:"عايز أشتري: ",
+  sendHead:"ابعت الطلب على", paySendHead:"ابعت صورة التحويل على", tg:"تليجرام", wa:"واتساب",
   reqWaTitle:"طلب من", reqWaBook:"مش لاقي كتاب", reqWaCustom:"صور وأنشطة",
   reqWaName:"الاسم: ", reqWaPhone:"موبايل: ", reqWaNeedBook:"الكتاب: ", reqWaNeedCustom:"المطلوب: ",
   offerAfter:d=>`بعد ${d}:`,
@@ -115,6 +116,7 @@ const T={
   reqName:"Your name", reqPhone:"Mobile number", reqNeedBook:"Which book are you looking for?", reqNeedCustom:"What do you need?",
   reqSend:"Send the request on Telegram", reqErrMsg:"Write the request in a line or two",
   reqSendWa:"Send the request on WhatsApp", sendProofWa:"Send the transfer screenshot on WhatsApp", orWa:"or WhatsApp if you prefer", waBuy:"I'd like to buy: ",
+  sendHead:"Send your order on", paySendHead:"Send the transfer screenshot on", tg:"Telegram", wa:"WhatsApp",
   reqWaTitle:"Request from", reqWaBook:"Can't find a book", reqWaCustom:"Pictures and activity pages",
   reqWaName:"Name: ", reqWaPhone:"Mobile: ", reqWaNeedBook:"Book: ", reqWaNeedCustom:"Needed: ",
   offerAfter:d=>`After ${d}:`,
@@ -250,6 +252,8 @@ let stagger=true;
 const pageE=(p,e)=>p["pages_"+e]||p["pages_"+LANG]||"";
 const addLabel=p=>p.inStock===false?t("notAvailable"):p.price==null?t("priceSoon"):t("add");
 const edPill=(p,e,tag)=>`<${tag} class="csw"${tag==="button"?` type="button" data-ed="${esc(p.id)}"`:` href="#/p/${esc(p.id)}/${e==="ar"?"en":"ar"}"`} aria-label="${t("edAria")}"><span class="${e==="ar"?"on":""}">عربي</span><i>/</i><span class="${e==="en"?"on":""}">EN</span></${tag}>`;
+const SVG_TG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
+const SVG_WA='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.49-8.42"/></svg>';
 const SMPIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>';
 function card(p,i,st,eo){const e=eo||((switchOK(p)&&CARDV[p.id])||LANG),h=`#/p/${esc(p.id)}${switchOK(p)?"/"+e:""}`;
  const smp=p.sample?`<button type="button" class="smpl" data-smp="${esc(p.id)}" data-smped="${e}" aria-label="${esc(t("readSample"))}">${SMPIC}${esc(t("readSampleShort"))}</button>`:"";
@@ -273,7 +277,7 @@ const reqCard=kind=>`<section class="req" data-kind="${kind}">
   <label for="rn-${kind}">${t("reqName")}</label><input id="rn-${kind}" class="f" data-rf="n" autocomplete="name"><div class="err" data-re="n"></div>
   <label for="rp-${kind}">${t("reqPhone")}</label><input id="rp-${kind}" class="f" data-rf="p" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" dir="ltr"><div class="err" data-re="p"></div>
   <label for="rm-${kind}">${t(kind==="book"?"reqNeedBook":"reqNeedCustom")}</label><textarea id="rm-${kind}" class="f" data-rf="m" rows="3"></textarea><div class="err" data-re="m"></div>
-  <div class="sendrow"><a class="btn w reqsend" href="${reqHref(kind,"","","")}" target="_blank" rel="noopener">${t("reqSend")}</a><a class="btn w reqsendwa" href="${reqHrefWa(kind,"","","")}" target="_blank" rel="noopener">${t("reqSendWa")}</a></div>
+  <div class="sendblock"><div class="sendh">${t("sendHead")}</div><div class="sendrow"><a class="btn sg tg reqsend is-off" aria-disabled="true" href="${reqHref(kind,"","","")}" target="_blank" rel="noopener">${SVG_TG}<span>${t("tg")}</span></a><a class="btn sg wa reqsendwa is-off" aria-disabled="true" href="${reqHrefWa(kind,"","","")}" target="_blank" rel="noopener">${SVG_WA}<span>${t("wa")}</span></a></div></div>
  </div></section>`;
 const reqVals=sec=>{const g=k=>{const el=sec.querySelector('[data-rf="'+k+'"]');return el?el.value.trim():""};return {n:g("n"),p:g("p"),m:g("m")}};
 const reqProblem=({n,p,m})=>{const e={};
@@ -388,10 +392,12 @@ document.addEventListener("click",e=>{
 document.addEventListener("input",e=>{const sec=e.target.closest(".req");if(!sec)return;
  const v=reqVals(sec),a=sec.querySelector(".reqsend"),b=sec.querySelector(".reqsendwa");
  if(a)a.href=reqHref(sec.dataset.kind,v.n,v.p,v.m);if(b)b.href=reqHrefWa(sec.dataset.kind,v.n,v.p,v.m);
+ const off=Object.keys(reqProblem(v)).length>0;
+ [a,b].forEach(x=>{if(!x)return;x.classList.toggle("is-off",off);x.setAttribute("aria-disabled",off?"true":"false")});
  const k=e.target.dataset.rf,er=k?sec.querySelector('.err[data-re="'+k+'"]'):null;if(er){er.classList.remove("show");er.textContent=""}});
 document.addEventListener("click",e=>{const a=e.target.closest(".reqsend,.reqsendwa");if(!a)return;const sec=a.closest(".req");if(!sec)return;
  const v=reqVals(sec);
- if(reqErr(sec,reqProblem(v))){e.preventDefault();return}
+ if(a.getAttribute("aria-disabled")==="true"||reqErr(sec,reqProblem(v))){e.preventDefault();return}
  a.href=a.classList.contains("reqsendwa")?reqHrefWa(sec.dataset.kind,v.n,v.p,v.m):reqHref(sec.dataset.kind,v.n,v.p,v.m)});
 function checkout(){const L=lines();setMeta({title:t("checkout"),desc:t("checkoutNote"),href:"#/checkout"});
  if(!L.length){location.hash="#/cart";return}
@@ -435,7 +441,7 @@ function payPage(){const o=getOrder();
   ${ins?`<li>${D.stepInsAddr(esc(ins))}</li>`:`<li>${D.stepGet}</li>`}
   <li>${D.stepSend(amt)}</li>
   <li>${D.stepPdf}</li></ol>
-  <div class="sendrow"><a class="btn w" data-sent target="_blank" rel="noopener" href="${waHref(o,D.pmInsta,true)}">${D.sendProof}</a><a class="btn w" data-sentwa target="_blank" rel="noopener" href="${waHrefWa(o,D.pmInsta,true)}">${D.sendProofWa}</a></div></div>`;
+  <div class="sendblock"><div class="sendh">${D.paySendHead}</div><div class="sendrow"><a class="btn sg tg" data-sent target="_blank" rel="noopener" href="${waHref(o,D.pmInsta,true)}">${SVG_TG}<span>${D.tg}</span></a><a class="btn sg wa" data-sentwa target="_blank" rel="noopener" href="${waHrefWa(o,D.pmInsta,true)}">${SVG_WA}<span>${D.wa}</span></a></div></div></div>`;
  const walCard=`<div class="pcard"><div class="pch"><span class="pct">${wprov?esc(wprov):D.wallet}</span></div>
   <p class="pcs">${wprov?D.walletSub(esc(wprov)):D.walletSubPlain}</p>
   ${wnum?`<div class="pval"><bdi dir="ltr">${esc(wnum)}</bdi><button type="button" class="pcopy" data-copy="${esc(wnum)}">${D.copy}</button></div>`:`<div class="pval pending">${D.pending}</div>`}
@@ -444,7 +450,7 @@ function payPage(){const o=getOrder();
   <li>${D.stepSend(amt)}</li>
   <li>${D.stepPdf}</li></ol>
   ${wprov||!wnum?"":`<div class="paynote">${D.walletWarn}</div>`}
-  <div class="sendrow"><a class="btn w" data-sent target="_blank" rel="noopener" href="${waHref(o,D.pmWallet,true)}">${D.sendProof}</a><a class="btn w" data-sentwa target="_blank" rel="noopener" href="${waHrefWa(o,D.pmWallet,true)}">${D.sendProofWa}</a></div></div>`;
+  <div class="sendblock"><div class="sendh">${D.paySendHead}</div><div class="sendrow"><a class="btn sg tg" data-sent target="_blank" rel="noopener" href="${waHref(o,D.pmWallet,true)}">${SVG_TG}<span>${D.tg}</span></a><a class="btn sg wa" data-sentwa target="_blank" rel="noopener" href="${waHrefWa(o,D.pmWallet,true)}">${SVG_WA}<span>${D.wa}</span></a></div></div></div>`;
  const cardCard=`<div class="pcard off"><div class="pch"><span class="pct">${D.cardTitle}</span><span class="pcb soon">${D.soon}</span></div>
   <p class="pcs">${D.cardSoon}</p><button class="btn" type="button" disabled>${D.soon}</button></div>`;
  app.innerHTML=`<h1 class="sec">${D.payTitle}</h1><div class="lay"><div>

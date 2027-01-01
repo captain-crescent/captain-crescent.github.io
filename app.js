@@ -141,6 +141,9 @@ const T={
   <p><b>Talk to us:</b> Telegram <a href="https://t.me/${S.telegram}" target="_blank" rel="noopener" dir="ltr">@${S.telegram}</a> — or WhatsApp <a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener" dir="ltr">+${S.whatsapp}</a></p>`
  }};
 const t=k=>{const v=T[LANG][k];return v!==undefined?v:(T.ar[k]!==undefined?T.ar[k]:k)};
+Object.assign(T.ar,{trustT:"تشتري وانت مطمّن",trust1:"الملف بيوصلك على تليجرام أو واتساب بعد تأكيد التحويل.",trust2:"لو الملف موصلش، كلّمنا برقم الطلب ونبعته تاني.",trust3:"لو الملف غلط أو ناقص، بنبعت النسخة الصح من غير أي فلوس زيادة.",faqT:"أسئلة بتتكرر",q1:"الملف بيوصل إمتى؟",a1:"بعد تأكيد التحويل مباشرة، على تليجرام أو واتساب.",q2:"لو الملف موصلش أو ناقص؟",a2:"كلّمنا على واتساب أو تليجرام برقم الطلب، ونبعته تاني أو نبعت النسخة الصح.",q3:"بقرأ الكتاب إزاي؟",a3:"ملف PDF يفتح على الموبايل أو التابلت أو الكمبيوتر."});
+Object.assign(T.en,{trustT:"Buy with confidence",trust1:"The file arrives on Telegram or WhatsApp once the transfer is confirmed.",trust2:"If it doesn't arrive, message us with the order number and we send it again.",trust3:"If the file is wrong or incomplete, we send the correct one at no extra cost.",faqT:"Common questions",q1:"When does the file arrive?",a1:"Right after the transfer is confirmed, on Telegram or WhatsApp.",q2:"What if it doesn't arrive or is incomplete?",a2:"Message us on WhatsApp or Telegram with the order number and we resend it.",q3:"How do I read the book?",a3:"It's a PDF that opens on your phone, tablet or computer."});
+const trustBlock=()=>`<div class="pdtrust"><div class="pdt-h">${t("trustT")}</div><ul class="pdt-l"><li>${t("trust1")}</li><li>${t("trust2")}</li><li>${t("trust3")}</li></ul><div class="pdt-h">${t("faqT")}</div><details class="pdt-q"><summary>${t("q1")}</summary><p>${t("a1")}</p></details><details class="pdt-q"><summary>${t("q2")}</summary><p>${t("a2")}</p></details><details class="pdt-q"><summary>${t("q3")}</summary><p>${t("a3")}</p></details></div>`;
 const N=n=>Number(n).toLocaleString(LANG==="ar"?"ar-EG":"en-US");
 const money=n=>LANG==="ar"?("\u200F"+N(n)+"\u00A0"+S.currency_ar+".\u200F"):(N(n)+"\u00A0"+S.currency_en);
 const PROV={ar:{"فودافون كاش":"فودافون كاش","أورنج كاش":"أورنج كاش","اتصالات كاش":"اتصالات كاش","وي باي":"وي باي"},en:{"فودافون كاش":"Vodafone Cash","أورنج كاش":"Orange Cash","اتصالات كاش":"Etisalat Cash","وي باي":"WE Pay"}};
@@ -333,7 +336,7 @@ let stickyBtn=null;
 const stickyCheck=()=>{const sb=$("#sbar");const root=document.documentElement;
  if(!stickyBtn){sb.classList.remove("show");root.classList.remove("sbaron");return}
  const top=$(".top");const hh=top?top.offsetHeight:0;
- const s=stickyBtn.getBoundingClientRect().top<hh+4;
+ const rb=stickyBtn.getBoundingClientRect();const s=rb.top<hh+4||(innerWidth<760&&rb.bottom>innerHeight-8);
  if(sb.classList.contains("show")!==s){sb.classList.toggle("show",s);sb.setAttribute("aria-hidden",s?"false":"true");root.classList.toggle("sbaron",s)}};
 /* free sample: the approved pages, rendered as images and read inside the page. No PDF, no download. */
 function sampleOverlay(p,ed){
@@ -361,7 +364,7 @@ function product(id,pe){const p=P(id);if(!p){setMeta({title:t("missing"),desc:t(
  <div class="pd"><div class="pdw">${img(p,true,ed)}${th}${mockE(p,ed)?`<div class="mkc"${dirX(mockE(p,ed))}>${esc(mockE(p,ed))}</div>`:""}</div><div class="box">${switchOK(p)?edPill(p,ed,"a"):""}${labelE(p,ed)?`<span class="lb"${dirX(labelE(p,ed))}>${esc(labelE(p,ed))}</span>`:""}<h1 dir="${ed==="ar"?"rtl":"ltr"}" lang="${ed}">${esc(pnE(p,ed))}</h1>${(p["age_"+ed]||p["age_"+LANG])?`<div class="age"${dirX(p["age_"+ed]||p["age_"+LANG])}>${esc(p["age_"+ed]||p["age_"+LANG])}</div>`:""}<div class="note">${p.digital===false?t("printedNote"):t("digitalNote")}${p.digital===false?"":` <a class="wanote" href="${waLink(t("waBuy")+pnE(p,ed))}" target="_blank" rel="noopener">${t("orWa")}</a>`}</div><div class="dwrap${isLong(descE(p,ed))?" cut":""}" id="dw"><div class="desc"${dirX(descE(p,ed))}>${descHTML(descE(p,ed))}</div>${isLong(descE(p,ed))?`<button type="button" class="dmore" id="dm">${t("moreText")}</button>`:""}</div>${offerLine(p)}<span id="svl">${saveLine(p)}</span>${price(p)}
  ${p.pick?`<div class="pick" id="pk"><div class="pkh">${esc(t("pickHint")(N(p.pick)))}</div>${(p.pickFrom||[]).map(id=>{const q=P(id);return q?`<label class="pkr"><input type="checkbox" value="${esc(id)}"><span class="pkn"${dirA(pnE(q,LANG))}>${esc(pnE(q,LANG))}</span><span class="pkp">${money(q.price)}</span></label>`:""}).join("")}</div>`:""}
  <div class="row"><div class="qty"><button data-q="-1" aria-label="${t("less")}">−</button><span id="qv">${N(1)}</span><button data-q="1" aria-label="${t("more")}">+</button></div></div>
- <button class="btn y" id="addp" ${ok(p)?"":"disabled"}>${lab}</button>
+ <button class="btn y" id="addp" ${ok(p)?"":"disabled"}>${lab}</button>${trustBlock()}
  ${p.sample?`<button type="button" class="btn smpb" id="smpb">${t("readSample")}</button><div class="smpn">${t("sampleHint")}</div>`:""}
  </div></div>`+ (p.sample?sampleOverlay(p,ed):"");
  let q=1;app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const n=Math.max(1,Math.min(20,q+ +b.dataset.q));if(n===q)return;const up=n>q;q=n;const v=$("#qv");v.textContent=N(q);if(!reduce&&v.animate)v.animate([{opacity:.3,transform:`translateY(${up?6:-6}px)`},{opacity:1,transform:"none"}],{duration:180,easing:"cubic-bezier(.22,1,.36,1)"})});
